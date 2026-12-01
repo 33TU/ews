@@ -109,12 +109,12 @@ func (c *Conn) compressorFor() (comp *deflate.Compressor, shared bool) {
 // send window lazily. Callers hold wmu and have checked that window is set.
 func (c *Conn) notePrepared(p *Prepared) {
 	size := c.comp.window.Size()
-	n := len(p.payload)
+	n := len(p.Payload())
 	if n >= size {
 		// p's tail is the whole history; nothing older matters.
 		c.dropPending()
 	} else {
-		for c.comp.npending > 0 && c.comp.pendingBytes-len(c.comp.pending[0].payload)+n >= size {
+		for c.comp.npending > 0 && c.comp.pendingBytes-len(c.comp.pending[0].Payload())+n >= size {
 			c.dropOldestPending()
 		}
 		if c.comp.npending == pendingHistory {
@@ -131,7 +131,7 @@ func (c *Conn) notePrepared(p *Prepared) {
 // in order. Callers hold wmu.
 func (c *Conn) applyPending() {
 	for i := 0; i < c.comp.npending; i++ {
-		c.comp.window.Add(c.comp.pending[i].payload)
+		c.comp.window.Add(c.comp.pending[i].Payload())
 		c.comp.pending[i] = nil
 	}
 	c.comp.npending, c.comp.pendingBytes = 0, 0
@@ -146,7 +146,7 @@ func (c *Conn) dropPending() {
 }
 
 func (c *Conn) dropOldestPending() {
-	c.comp.pendingBytes -= len(c.comp.pending[0].payload)
+	c.comp.pendingBytes -= len(c.comp.pending[0].Payload())
 	c.comp.npending--
 	copy(c.comp.pending[:], c.comp.pending[1:c.comp.npending+1])
 	c.comp.pending[c.comp.npending] = nil
