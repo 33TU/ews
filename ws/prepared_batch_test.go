@@ -73,6 +73,48 @@ func TestPreparedBatchWire(t *testing.T) {
 	}
 }
 
+// A compressed-only room never needs the joined plaintext buffer. A plain
+// subscriber arriving later gets the same messages in order.
+func TestPreparedBatchDefersPlainBuffer(t *testing.T) {
+	first, _ := Prepare(codec.Text, []byte("first"))
+	last, _ := Prepare(codec.Binary, []byte("last"))
+	b, err := PrepareBatch([]*Prepared{first, last})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	c, err := NewConn(sink{}, Config{Role: Server, Compression: &handshake.Compression{Level: 6, MinSize: 1}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	q := c.NewQueue(0)
+	if err := q.SendPreparedBatch(b); err != nil {
+		t.Fatal(err)
+	}
+	if err := q.Wait(); err != nil {
+		t.Fatal(err)
+	}
+	if b.plain != nil {
+		t.Fatal("allocated joined plaintext for a compressed subscriber")
+	}
+
+	var wire batchRecorder
+	plain, err := NewConn(&wire, Config{Role: Server})
+	if err != nil {
+		t.Fatal(err)
+	}
+	pq := plain.NewQueue(0)
+	if err := pq.SendPreparedBatch(b); err != nil {
+		t.Fatal(err)
+	}
+	if err := pq.Wait(); err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(wire.Bytes(), slices.Concat(first.frame, last.frame)) {
+		t.Fatal("late plain subscriber got different frames")
+	}
+}
+
 func TestPreparedBatchAdmission(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		p, _ := Prepare(codec.Binary, bytes.Repeat([]byte("xyz"), 1024))
