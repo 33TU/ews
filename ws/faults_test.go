@@ -8,6 +8,7 @@ import (
 	"sync"
 	"syscall"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/33TU/ews/codec"
@@ -200,6 +201,61 @@ func TestQueueCoalesces(t *testing.T) {
 		if len(got) != 4 || got[0] != "one" || got[1] != "two" || got[2] != "three" || len(got[3]) != 200 {
 			t.Fatalf("vectored=%t: %q", vectored, got)
 		}
+	}
+}
+
+// Accumulate a whole burst behind a blocked write. The writer can use one
+// span for copied frames. Shared frames and replaced pongs must stay in
+// queue order even when their bytes are elsewhere.
+func TestQueueArenaWrite(t *testing.T) {
+	for _, mode := range []string{"copied", "prepared between copies", "replaced pong"} {
+		t.Run(mode, func(t *testing.T) {
+			synctest.Test(t, func(t *testing.T) {
+				rw := &blockingRW{faultRW: faultRW{writes: 16}, release: make(chan struct{})}
+				release := sync.OnceFunc(func() { close(rw.release) })
+				defer release()
+				c := newConn(t, vecBlockingRW{rw}, ws.Config{})
+				q := c.NewQueue(256)
+				check := func(err error) {
+					t.Helper()
+					if err != nil {
+						t.Fatal(err)
+					}
+				}
+				check(q.Send(codec.Binary, nil))
+				synctest.Wait() // The first write is waiting on release.
+				check(q.Send(codec.Text, []byte("a")))
+				want := "\x82\x00\x81\x01a"
+				switch mode {
+				case "copied":
+					check(q.Send(codec.Text, []byte("b")))
+					want += "\x81\x01b"
+				case "prepared between copies":
+					p, err := ws.Prepare(codec.Binary, []byte("b"))
+					check(err)
+					check(q.SendPrepared(p))
+					want += "\x82\x01b"
+				case "replaced pong":
+					check(c.Pong([]byte("old")))
+					check(c.Ping([]byte("p")))
+					c.NewQueue(1) // Replace the waiting pong, leaving its old bytes in the arena.
+					check(c.Pong([]byte("new")))
+					c.NewQueue(256)
+					want += "\x8a\x03new\x89\x01p"
+				}
+				check(q.Send(codec.Text, []byte("c")))
+				want += "\x81\x01c"
+				release()
+				check(q.Wait())
+				if wire := bytes.Join(rw.written, nil); string(wire) != want {
+					t.Fatalf("wire %x, want %x", wire, want)
+				}
+				// net.Buffers issues separate writes on this socket double.
+				if mode == "copied" && len(rw.written) != 2 {
+					t.Fatalf("got %d writes, want the first frame and one contiguous burst", len(rw.written))
+				}
+			})
+		})
 	}
 }
 
