@@ -245,6 +245,22 @@ for _, q := range queues {
 }
 ```
 
+Broadcast several prepared messages to a room in one queue operation per
+subscriber. Each subscriber receives each message separately, in order.
+The same batch can serve plain and compressed connections.
+
+```go
+batch, err := ws.PrepareBatch(messages) // []*ws.Prepared
+if err != nil {
+	return err
+}
+for _, subscriber := range room {
+	if err := subscriber.queue.SendPreparedBatch(batch); err != nil {
+		subscriber.conn.Transport().Close() // This room disconnects slow peers.
+	}
+}
+```
+
 Tunnel another protocol over the connection:
 
 ```go

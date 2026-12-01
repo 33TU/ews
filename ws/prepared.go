@@ -91,7 +91,8 @@ func (p *Prepared) frameFor(c *Conn) ([]byte, bool) {
 	if c.comp.config == nil || len(p.payload) < c.comp.minSize {
 		return p.frame, false
 	}
-	return p.compressedFor(c.comp.config), true
+	frame := p.compressedFor(c.comp.config)
+	return frame, frame[0]&0x40 != 0 // RSV1 is clear on a plain fallback.
 }
 
 func (p *Prepared) compressedFor(comp *handshake.Compression) []byte {

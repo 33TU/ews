@@ -1,0 +1,139 @@
+package ws
+
+import (
+	"math"
+	"slices"
+	"sync"
+)
+
+// PreparedBatch holds an ordered group of prepared messages for broadcast.
+// Each message keeps its own WebSocket frame. A batch is immutable and safe
+// to send concurrently to multiple server queues.
+type PreparedBatch struct {
+	messages []*Prepared
+	plain    []byte
+	largest  int // Largest payload, for the all-plain fast path.
+
+	mu       sync.Mutex
+	variants []batchVariant
+}
+
+type batchVariant struct {
+	key     compressKey
+	minSize int
+	wire    []byte
+	history []*Prepared // Compressed messages, in send order.
+}
+
+// PrepareBatch groups a nonempty slice of messages for Queue.SendPreparedBatch.
+// The caller may reuse the slice immediately. The plain encoding is built
+// here and compressed variants are built on first use.
+func PrepareBatch(messages []*Prepared) (*PreparedBatch, error) {
+	if len(messages) == 0 {
+		return nil, ErrProtocol
+	}
+	var total, largest int
+	for _, p := range messages {
+		if p == nil || len(p.frame) == 0 {
+			return nil, ErrProtocol
+		}
+		if len(p.frame) > math.MaxInt-total {
+			return nil, ErrMessageTooLarge
+		}
+		total += len(p.frame)
+		largest = max(largest, len(p.payload))
+	}
+
+	b := &PreparedBatch{messages: slices.Clone(messages), largest: largest}
+	if len(messages) == 1 {
+		b.plain = messages[0].frame
+	} else {
+		b.plain = make([]byte, 0, total)
+		for _, p := range messages {
+			b.plain = append(b.plain, p.frame...)
+		}
+	}
+	return b, nil
+}
+
+func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
+	comp := c.comp.config
+	if comp == nil || c.comp.minSize > b.largest {
+		return batchVariant{wire: b.plain}, nil
+	}
+
+	key := compressKey{comp.Level, comp.SendWindowBits}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	for _, v := range b.variants {
+		if v.key == key && v.minSize == c.comp.minSize {
+			return v, nil
+		}
+	}
+
+	v := batchVariant{key: key, minSize: c.comp.minSize}
+	frames := make([][]byte, len(b.messages))
+	var total int
+	for i, p := range b.messages {
+		frame, compressed := p.frameFor(c)
+		if len(frame) > math.MaxInt-total {
+			return batchVariant{}, ErrMessageTooLarge
+		}
+		frames[i] = frame
+		total += len(frame)
+		if compressed {
+			v.history = append(v.history, p)
+		}
+	}
+	if len(frames) == 1 {
+		v.wire = frames[0]
+	} else {
+		v.wire = slices.Concat(frames...)
+	}
+	b.variants = append(b.variants, v)
+	return v, nil
+}
+
+// SendPreparedBatch queues the whole batch as one shared byte slice on a
+// server connection. Each message follows the connection's compression
+// settings. If the encoded batch exceeds the remaining queue limit, even on
+// an empty queue, it returns ErrQueueFull without admitting any messages.
+// Client queues return ErrInvalidConfig because each client frame needs a
+// fresh mask.
+func (q *Queue) SendPreparedBatch(b *PreparedBatch) error {
+	c := q.c
+	if c.role != Server {
+		return ErrInvalidConfig
+	}
+	if b == nil || len(b.plain) == 0 {
+		return ErrProtocol
+	}
+	c.wmu.Lock()
+	defer c.wmu.Unlock()
+	if c.frag.op != 0 {
+		return ErrMessageOpen
+	}
+	if c.tx.CloseSent() {
+		return ErrClosing
+	}
+	v, err := b.encoding(c)
+	if err != nil {
+		return err
+	}
+
+	q.mu.Lock()
+	if q.err != nil {
+		err = q.err
+	} else if len(v.wire) > q.limit-q.size {
+		err = ErrQueueFull
+	} else {
+		q.enqueueLocked(nil, nil, v.wire)
+	}
+	q.mu.Unlock()
+	if err == nil && c.comp.window != nil {
+		for _, p := range v.history {
+			c.notePrepared(p)
+		}
+	}
+	return err
+}

@@ -38,8 +38,8 @@ type Queue struct {
 	size     int       // Bytes queued, counted against limit.
 	running  bool
 	err      error
-	enqueued uint64 // Frames ever enqueued; a frame's sequence number.
-	written  uint64 // Frames written so far.
+	enqueued uint64 // Segments ever enqueued.
+	written  uint64 // Segments written so far.
 	pong     uint64 // Sequence number of the latest pong. Guarded by wmu.
 	// start is q.run as a func value, made once here so that starting the
 	// writer allocates nothing: a go statement with a receiver or arguments
@@ -55,8 +55,8 @@ type Queue struct {
 	nb            net.Buffers
 }
 
-// segment is one queued frame: a range of the arena, or the shared bytes of
-// a Prepared, which stay alive as long as a segment refers to them.
+// A segment holds a frame in the arena or the shared bytes of a prepared
+// message or batch.
 type segment struct {
 	start, end int
 	ext        []byte
@@ -244,6 +244,11 @@ func (q *Queue) enqueue(header, body, ext []byte) (uint64, error) {
 	if q.err != nil {
 		return 0, q.err
 	}
+	return q.enqueueLocked(header, body, ext), nil
+}
+
+// enqueueLocked appends a segment. Callers hold wmu and mu.
+func (q *Queue) enqueueLocked(header, body, ext []byte) uint64 {
 	n := len(header) + len(body) + len(ext)
 	if ext != nil {
 		q.segments = append(q.segments, segment{ext: ext})
@@ -265,7 +270,7 @@ func (q *Queue) enqueue(header, body, ext []byte) (uint64, error) {
 		q.running = true
 		go q.start()
 	}
-	return q.enqueued, nil
+	return q.enqueued
 }
 
 // growLarge moves the producer's arena to size-class storage of at least

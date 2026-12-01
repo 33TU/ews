@@ -1,0 +1,156 @@
+package ws
+
+import (
+	"bytes"
+	"slices"
+	"testing"
+	"testing/synctest"
+
+	"github.com/33TU/ews/codec"
+	"github.com/33TU/ews/handshake"
+)
+
+type batchRecorder struct {
+	nopConn
+	bytes.Buffer
+}
+
+// Compare the complete wire stream, including the next ordinary compressed
+// message which can refer back to the batch on a takeover connection.
+func TestPreparedBatchWire(t *testing.T) {
+	small, _ := Prepare(codec.Text, []byte("first"))
+	body := bytes.Repeat([]byte("binary message "), 90)
+	large, _ := Prepare(codec.Binary, body)
+	messages := []*Prepared{small, large, large, small}
+	input := slices.Clone(messages)
+	batch, err := PrepareBatch(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	clear(input)
+
+	for name, cfg := range map[string]*handshake.Compression{
+		"plain":             nil,
+		"default threshold": {Level: 6},
+		"all compressed":    {Level: 6, MinSize: 1},
+		"all plain":         {Level: 6, MinSize: 4096},
+		"takeover":          {Level: 6, SendContextTakeover: true},
+		"small window":      {Level: 1, SendWindowBits: 10, SendContextTakeover: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			var wire [2]batchRecorder
+			for i := range wire {
+				c, err := NewConn(&wire[i], Config{Role: Server, Compression: cfg})
+				if err != nil {
+					t.Fatal(err)
+				}
+				q := c.NewQueue(0)
+				if err := q.Send(codec.Text, []byte("before")); err != nil {
+					t.Fatal(err)
+				}
+				if i == 0 {
+					for _, p := range messages {
+						if err := q.SendPrepared(p); err != nil {
+							t.Fatal(err)
+						}
+					}
+				} else if err := q.SendPreparedBatch(batch); err != nil {
+					t.Fatal(err)
+				}
+				if err := q.Send(codec.Binary, body); err != nil {
+					t.Fatal(err)
+				}
+				if err := q.Wait(); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if !bytes.Equal(wire[0].Bytes(), wire[1].Bytes()) {
+				t.Fatal("wire stream differs from individually queued messages")
+			}
+		})
+	}
+}
+
+func TestPreparedBatchAdmission(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		p, _ := Prepare(codec.Binary, bytes.Repeat([]byte("xyz"), 1024))
+		batch, err := PrepareBatch([]*Prepared{p, p})
+		if err != nil {
+			t.Fatal(err)
+		}
+		comp := &handshake.Compression{Level: 6, MinSize: 1, SendContextTakeover: true}
+		release := make(chan struct{})
+		defer close(release)
+		c, err := NewConn(held{release: release}, Config{Role: Server, Compression: comp})
+		if err != nil {
+			t.Fatal(err)
+		}
+		limit := 2 * len(p.compressedFor(comp))
+		q := c.NewQueue(limit - 1)
+		if err := q.SendPreparedBatch(batch); err != ErrQueueFull {
+			t.Fatalf("oversized batch: %v", err)
+		}
+		if q.enqueued != 0 || c.comp.npending != 0 {
+			t.Fatal("rejected batch changed the queue or send history")
+		}
+
+		c.NewQueue(limit)
+		if err := q.SendPreparedBatch(batch); err != nil {
+			t.Fatal(err)
+		}
+		if c.comp.npending != 2 || q.enqueued != 1 {
+			t.Fatal("expected two history entries and one queue segment")
+		}
+		// The writer can take one batch, then blocks on the transport.
+		synctest.Wait()
+		if err := q.SendPreparedBatch(batch); err != nil {
+			t.Fatal(err)
+		}
+		if err := q.SendPreparedBatch(batch); err != ErrQueueFull {
+			t.Fatalf("full queue: %v", err)
+		}
+		if q.Pending() != limit || q.enqueued != 2 || c.comp.npending != 4 {
+			t.Fatal("full queue admitted part of the batch")
+		}
+	})
+}
+
+func TestPreparedBatchState(t *testing.T) {
+	for _, messages := range [][]*Prepared{nil, {nil}, {new(Prepared)}} {
+		if _, err := PrepareBatch(messages); err != ErrProtocol {
+			t.Fatalf("invalid input: %v", err)
+		}
+	}
+	p, _ := Prepare(codec.Text, nil)
+	b, err := PrepareBatch([]*Prepared{p})
+	if err != nil {
+		t.Fatal(err)
+	}
+	client, _ := NewConn(sink{}, Config{Role: Client})
+	if err := client.NewQueue(0).SendPreparedBatch(b); err != ErrInvalidConfig {
+		t.Fatalf("client: %v", err)
+	}
+	c, _ := NewConn(sink{}, Config{Role: Server})
+	q := c.NewQueue(0)
+	for _, invalid := range []*PreparedBatch{nil, {}} {
+		if err := q.SendPreparedBatch(invalid); err != ErrProtocol {
+			t.Fatalf("invalid batch: %v", err)
+		}
+	}
+	if err := c.BeginMessage(codec.Binary); err != nil {
+		t.Fatal(err)
+	}
+	if err := q.SendPreparedBatch(b); err != ErrMessageOpen {
+		t.Fatalf("fragmented message: %v", err)
+	}
+	if err := c.EndMessage(); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.Close(1000, ""); err != nil {
+		t.Fatal(err)
+	}
+	if err := q.SendPreparedBatch(b); err != ErrClosing {
+		t.Fatalf("closed: %v", err)
+	}
+}
