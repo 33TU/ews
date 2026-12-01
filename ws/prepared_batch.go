@@ -60,14 +60,17 @@ func (b *PreparedBatch) buildPlain() {
 	}
 }
 
+func (b *PreparedBatch) usesPlain(c *Conn) bool {
+	return c.comp.config == nil || c.comp.minSize > b.largest
+}
+
 func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
-	comp := c.comp.config
-	if comp == nil || c.comp.minSize > b.largest {
+	if b.usesPlain(c) {
 		b.plainOnce.Do(b.buildPlain)
 		return batchVariant{wire: b.plain}, nil
 	}
 
-	pool := compressorPool(comp)
+	pool := compressorPool(c.comp.config)
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	for _, v := range b.variants {
@@ -129,6 +132,11 @@ func (q *Queue) SendPreparedBatch(b *PreparedBatch) error {
 	}
 	if c.tx.CloseSent() {
 		return ErrClosing
+	}
+	// NewQueue also holds wmu when it changes the limit. The plain size
+	// is already known, so an oversized send can skip the shared copy.
+	if b.plainSize > q.limit && b.usesPlain(c) {
+		return ErrQueueFull
 	}
 	v, err := b.encoding(c)
 	if err != nil {

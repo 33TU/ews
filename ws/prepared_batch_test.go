@@ -115,6 +115,26 @@ func TestPreparedBatchDefersPlainBuffer(t *testing.T) {
 	}
 }
 
+func TestOversizedPlainBatchSkipsBuild(t *testing.T) {
+	p, _ := Prepare(codec.Text, []byte("first"))
+	b, err := PrepareBatch([]*Prepared{p, p})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, cfg := range []*handshake.Compression{nil, {MinSize: 1024}} {
+		c, err := NewConn(sink{}, Config{Role: Server, Compression: cfg})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := c.NewQueue(1).SendPreparedBatch(b); err != ErrQueueFull {
+			t.Fatalf("oversized batch: %v", err)
+		}
+		if b.plain != nil {
+			t.Fatal("joined plaintext for a batch larger than the queue limit")
+		}
+	}
+}
+
 func TestPreparedBatchAdmission(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
 		p, _ := Prepare(codec.Binary, bytes.Repeat([]byte("xyz"), 1024))
