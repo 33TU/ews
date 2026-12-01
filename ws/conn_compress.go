@@ -16,7 +16,7 @@ type compressorContext struct {
 	shared   bool                   // Never keep a compressor attached.
 	window   *deflate.Window        // Send-direction history when takeover is negotiated.
 	attached *deflate.Compressor    // Continues window's stream between messages.
-	scratch  []byte                 // Holds a shared compressor's output until written.
+	scratch  []byte                 // Holds a shared compressor's output during a direct server write.
 
 	// pending holds compressed Prepared payloads sent on this connection but
 	// not yet copied into window, oldest first. Copying the
@@ -91,8 +91,8 @@ func (c *Conn) putCompressor(comp *deflate.Compressor) {
 
 // compressorFor returns the compressor for the next message, attaching a
 // pooled one when the send direction has takeover. When shared is true the
-// caller returns it to the pool after the write, since the frame body borrows
-// its output. Callers hold wmu.
+// caller returns it to the pool once the frame no longer borrows its output.
+// Callers hold wmu.
 func (c *Conn) compressorFor() (comp *deflate.Compressor, shared bool) {
 	if c.comp.attached != nil {
 		return c.comp.attached, false
