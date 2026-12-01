@@ -10,9 +10,11 @@ import (
 // Each message keeps its own WebSocket frame. A batch is immutable and safe
 // to send concurrently to multiple server queues.
 type PreparedBatch struct {
-	messages []*Prepared
-	plain    []byte
-	largest  int // Largest payload, for the all-plain fast path.
+	messages  []*Prepared
+	plain     []byte
+	plainOnce sync.Once
+	plainSize int
+	largest   int // Largest payload, for the all-plain fast path.
 
 	mu       sync.Mutex
 	variants []batchVariant
@@ -27,8 +29,7 @@ type batchVariant struct {
 }
 
 // PrepareBatch groups a nonempty slice of messages for Queue.SendPreparedBatch.
-// The caller may reuse the slice immediately. The plain encoding is built
-// here and compressed variants are built on first use.
+// The caller may reuse the slice immediately. Each encoding is built on first use.
 func PrepareBatch(messages []*Prepared) (*PreparedBatch, error) {
 	if len(messages) == 0 {
 		return nil, ErrProtocol
@@ -45,25 +46,31 @@ func PrepareBatch(messages []*Prepared) (*PreparedBatch, error) {
 		largest = max(largest, len(p.Payload()))
 	}
 
-	b := &PreparedBatch{messages: slices.Clone(messages), largest: largest}
-	if len(messages) == 1 {
-		b.plain = messages[0].frame
-	} else {
-		b.plain = make([]byte, 0, total)
-		for _, p := range messages {
-			b.plain = append(b.plain, p.frame...)
-		}
+	return &PreparedBatch{messages: slices.Clone(messages), largest: largest, plainSize: total}, nil
+}
+
+func (b *PreparedBatch) buildPlain() {
+	if len(b.messages) == 1 {
+		b.plain = b.messages[0].frame
+		return
 	}
-	return b, nil
+	b.plain = make([]byte, 0, b.plainSize)
+	for _, p := range b.messages {
+		b.plain = append(b.plain, p.frame...)
+	}
+}
+
+func (b *PreparedBatch) usesPlain(c *Conn) bool {
+	return c.comp.config == nil || c.comp.minSize > b.largest
 }
 
 func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
-	comp := c.comp.config
-	if comp == nil || c.comp.minSize > b.largest {
+	if b.usesPlain(c) {
+		b.plainOnce.Do(b.buildPlain)
 		return batchVariant{wire: b.plain}, nil
 	}
 
-	pool := compressorPool(comp)
+	pool := compressorPool(c.comp.config)
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	for _, v := range b.variants {
@@ -112,7 +119,7 @@ func (q *Queue) SendPreparedBatch(b *PreparedBatch) error {
 	if c.role != Server {
 		return ErrInvalidConfig
 	}
-	if b == nil || len(b.plain) == 0 {
+	if b == nil || len(b.messages) == 0 {
 		return ErrProtocol
 	}
 	c.wmu.Lock()
@@ -125,6 +132,11 @@ func (q *Queue) SendPreparedBatch(b *PreparedBatch) error {
 	}
 	if c.tx.CloseSent() {
 		return ErrClosing
+	}
+	// NewQueue also holds wmu when it changes the limit. The plain size
+	// is already known, so an oversized send can skip the shared copy.
+	if b.plainSize > q.limit && b.usesPlain(c) {
+		return ErrQueueFull
 	}
 	v, err := b.encoding(c)
 	if err != nil {
