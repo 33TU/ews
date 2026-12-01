@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/33TU/ews/codec"
+	"github.com/33TU/ews/handshake"
 )
 
 // A server encoder borrows its input. Even sending a short slice can hold
@@ -59,5 +60,39 @@ func TestFailedWriteReleasesEncodedPayload(t *testing.T) {
 	}
 	if c.tx.enc.PayloadBytes() != nil {
 		t.Fatal("failed write retained its payload")
+	}
+}
+
+func TestClosedWriteSkipsCompression(t *testing.T) {
+	for _, path := range []string{"Write", "Queue.Send"} {
+		t.Run(path, func(t *testing.T) {
+			c, err := NewConn(sink{}, Config{Role: Server, Compression: &handshake.Compression{
+				Level: 1, MinSize: 1, SendContextTakeover: true,
+			}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			send := c.Write
+			if path == "Queue.Send" {
+				send = c.NewQueue(0).Send
+			}
+			p, err := Prepare(codec.Text, []byte("first message"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := c.WritePrepared(p); err != nil {
+				t.Fatal(err)
+			}
+			if err := c.Close(1000, ""); err != nil {
+				t.Fatal(err)
+			}
+			pending := c.comp.npending
+			if err := send(codec.Text, []byte("too late")); err != ErrClosing {
+				t.Fatalf("got %v, want ErrClosing", err)
+			}
+			if c.comp.attached != nil || c.comp.npending != pending {
+				t.Fatal("rejected write started compression or applied pending history")
+			}
+		})
 	}
 }
