@@ -255,7 +255,7 @@ if err != nil {
 	return err
 }
 for _, subscriber := range room {
-	if err := subscriber.queue.SendPreparedBatch(batch); err != nil {
+	if err := subscriber.queue.SendPreparedBatch(batch); errors.Is(err, ws.ErrQueueFull) {
 		subscriber.conn.Transport().Close() // This room disconnects slow peers.
 	}
 }

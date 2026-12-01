@@ -215,3 +215,54 @@ func TestFailedQueueReleasesPendingBatch(t *testing.T) {
 		}
 	})
 }
+
+func TestPreparedCachesUseEncoderConfiguration(t *testing.T) {
+	p, _ := Prepare(codec.Binary, bytes.Repeat([]byte("payload"), 100))
+	b, _ := PrepareBatch([]*Prepared{p, p})
+	for _, tc := range []struct{ level, bits, variants int }{
+		{1, 10, 1}, {9, 10, 1}, // A reduced window fixes the encoder.
+		{6, 0, 2}, {6, 15, 2}, // Both request the full window.
+		{1, 15, 3}, {1, 9, 4}, // Different effective encoders.
+	} {
+		c, err := NewConn(sink{}, Config{Role: Server, Compression: &handshake.Compression{
+			Level: tc.level, SendWindowBits: tc.bits, MinSize: 1,
+		}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		p.compressedFor(c.comp.config)
+		if _, err := b.encoding(c); err != nil {
+			t.Fatal(err)
+		}
+		if len(b.variants) != tc.variants || len(p.variants) != tc.variants {
+			t.Fatalf("level %d, window %d: %d batch and %d message variants, want %d each",
+				tc.level, tc.bits, len(b.variants), len(p.variants), tc.variants)
+		}
+	}
+}
+
+func TestFailedQueueSkipsBatchCompression(t *testing.T) {
+	s, r := net.Pipe()
+	defer s.Close()
+	r.Close()
+	c, err := NewConn(s, Config{Role: Server, Compression: &handshake.Compression{Level: 6, MinSize: 1}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	q := c.NewQueue(0)
+	if err := q.Send(codec.Text, nil); err != nil {
+		t.Fatal(err)
+	}
+	failure := q.Wait()
+	if failure == nil {
+		t.Fatal("expected a failed transport write")
+	}
+	p, _ := Prepare(codec.Text, []byte("new broadcast"))
+	b, _ := PrepareBatch([]*Prepared{p, p})
+	if err := q.SendPreparedBatch(b); err != failure {
+		t.Fatalf("send returned %v, want %v", err, failure)
+	}
+	if len(b.variants) != 0 || len(p.variants) != 0 {
+		t.Fatal("failed queue compressed a new batch")
+	}
+}

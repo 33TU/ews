@@ -23,11 +23,9 @@ type Prepared struct {
 }
 
 type variant struct {
-	key   compressKey
+	pool  *sync.Pool
 	frame []byte
 }
-
-type compressKey struct{ level, bits int }
 
 // Prepare encodes a text or binary message for WritePrepared. payload is copied.
 func Prepare(op codec.Opcode, payload []byte) (*Prepared, error) {
@@ -96,23 +94,22 @@ func (p *Prepared) frameFor(c *Conn) ([]byte, bool) {
 }
 
 func (p *Prepared) compressedFor(comp *handshake.Compression) []byte {
-	key := compressKey{comp.Level, comp.SendWindowBits}
+	pool := compressorPool(comp)
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	for i := range p.variants {
-		if p.variants[i].key == key {
+		if p.variants[i].pool == pool {
 			return p.variants[i].frame
 		}
 	}
 
 	// Compressed against an empty dictionary, so any peer decodes it, with or
 	// without history; a takeover connection then re-primes its compressor.
-	pool := compressorPool(comp)
 	cp, ok := pool.Get().(*deflate.Compressor)
 	if !ok {
 		cp = newCompressor(comp)
 	}
-	v := variant{key: key}
+	v := variant{pool: pool}
 	compressed, err := cp.Compress(p.payload, nil)
 	if err == nil {
 		var enc codec.Encoder

@@ -19,7 +19,7 @@ type PreparedBatch struct {
 }
 
 type batchVariant struct {
-	key compressKey
+	pool *sync.Pool
 	// Any MinSize in this inclusive range selects the same frames.
 	minThreshold, maxThreshold int
 	wire                       []byte
@@ -63,16 +63,16 @@ func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
 		return batchVariant{wire: b.plain}, nil
 	}
 
-	key := compressKey{comp.Level, comp.SendWindowBits}
+	pool := compressorPool(comp)
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	for _, v := range b.variants {
-		if v.key == key && v.minThreshold <= c.comp.minSize && c.comp.minSize <= v.maxThreshold {
+		if v.pool == pool && v.minThreshold <= c.comp.minSize && c.comp.minSize <= v.maxThreshold {
 			return v, nil
 		}
 	}
 
-	v := batchVariant{key: key, minThreshold: 1, maxThreshold: b.largest}
+	v := batchVariant{pool: pool, minThreshold: 1, maxThreshold: b.largest}
 	frames := make([][]byte, len(b.messages))
 	var total int
 	for i, p := range b.messages {
@@ -117,6 +117,9 @@ func (q *Queue) SendPreparedBatch(b *PreparedBatch) error {
 	}
 	c.wmu.Lock()
 	defer c.wmu.Unlock()
+	if failed := c.failed.Load(); failed != nil {
+		return *failed
+	}
 	if c.frag.op != 0 {
 		return ErrMessageOpen
 	}

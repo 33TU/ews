@@ -341,6 +341,7 @@ func (q *Queue) run() {
 
 		if err != nil {
 			q.err = err
+			q.c.failed.Store(&q.err) // The first write error is permanent.
 			// A failed queue will never flush its waiting segments. Release any
 			// shared batches and copied frames still held behind this write.
 			q.segments, q.cur, q.size = nil, nil, 0
@@ -349,7 +350,7 @@ func (q *Queue) run() {
 		q.cond.Broadcast()
 		q.mu.Unlock()
 		if err != nil {
-			q.closeTransport(err)
+			q.closeTransport()
 			return
 		}
 	}
@@ -357,16 +358,14 @@ func (q *Queue) run() {
 
 // closeTransport ends the connection after a write error. Nothing more can
 // be sent, not even a close frame, so the transport is closed: the reader's
-// next read returns err, and the application's disconnect path runs even if
-// the peer is silent. Storing &err in run itself would move err to the heap
-// on every flush; here only a failure pays for it.
+// next read returns the write error, and the application's disconnect path
+// runs even if the peer is silent.
 //
 // A transport layered over another, as tls.Conn is, has the one underneath
 // closed instead: closing a tls.Conn first sends close_notify under its own
 // five-second deadline, which a peer that stopped reading makes it wait out,
 // and after a failed write there is nothing left to tell the peer.
-func (q *Queue) closeTransport(err error) {
-	q.c.failed.Store(&err)
+func (q *Queue) closeTransport() {
 	conn := q.c.conn
 	if layered, ok := conn.(interface{ NetConn() net.Conn }); ok {
 		conn = layered.NetConn()
