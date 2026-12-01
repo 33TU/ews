@@ -131,6 +131,7 @@ func (q *Queue) Send(op codec.Opcode, payload []byte) error {
 	}
 
 	_, err = q.enqueue(header, body, nil)
+	c.tx.enc.Reset() // enqueue copied the frame or refused it.
 	return err
 }
 
