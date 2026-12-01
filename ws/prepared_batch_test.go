@@ -2,6 +2,7 @@ package ws
 
 import (
 	"bytes"
+	"net"
 	"slices"
 	"testing"
 	"testing/synctest"
@@ -153,4 +154,64 @@ func TestPreparedBatchState(t *testing.T) {
 	if err := q.SendPreparedBatch(b); err != ErrClosing {
 		t.Fatalf("closed: %v", err)
 	}
+}
+
+func TestPreparedBatchEquivalentThresholds(t *testing.T) {
+	small, _ := Prepare(codec.Text, make([]byte, 32))
+	large, _ := Prepare(codec.Binary, make([]byte, 256))
+	b, err := PrepareBatch([]*Prepared{small, large})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, threshold := range []int{32, 1, 33, 256, 200, 257} {
+		c, err := NewConn(sink{}, Config{Role: Server, Compression: &handshake.Compression{Level: 6, MinSize: threshold}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		v, err := b.encoding(c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want := 0
+		for _, p := range b.messages {
+			if len(p.payload) >= threshold {
+				want++
+			}
+		}
+		if len(v.history) != want {
+			t.Fatalf("threshold %d: compressed %d, want %d", threshold, len(v.history), want)
+		}
+	}
+	if len(b.variants) != 2 {
+		t.Fatalf("cached %d encodings for two compressed frame selections", len(b.variants))
+	}
+}
+
+func TestFailedQueueReleasesPendingBatch(t *testing.T) {
+	synctest.Test(t, func(t *testing.T) {
+		s, r := net.Pipe()
+		defer s.Close()
+		defer r.Close()
+		c, _ := NewConn(s, Config{Role: Server})
+		q := c.NewQueue(128)
+		p, _ := Prepare(codec.Binary, []byte("body"))
+		b, _ := PrepareBatch([]*Prepared{p, p})
+		if err := q.SendPreparedBatch(b); err != nil {
+			t.Fatal(err)
+		}
+		synctest.Wait() // First batch is blocked in Write.
+		if err := q.SendPreparedBatch(b); err != nil {
+			t.Fatal(err)
+		}
+		r.Close()
+		if err := q.Wait(); err == nil {
+			t.Fatal("expected transport error")
+		}
+		synctest.Wait()
+		for _, s := range q.segments[:cap(q.segments)] {
+			if s.ext != nil {
+				t.Fatal("failed queue retained pending batch bytes")
+			}
+		}
+	})
 }

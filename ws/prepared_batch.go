@@ -19,10 +19,11 @@ type PreparedBatch struct {
 }
 
 type batchVariant struct {
-	key     compressKey
-	minSize int
-	wire    []byte
-	history []*Prepared // Compressed messages, in send order.
+	key compressKey
+	// Any MinSize in this inclusive range selects the same frames.
+	minThreshold, maxThreshold int
+	wire                       []byte
+	history                    []*Prepared // Compressed messages, in send order.
 }
 
 // PrepareBatch groups a nonempty slice of messages for Queue.SendPreparedBatch.
@@ -66,15 +67,21 @@ func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	for _, v := range b.variants {
-		if v.key == key && v.minSize == c.comp.minSize {
+		if v.key == key && v.minThreshold <= c.comp.minSize && c.comp.minSize <= v.maxThreshold {
 			return v, nil
 		}
 	}
 
-	v := batchVariant{key: key, minSize: c.comp.minSize}
+	v := batchVariant{key: key, minThreshold: 1, maxThreshold: b.largest}
 	frames := make([][]byte, len(b.messages))
 	var total int
 	for i, p := range b.messages {
+		size := len(p.payload)
+		if size < c.comp.minSize {
+			v.minThreshold = max(v.minThreshold, size+1)
+		} else {
+			v.maxThreshold = min(v.maxThreshold, size)
+		}
 		frame, compressed := p.frameFor(c)
 		if len(frame) > math.MaxInt-total {
 			return batchVariant{}, ErrMessageTooLarge

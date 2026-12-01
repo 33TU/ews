@@ -341,7 +341,9 @@ func (q *Queue) run() {
 
 		if err != nil {
 			q.err = err
-			q.segments, q.size = q.segments[:0], 0
+			// A failed queue will never flush its waiting segments. Release any
+			// shared batches and copied frames still held behind this write.
+			q.segments, q.cur, q.size = nil, nil, 0
 			q.running = false
 		}
 		q.cond.Broadcast()
