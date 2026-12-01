@@ -174,7 +174,7 @@ func TestPreparedBatchEquivalentThresholds(t *testing.T) {
 		}
 		want := 0
 		for _, p := range b.messages {
-			if len(p.payload) >= threshold {
+			if len(p.Payload()) >= threshold {
 				want++
 			}
 		}

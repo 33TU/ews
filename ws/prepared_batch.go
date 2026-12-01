@@ -42,7 +42,7 @@ func PrepareBatch(messages []*Prepared) (*PreparedBatch, error) {
 			return nil, ErrMessageTooLarge
 		}
 		total += len(p.frame)
-		largest = max(largest, len(p.payload))
+		largest = max(largest, len(p.Payload()))
 	}
 
 	b := &PreparedBatch{messages: slices.Clone(messages), largest: largest}
@@ -76,7 +76,7 @@ func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
 	frames := make([][]byte, len(b.messages))
 	var total int
 	for i, p := range b.messages {
-		size := len(p.payload)
+		size := len(p.Payload())
 		if size < c.comp.minSize {
 			v.minThreshold = max(v.minThreshold, size+1)
 		} else {

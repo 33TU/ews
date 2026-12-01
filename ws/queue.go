@@ -139,11 +139,11 @@ func (q *Queue) Send(op codec.Opcode, payload []byte) error {
 func (q *Queue) SendPrepared(p *Prepared) error {
 	c := q.c
 	if c.role == Client {
-		return q.Send(p.op, p.payload)
+		return q.Send(p.op, p.Payload())
 	}
 	c.wmu.Lock()
 	defer c.wmu.Unlock()
-	if err := q.reserve(len(p.payload)); err != nil {
+	if err := q.reserve(len(p.Payload())); err != nil {
 		return err
 	}
 	frame, err := c.preparedFrame(p)
