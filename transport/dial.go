@@ -78,7 +78,7 @@ func Dial(ctx context.Context, rawURL string, opts DialOptions) (net.Conn, hands
 	if dialer == nil {
 		dialer = new(net.Dialer)
 	}
-	conn, err := dialer.DialContext(ctx, "tcp", addr)
+	socket, err := dialer.DialContext(ctx, "tcp", addr)
 	if err != nil {
 		return nil, handshake.Result{}, err
 	}
@@ -86,8 +86,9 @@ func Dial(ctx context.Context, rawURL string, opts DialOptions) (net.Conn, hands
 	// Abort the handshake if ctx ends while it is in progress. The socket
 	// deadline is set only from here, after ctx is done, so a failure caused
 	// by ctx always reports ctx.Err rather than a bare timeout.
-	stop := context.AfterFunc(ctx, func() { conn.SetDeadline(time.Unix(1, 0)) })
+	stop := context.AfterFunc(ctx, func() { socket.SetDeadline(time.Unix(1, 0)) })
 	defer stop()
+	conn := socket
 	fail := func(err error) (net.Conn, handshake.Result, error) {
 		conn.Close()
 		if ctx.Err() != nil {
@@ -154,7 +155,11 @@ func Dial(ctx context.Context, rawURL string, opts DialOptions) (net.Conn, hands
 		return fail(&HandshakeError{Status: resp.StatusCode, Header: resp.Header, Err: err})
 	}
 
-	stop()
+	// A callback that has started can still change the socket deadline.
+	// Only hand the connection to the caller if we stopped it first.
+	if !stop() {
+		return fail(ctx.Err())
+	}
 	conn.SetDeadline(time.Time{})
 	if br.Buffered() != 0 {
 		conn = &bufferedConn{Conn: conn, r: br}
