@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1394" viewBox="0 0 1500 1394" role="img" aria-labelledby="title desc">
   <title id="title">Broadcast, one message to every connection, uncompressed</title>
-  <desc id="desc">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
+  <desc id="desc">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
   <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d8dee9}.title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:700}.subtitle{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;fill:#aab4c3}.group{font-family:ui-sans-serif,system-ui,sans-serif;font-size:18px;font-weight:650}.contract{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:650;fill:#9eabbc}.series{font-size:13px;fill:#c4ccd8}.value{font-size:13px;font-weight:650}.panel{fill:#151c27}</style>
   <rect width="1500" height="1394" rx="14" fill="#10151d"/>
   <text class="title" x="40" y="48">Broadcast, one message to every connection, uncompressed</text>
-  <text class="subtitle" x="40" y="76">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
+  <text class="subtitle" x="40" y="76">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
   <rect x="40" y="94" width="14" height="14" rx="3" fill="#50c878"/><text class="series" x="62" y="106">ews</text>
   <rect x="129" y="94" width="14" height="14" rx="3" fill="#5aa9e6"/><text class="series" x="151" y="106">ews-sync</text>
   <rect x="263" y="94" width="14" height="14" rx="3" fill="#ef8354"/><text class="series" x="285" y="106">gws</text>
@@ -16,128 +16,128 @@
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
     <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">1.64M msgs/s · 2 allocs</text>
+    <text class="value" x="315.0" y="81">1.72M msgs/s · 2 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="43.1" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="258.1" y="106">709k msgs/s · 2 allocs</text>
+    <rect x="207" y="93" width="43.3" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="258.3" y="106">744k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
-    <rect x="207" y="118" width="98.7" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="313.7" y="131">1.62M msgs/s · 259 allocs</text>
+    <rect x="207" y="118" width="98.0" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="313.0" y="131">1.69M msgs/s · 259 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
     <rect x="207" y="143" width="40.5" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="255.5" y="156">667k msgs/s · 15 allocs</text>
+    <text class="value" x="255.5" y="156">697k msgs/s · 15 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="99.1" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="784.1" y="81">2.12M msgs/s · 2 allocs</text>
+    <rect x="677" y="68" width="99.5" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="784.5" y="81">2.22M msgs/s · 2 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-sync</text>
-    <rect x="677" y="93" width="35.6" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="720.6" y="106">763k msgs/s · 2 allocs</text>
+    <rect x="677" y="93" width="35.2" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="720.2" y="106">784k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">gws</text>
     <rect x="677" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="785.0" y="131">2.14M msgs/s · 4099 allocs</text>
+    <text class="value" x="785.0" y="131">2.23M msgs/s · 4099 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gorilla</text>
-    <rect x="677" y="143" width="33.6" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="718.6" y="156">720k msgs/s · 15 allocs</text>
+    <rect x="677" y="143" width="33.3" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="718.3" y="156">744k msgs/s · 15 allocs</text>
     <text class="contract" x="985" y="53">8192 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="99.9" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1254.9" y="81">1.66M msgs/s · 2 allocs</text>
+    <rect x="1147" y="68" width="98.1" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1253.1" y="81">1.69M msgs/s · 3 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-sync</text>
-    <rect x="1147" y="93" width="40.6" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="1195.6" y="106">673k msgs/s · 2 allocs</text>
+    <rect x="1147" y="93" width="38.3" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1193.3" y="106">660k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">gws</text>
     <rect x="1147" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1255.0" y="131">1.66M msgs/s · 16391 allocs</text>
+    <text class="value" x="1255.0" y="131">1.72M msgs/s · 16387 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gorilla</text>
-    <rect x="1147" y="143" width="37.8" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1192.8" y="156">627k msgs/s · 15 allocs</text>
+    <rect x="1147" y="143" width="36.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1191.0" y="156">621k msgs/s · 15 allocs</text>
   </g>
   <g transform="translate(0,364)">
     <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
     <text class="group" x="45" y="27">4 KiB messages</text>
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="99.5" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="314.5" y="81">1.47M msgs/s · 2 allocs</text>
+    <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="315.0" y="81">1.54M msgs/s · 2 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="44.1" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="259.1" y="106">650k msgs/s · 2 allocs</text>
+    <rect x="207" y="93" width="44.5" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="259.5" y="106">684k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
-    <rect x="207" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="315.0" y="131">1.47M msgs/s · 259 allocs</text>
+    <rect x="207" y="118" width="99.8" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="314.8" y="131">1.53M msgs/s · 259 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
-    <rect x="207" y="143" width="41.2" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="256.2" y="156">608k msgs/s · 15 allocs</text>
+    <rect x="207" y="143" width="42.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="257.0" y="156">645k msgs/s · 15 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="98.6" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="783.6" y="81">1.87M msgs/s · 2 allocs</text>
+    <rect x="677" y="68" width="98.9" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="783.9" y="81">1.95M msgs/s · 2 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-sync</text>
-    <rect x="677" y="93" width="36.6" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="721.6" y="106">693k msgs/s · 2 allocs</text>
+    <rect x="677" y="93" width="36.2" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="721.2" y="106">715k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">gws</text>
     <rect x="677" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="785.0" y="131">1.89M msgs/s · 4099 allocs</text>
+    <text class="value" x="785.0" y="131">1.97M msgs/s · 4099 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gorilla</text>
-    <rect x="677" y="143" width="34.3" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="719.3" y="156">650k msgs/s · 15 allocs</text>
+    <rect x="677" y="143" width="34.1" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="719.1" y="156">672k msgs/s · 15 allocs</text>
     <text class="contract" x="985" y="53">8192 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="96.3" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1251.3" y="81">1.09M msgs/s · 2 allocs</text>
+    <rect x="1147" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1255.0" y="81">1.16M msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-sync</text>
-    <rect x="1147" y="93" width="48.4" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="1203.4" y="106">549k msgs/s · 2 allocs</text>
+    <rect x="1147" y="93" width="47.4" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1202.4" y="106">547k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">gws</text>
-    <rect x="1147" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1255.0" y="131">1.13M msgs/s · 16387 allocs</text>
+    <rect x="1147" y="118" width="99.8" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1254.8" y="131">1.15M msgs/s · 16387 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gorilla</text>
-    <rect x="1147" y="143" width="44.7" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1199.7" y="156">507k msgs/s · 15 allocs</text>
+    <rect x="1147" y="143" width="44.9" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1199.9" y="156">519k msgs/s · 15 allocs</text>
   </g>
   <g transform="translate(0,563)">
     <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
     <text class="group" x="45" y="27">64 KiB messages</text>
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="98.5" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="313.5" y="81">767k msgs/s · 2 allocs</text>
+    <rect x="207" y="68" width="99.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="314.0" y="81">734k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="22.4" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="237.4" y="106">174k msgs/s · 2 allocs</text>
+    <rect x="207" y="93" width="26.5" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="241.5" y="106">197k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
     <rect x="207" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="315.0" y="131">778k msgs/s · 259 allocs</text>
+    <text class="value" x="315.0" y="131">742k msgs/s · 259 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
-    <rect x="207" y="143" width="22.0" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="237.0" y="156">171k msgs/s · 21 allocs</text>
+    <rect x="207" y="143" width="25.7" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="240.7" y="156">191k msgs/s · 21 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="99.5" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="784.5" y="81">417k msgs/s · 2 allocs</text>
+    <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="785.0" y="81">401k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-sync</text>
-    <rect x="677" y="93" width="45.7" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="730.7" y="106">191k msgs/s · 2 allocs</text>
+    <rect x="677" y="93" width="50.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="735.0" y="106">201k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">gws</text>
-    <rect x="677" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="785.0" y="131">419k msgs/s · 4099 allocs</text>
+    <rect x="677" y="118" width="99.8" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="784.8" y="131">400k msgs/s · 4099 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gorilla</text>
-    <rect x="677" y="143" width="44.7" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="729.7" y="156">187k msgs/s · 21 allocs</text>
+    <rect x="677" y="143" width="49.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="734.0" y="156">197k msgs/s · 21 allocs</text>
     <text class="contract" x="985" y="53">8192 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="98.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1253.0" y="81">265k msgs/s · 2 allocs</text>
+    <rect x="1147" y="68" width="99.4" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1254.4" y="81">261k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-sync</text>
-    <rect x="1147" y="93" width="65.8" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="1220.8" y="106">178k msgs/s · 2 allocs</text>
+    <rect x="1147" y="93" width="69.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1224.0" y="106">181k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">gws</text>
     <rect x="1147" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1255.0" y="131">270k msgs/s · 16387 allocs</text>
+    <text class="value" x="1255.0" y="131">262k msgs/s · 16389 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gorilla</text>
-    <rect x="1147" y="143" width="64.7" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1219.7" y="156">175k msgs/s · 21 allocs</text>
+    <rect x="1147" y="143" width="69.7" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1224.7" y="156">183k msgs/s · 21 allocs</text>
   </g>
   <g transform="translate(0,762)">
     <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
@@ -145,59 +145,59 @@
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
     <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">323k msgs/s · 2 allocs</text>
+    <text class="value" x="315.0" y="81">293k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="23.1" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="238.1" y="106">74k msgs/s · 2 allocs</text>
+    <rect x="207" y="93" width="25.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="240.0" y="106">73k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
-    <rect x="207" y="118" width="99.5" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="314.5" y="131">321k msgs/s · 261 allocs</text>
+    <rect x="207" y="118" width="99.6" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="314.6" y="131">292k msgs/s · 261 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
-    <rect x="207" y="143" width="23.0" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="238.0" y="156">74k msgs/s · 21 allocs</text>
+    <rect x="207" y="143" width="24.6" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="239.6" y="156">72k msgs/s · 21 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
     <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
     <text class="value" x="785.0" y="81">77k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-sync</text>
-    <rect x="677" y="93" width="94.8" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="779.8" y="106">73k msgs/s · 2 allocs</text>
+    <rect x="677" y="93" width="95.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="780.0" y="106">73k msgs/s · 2 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">gws</text>
     <rect x="677" y="118" width="99.9" height="17" rx="4" fill="#ef8354"/>
     <text class="value" x="784.9" y="131">77k msgs/s · 4101 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gorilla</text>
-    <rect x="677" y="143" width="87.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="772.4" y="156">67k msgs/s · 21 allocs</text>
+    <rect x="677" y="143" width="94.3" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="779.3" y="156">73k msgs/s · 21 allocs</text>
     <text class="contract" x="985" y="53">8192 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1255.0" y="81">71k msgs/s · 2 allocs</text>
+    <rect x="1147" y="68" width="97.2" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1252.2" y="81">70k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-sync</text>
-    <rect x="1147" y="93" width="93.4" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="1248.4" y="106">66k msgs/s · 2 allocs</text>
+    <rect x="1147" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1255.0" y="106">72k msgs/s · 2 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">gws</text>
-    <rect x="1147" y="118" width="99.8" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1254.8" y="131">71k msgs/s · 16398 allocs</text>
+    <rect x="1147" y="118" width="97.4" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1252.4" y="131">70k msgs/s · 16389 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gorilla</text>
-    <rect x="1147" y="143" width="91.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1246.4" y="156">65k msgs/s · 21 allocs</text>
+    <rect x="1147" y="143" width="98.7" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1253.7" y="156">71k msgs/s · 21 allocs</text>
   </g>
   <g transform="translate(0,961)">
     <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
     <text class="group" x="45" y="27">2048 KiB messages</text>
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="90.7" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="305.7" y="81">32k msgs/s · 3 allocs</text>
+    <rect x="207" y="68" width="99.9" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="314.9" y="81">33k msgs/s · 3 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="28.4" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="243.4" y="106">10k msgs/s · 3 allocs</text>
+    <rect x="207" y="93" width="28.1" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="243.1" y="106">9k msgs/s · 3 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
     <rect x="207" y="118" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="315.0" y="131">35k msgs/s · 262 allocs</text>
+    <text class="value" x="315.0" y="131">33k msgs/s · 262 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
-    <rect x="207" y="143" width="26.9" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="241.9" y="156">9k msgs/s · 24 allocs</text>
+    <rect x="207" y="143" width="27.9" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="242.9" y="156">9k msgs/s · 24 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="contract" x="985" y="53">8192 connections</text>
   </g>
@@ -206,17 +206,17 @@
     <text class="group" x="45" y="27">6144 KiB messages</text>
     <text class="contract" x="45" y="53">128 connections</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="86.1" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="301.1" y="81">3k msgs/s · 2 allocs</text>
+    <rect x="207" y="68" width="91.9" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="306.9" y="81">3k msgs/s · 2 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-sync</text>
-    <rect x="207" y="93" width="99.1" height="17" rx="4" fill="#5aa9e6"/>
-    <text class="value" x="314.1" y="106">3k msgs/s · 4 allocs</text>
+    <rect x="207" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="315.0" y="106">3k msgs/s · 4 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">gws</text>
-    <rect x="207" y="118" width="77.1" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="292.1" y="131">3k msgs/s · 262 allocs</text>
+    <rect x="207" y="118" width="93.7" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="308.7" y="131">3k msgs/s · 265 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gorilla</text>
-    <rect x="207" y="143" width="100.0" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="315.0" y="156">3k msgs/s · 21 allocs</text>
+    <rect x="207" y="143" width="79.6" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="294.6" y="156">2k msgs/s · 21 allocs</text>
     <text class="contract" x="515" y="53">2048 connections</text>
     <text class="contract" x="985" y="53">8192 connections</text>
   </g>

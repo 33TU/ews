@@ -1,45 +1,45 @@
-# go: go1.27.1-X:simd
-# kernel: 7.2.2-1-cachyos
-# commit: 955c34d
+# go: go1.27.5-X:simd
+# kernel: 7.3.8-1-cachyos
+# commit: fdfc9a5
 goos: linux
 goarch: amd64
 pkg: github.com/33TU/ews/bench/utf8
 cpu: AMD Ryzen 9 9950X3D 16-Core Processor
-BenchmarkUTF8/kind=ascii/size=1024/conns=1/coder-8         	  439419	      5520 ns/op	 185.51 MB/s	    2969 B/op	      24 allocs/op
-BenchmarkUTF8/kind=ascii/size=1024/conns=1/gws-8           	  660513	      3613 ns/op	 283.39 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=ascii/size=1024/conns=1/ews-8           	  672874	      3521 ns/op	 290.82 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=ascii/size=1024/conns=128/ews-8         	 4257836	       561.2 ns/op	1824.65 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=ascii/size=1024/conns=128/coder-8       	 2328308	      1030 ns/op	 993.87 MB/s	    2970 B/op	      24 allocs/op
-BenchmarkUTF8/kind=ascii/size=1024/conns=128/gws-8         	 4209960	       576.6 ns/op	1775.97 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=1/ews-8          	  422280	      5585 ns/op	2933.31 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=1/coder-8        	  163406	     14570 ns/op	1124.49 MB/s	   41410 B/op	      61 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=1/gws-8          	  401072	      5915 ns/op	2769.99 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=128/ews-8        	 2822866	       856.8 ns/op	19121.67 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=128/coder-8      	  713778	      3505 ns/op	4674.47 MB/s	   40129 B/op	      61 allocs/op
-BenchmarkUTF8/kind=ascii/size=16384/conns=128/gws-8        	 2651878	       900.7 ns/op	18189.65 MB/s	      19 B/op	       1 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=1/ews-8           	  644270	      3599 ns/op	 283.70 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=1/gws-8           	  581814	      4099 ns/op	 249.09 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=1/coder-8         	  436621	      5515 ns/op	 185.12 MB/s	    2979 B/op	      24 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=128/coder-8       	 2316763	      1031 ns/op	 989.91 MB/s	    2971 B/op	      24 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=128/gws-8         	 3824980	       632.3 ns/op	1614.69 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=mixed/size=1024/conns=128/ews-8         	 4188177	       574.5 ns/op	1777.22 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=1/coder-8        	  162088	     14763 ns/op	1109.81 MB/s	   41420 B/op	      61 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=1/gws-8          	  175802	     13595 ns/op	1205.16 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=1/ews-8          	  377316	      6221 ns/op	2633.50 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=128/ews-8        	 2600372	       929.3 ns/op	17629.73 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=128/coder-8      	  660818	      3518 ns/op	4657.84 MB/s	   40124 B/op	      61 allocs/op
-BenchmarkUTF8/kind=mixed/size=16384/conns=128/gws-8        	 1280835	      1884 ns/op	8697.61 MB/s	      21 B/op	       1 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=1/gws-8       	  534891	      4346 ns/op	 235.39 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=1/ews-8       	  668434	      3581 ns/op	 285.68 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=1/coder-8     	  429699	      5541 ns/op	 184.62 MB/s	    2977 B/op	      24 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=128/coder-8   	 2341963	      1036 ns/op	 987.13 MB/s	    2974 B/op	      24 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=128/ews-8     	 4176028	       568.2 ns/op	1800.28 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=multibyte/size=1024/conns=128/gws-8     	 3644785	       658.1 ns/op	1554.52 MB/s	      16 B/op	       1 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=1/ews-8      	  377258	      6248 ns/op	2621.99 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=1/coder-8    	  164038	     14777 ns/op	1108.71 MB/s	   41438 B/op	      61 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=1/gws-8      	  139380	     17192 ns/op	 952.96 MB/s	      17 B/op	       1 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=128/coder-8  	  692224	      3512 ns/op	4664.72 MB/s	   40118 B/op	      61 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=128/ews-8    	 2571280	       943.6 ns/op	17362.20 MB/s	       0 B/op	       0 allocs/op
-BenchmarkUTF8/kind=multibyte/size=16384/conns=128/gws-8    	 1000000	      2371 ns/op	6909.95 MB/s	      26 B/op	       1 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=1/coder-8         	  458284	      5375 ns/op	 190.51 MB/s	    2967 B/op	      24 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=1/gws-8           	  696121	      3453 ns/op	 296.56 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=1/ews-8           	  719046	      3348 ns/op	 305.84 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=128/ews-8         	 4439925	       538.8 ns/op	1900.43 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=128/coder-8       	 2390942	       981.8 ns/op	1042.98 MB/s	    2968 B/op	      24 allocs/op
+BenchmarkUTF8/kind=ascii/size=1024/conns=128/gws-8         	 4323532	       549.9 ns/op	1862.05 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=1/ews-8          	  437865	      5429 ns/op	3018.02 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=1/coder-8        	  168114	     14207 ns/op	1153.25 MB/s	   41339 B/op	      61 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=1/gws-8          	  411930	      5735 ns/op	2856.62 MB/s	      17 B/op	       1 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=128/ews-8        	 2897101	       836.7 ns/op	19582.27 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=128/coder-8      	  691294	      3401 ns/op	4817.17 MB/s	   40024 B/op	      61 allocs/op
+BenchmarkUTF8/kind=ascii/size=16384/conns=128/gws-8        	 2747584	       875.4 ns/op	18716.19 MB/s	      17 B/op	       1 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=1/ews-8           	  669837	      3439 ns/op	 296.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=1/gws-8           	  612741	      3930 ns/op	 259.79 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=1/coder-8         	  441792	      5434 ns/op	 187.89 MB/s	    2976 B/op	      24 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=128/coder-8       	 2429487	       985.2 ns/op	1036.31 MB/s	    2969 B/op	      24 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=128/gws-8         	 3944448	       608.9 ns/op	1676.72 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=mixed/size=1024/conns=128/ews-8         	 4400721	       543.3 ns/op	1879.29 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=1/coder-8        	  167545	     14278 ns/op	1147.53 MB/s	   41309 B/op	      61 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=1/gws-8          	  182892	     12924 ns/op	1267.71 MB/s	      17 B/op	       1 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=1/ews-8          	  393930	      6047 ns/op	2709.33 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=128/ews-8        	 2637692	       915.7 ns/op	17893.09 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=128/coder-8      	  732363	      3411 ns/op	4803.72 MB/s	   40022 B/op	      61 allocs/op
+BenchmarkUTF8/kind=mixed/size=16384/conns=128/gws-8        	 1338135	      1797 ns/op	9119.30 MB/s	      18 B/op	       1 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=1/gws-8       	  557742	      4201 ns/op	 243.53 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=1/ews-8       	  700080	      3445 ns/op	 296.95 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=1/coder-8     	  437788	      5446 ns/op	 187.84 MB/s	    2976 B/op	      24 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=128/coder-8   	 2413936	       985.6 ns/op	1037.98 MB/s	    2970 B/op	      24 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=128/ews-8     	 4360009	       551.3 ns/op	1855.48 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=multibyte/size=1024/conns=128/gws-8     	 3795406	       632.6 ns/op	1617.12 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=1/ews-8      	  390801	      6083 ns/op	2693.04 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=1/coder-8    	  167408	     14268 ns/op	1148.23 MB/s	   41329 B/op	      61 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=1/gws-8      	  140827	     16965 ns/op	 965.70 MB/s	      16 B/op	       1 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=128/coder-8  	  725113	      3377 ns/op	4850.63 MB/s	   40015 B/op	      61 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=128/ews-8    	 2630709	       913.7 ns/op	17931.25 MB/s	       0 B/op	       0 allocs/op
+BenchmarkUTF8/kind=multibyte/size=16384/conns=128/gws-8    	 1000000	      2319 ns/op	7065.30 MB/s	      19 B/op	       1 allocs/op
 PASS
-ok  	github.com/33TU/ews/bench/utf8	100.930s
+ok  	github.com/33TU/ews/bench/utf8	100.398s

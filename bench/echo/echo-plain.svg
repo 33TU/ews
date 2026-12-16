@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="2294" viewBox="0 0 1500 2294" role="img" aria-labelledby="title desc">
   <title id="title">Echo, uncompressed</title>
-  <desc id="desc">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
+  <desc id="desc">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
   <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d8dee9}.title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:700}.subtitle{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;fill:#aab4c3}.group{font-family:ui-sans-serif,system-ui,sans-serif;font-size:18px;font-weight:650}.contract{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:650;fill:#9eabbc}.series{font-size:13px;fill:#c4ccd8}.value{font-size:13px;font-weight:650}.panel{fill:#151c27}</style>
   <rect width="1500" height="2294" rx="14" fill="#10151d"/>
   <text class="title" x="40" y="48">Echo, uncompressed</text>
-  <text class="subtitle" x="40" y="76">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
+  <text class="subtitle" x="40" y="76">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
   <rect x="40" y="94" width="14" height="14" rx="3" fill="#50c878"/><text class="series" x="62" y="106">ews</text>
   <rect x="129" y="94" width="14" height="14" rx="3" fill="#a3e4b0"/><text class="series" x="151" y="106">ews-stream</text>
   <rect x="281" y="94" width="14" height="14" rx="3" fill=""/><text class="series" x="303" y="106">ews-events</text>
@@ -21,97 +21,97 @@
     <text class="group" x="45" y="27">64 B messages</text>
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="99.9" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="314.9" y="81">19 MB/s · 0 allocs</text>
+    <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="315.0" y="81">20 MB/s · 0 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="98.4" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="313.4" y="106">19 MB/s · 0 allocs</text>
+    <rect x="207" y="93" width="98.3" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="313.3" y="106">19 MB/s · 0 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
-    <rect x="207" y="118" width="100.0" height="17" rx="4" fill=""/>
-    <text class="value" x="315.0" y="131">19 MB/s · 0 allocs</text>
+    <rect x="207" y="118" width="99.2" height="17" rx="4" fill=""/>
+    <text class="value" x="314.2" y="131">20 MB/s · 0 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="99.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="314.0" y="156">19 MB/s · 1 alloc</text>
+    <rect x="207" y="143" width="98.3" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="313.3" y="156">19 MB/s · 1 alloc</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="95.0" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="310.0" y="181">18 MB/s · 6 allocs</text>
+    <rect x="207" y="168" width="95.1" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="310.1" y="181">19 MB/s · 6 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="98.6" height="17" rx="4" fill=""/>
-    <text class="value" x="313.6" y="206">19 MB/s · 1 alloc</text>
+    <rect x="207" y="193" width="98.3" height="17" rx="4" fill=""/>
+    <text class="value" x="313.3" y="206">19 MB/s · 1 alloc</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="73.5" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="288.5" y="231">14 MB/s · 13 allocs</text>
+    <rect x="207" y="218" width="73.1" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="288.1" y="231">14 MB/s · 13 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="68.2" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="283.2" y="256">13 MB/s · 16 allocs</text>
+    <rect x="207" y="243" width="67.6" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="282.6" y="256">13 MB/s · 16 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="94.1" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="309.1" y="281">18 MB/s · 2 allocs</text>
+    <rect x="207" y="268" width="94.4" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="309.4" y="281">19 MB/s · 2 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="97.3" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="312.3" y="306">18 MB/s · 2 allocs</text>
+    <rect x="207" y="293" width="97.5" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="312.5" y="306">19 MB/s · 2 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="99.7" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="784.7" y="81">118 MB/s · 0 allocs</text>
+    <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="785.0" y="81">122 MB/s · 0 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
-    <rect x="677" y="93" width="99.2" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="784.2" y="106">117 MB/s · 0 allocs</text>
+    <rect x="677" y="93" width="99.0" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="784.0" y="106">121 MB/s · 0 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="99.0" height="17" rx="4" fill=""/>
-    <text class="value" x="784.0" y="131">117 MB/s · 0 allocs</text>
+    <rect x="677" y="118" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="783.4" y="131">121 MB/s · 0 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="785.0" y="156">118 MB/s · 1 alloc</text>
+    <rect x="677" y="143" width="98.9" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="783.9" y="156">121 MB/s · 1 alloc</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="95.9" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="780.9" y="181">113 MB/s · 6 allocs</text>
+    <rect x="677" y="168" width="97.1" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="782.1" y="181">119 MB/s · 6 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="98.9" height="17" rx="4" fill=""/>
-    <text class="value" x="783.9" y="206">117 MB/s · 1 alloc</text>
+    <rect x="677" y="193" width="99.7" height="17" rx="4" fill=""/>
+    <text class="value" x="784.7" y="206">122 MB/s · 1 alloc</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
-    <rect x="677" y="218" width="72.1" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="757.1" y="231">85 MB/s · 13 allocs</text>
+    <rect x="677" y="218" width="72.5" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="757.5" y="231">89 MB/s · 13 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
-    <rect x="677" y="243" width="71.3" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="756.3" y="256">84 MB/s · 16 allocs</text>
+    <rect x="677" y="243" width="71.6" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="756.6" y="256">88 MB/s · 16 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="90.9" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="775.9" y="281">108 MB/s · 2 allocs</text>
+    <rect x="677" y="268" width="93.1" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="778.1" y="281">114 MB/s · 2 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="677" y="293" width="97.4" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="782.4" y="306">115 MB/s · 2 allocs</text>
+    <rect x="677" y="293" width="98.1" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="783.1" y="306">120 MB/s · 2 allocs</text>
     <text class="contract" x="985" y="53">2048 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="99.8" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1254.8" y="81">120 MB/s · 0 allocs</text>
+    <rect x="1147" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1255.0" y="81">123 MB/s · 0 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-stream</text>
-    <rect x="1147" y="93" width="99.1" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="1254.1" y="106">119 MB/s · 0 allocs</text>
+    <rect x="1147" y="93" width="98.5" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1253.5" y="106">121 MB/s · 0 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">ews-events</text>
-    <rect x="1147" y="118" width="99.5" height="17" rx="4" fill=""/>
-    <text class="value" x="1254.5" y="131">119 MB/s · 0 allocs</text>
+    <rect x="1147" y="118" width="99.1" height="17" rx="4" fill=""/>
+    <text class="value" x="1254.1" y="131">121 MB/s · 0 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gws</text>
-    <rect x="1147" y="143" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1255.0" y="156">120 MB/s · 1 alloc</text>
+    <rect x="1147" y="143" width="99.0" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1254.0" y="156">121 MB/s · 1 alloc</text>
     <text class="series" x="1135" y="181" text-anchor="end">gws-stream</text>
-    <rect x="1147" y="168" width="95.8" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="1250.8" y="181">115 MB/s · 6 allocs</text>
+    <rect x="1147" y="168" width="95.6" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="1250.6" y="181">117 MB/s · 6 allocs</text>
     <text class="series" x="1135" y="206" text-anchor="end">gws-events</text>
-    <rect x="1147" y="193" width="99.0" height="17" rx="4" fill=""/>
-    <text class="value" x="1254.0" y="206">119 MB/s · 1 alloc</text>
+    <rect x="1147" y="193" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="1253.4" y="206">121 MB/s · 1 alloc</text>
     <text class="series" x="1135" y="231" text-anchor="end">coder</text>
-    <rect x="1147" y="218" width="73.1" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="1228.1" y="231">88 MB/s · 13 allocs</text>
+    <rect x="1147" y="218" width="72.7" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="1227.7" y="231">89 MB/s · 13 allocs</text>
     <text class="series" x="1135" y="256" text-anchor="end">coder-stream</text>
-    <rect x="1147" y="243" width="70.9" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="1225.9" y="256">85 MB/s · 16 allocs</text>
+    <rect x="1147" y="243" width="70.0" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="1225.0" y="256">86 MB/s · 16 allocs</text>
     <text class="series" x="1135" y="281" text-anchor="end">gorilla</text>
-    <rect x="1147" y="268" width="94.1" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1249.1" y="281">113 MB/s · 2 allocs</text>
+    <rect x="1147" y="268" width="94.3" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1249.3" y="281">116 MB/s · 2 allocs</text>
     <text class="series" x="1135" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="1147" y="293" width="97.9" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="1252.9" y="306">118 MB/s · 2 allocs</text>
+    <rect x="1147" y="293" width="97.5" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="1252.5" y="306">120 MB/s · 2 allocs</text>
   </g>
   <g transform="translate(0,514)">
     <rect class="panel" x="25" y="0" width="1450" height="333" rx="10"/>
@@ -119,96 +119,96 @@
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
     <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">289 MB/s · 0 allocs</text>
+    <text class="value" x="315.0" y="81">303 MB/s · 0 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="99.2" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="314.2" y="106">286 MB/s · 0 allocs</text>
+    <rect x="207" y="93" width="98.5" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="313.5" y="106">298 MB/s · 0 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
-    <rect x="207" y="118" width="98.0" height="17" rx="4" fill=""/>
-    <text class="value" x="313.0" y="131">283 MB/s · 0 allocs</text>
+    <rect x="207" y="118" width="99.6" height="17" rx="4" fill=""/>
+    <text class="value" x="314.6" y="131">301 MB/s · 0 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="98.8" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="313.8" y="156">285 MB/s · 1 alloc</text>
+    <rect x="207" y="143" width="97.4" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="312.4" y="156">295 MB/s · 1 alloc</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="94.7" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="309.7" y="181">273 MB/s · 6 allocs</text>
+    <rect x="207" y="168" width="94.8" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="309.8" y="181">287 MB/s · 6 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="98.4" height="17" rx="4" fill=""/>
-    <text class="value" x="313.4" y="206">284 MB/s · 1 alloc</text>
+    <rect x="207" y="193" width="97.8" height="17" rx="4" fill=""/>
+    <text class="value" x="312.8" y="206">296 MB/s · 1 alloc</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="61.4" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="276.4" y="231">177 MB/s · 24 allocs</text>
+    <rect x="207" y="218" width="60.2" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="275.2" y="231">182 MB/s · 24 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="67.4" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="282.4" y="256">195 MB/s · 16 allocs</text>
+    <rect x="207" y="243" width="67.3" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="282.3" y="256">204 MB/s · 16 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="85.0" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="300.0" y="281">245 MB/s · 5 allocs</text>
+    <rect x="207" y="268" width="85.2" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="300.2" y="281">258 MB/s · 5 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="97.1" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="312.1" y="306">280 MB/s · 2 allocs</text>
+    <rect x="207" y="293" width="96.9" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="311.9" y="306">293 MB/s · 2 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="99.8" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="784.8" y="81">1.8 GB/s · 0 allocs</text>
+    <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="785.0" y="81">1.9 GB/s · 0 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
-    <rect x="677" y="93" width="99.5" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="784.5" y="106">1.8 GB/s · 0 allocs</text>
+    <rect x="677" y="93" width="97.0" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="782.0" y="106">1.8 GB/s · 0 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="99.5" height="17" rx="4" fill=""/>
-    <text class="value" x="784.5" y="131">1.8 GB/s · 0 allocs</text>
+    <rect x="677" y="118" width="98.2" height="17" rx="4" fill=""/>
+    <text class="value" x="783.2" y="131">1.9 GB/s · 0 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="785.0" y="156">1.8 GB/s · 1 alloc</text>
+    <rect x="677" y="143" width="98.5" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="783.5" y="156">1.9 GB/s · 1 alloc</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="95.9" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="780.9" y="181">1.7 GB/s · 6 allocs</text>
+    <rect x="677" y="168" width="94.6" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="779.6" y="181">1.8 GB/s · 6 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="99.6" height="17" rx="4" fill=""/>
-    <text class="value" x="784.6" y="206">1.8 GB/s · 1 alloc</text>
+    <rect x="677" y="193" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="783.4" y="206">1.9 GB/s · 1 alloc</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
     <rect x="677" y="218" width="56.9" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="741.9" y="231">1.0 GB/s · 24 allocs</text>
+    <text class="value" x="741.9" y="231">1.1 GB/s · 24 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
-    <rect x="677" y="243" width="71.8" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="756.8" y="256">1.3 GB/s · 16 allocs</text>
+    <rect x="677" y="243" width="71.1" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="756.1" y="256">1.3 GB/s · 16 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="76.6" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="761.6" y="281">1.4 GB/s · 5 allocs</text>
+    <rect x="677" y="268" width="76.9" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="761.9" y="281">1.5 GB/s · 5 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="677" y="293" width="98.1" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="783.1" y="306">1.8 GB/s · 2 allocs</text>
+    <rect x="677" y="293" width="97.6" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="782.6" y="306">1.8 GB/s · 2 allocs</text>
     <text class="contract" x="985" y="53">2048 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
     <rect x="1147" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
     <text class="value" x="1255.0" y="81">1.9 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-stream</text>
-    <rect x="1147" y="93" width="97.5" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="1252.5" y="106">1.8 GB/s · 0 allocs</text>
+    <rect x="1147" y="93" width="98.9" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1253.9" y="106">1.9 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">ews-events</text>
-    <rect x="1147" y="118" width="99.1" height="17" rx="4" fill=""/>
-    <text class="value" x="1254.1" y="131">1.8 GB/s · 0 allocs</text>
+    <rect x="1147" y="118" width="99.7" height="17" rx="4" fill=""/>
+    <text class="value" x="1254.7" y="131">1.9 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gws</text>
-    <rect x="1147" y="143" width="98.7" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1253.7" y="156">1.8 GB/s · 1 alloc</text>
+    <rect x="1147" y="143" width="98.2" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1253.2" y="156">1.9 GB/s · 1 alloc</text>
     <text class="series" x="1135" y="181" text-anchor="end">gws-stream</text>
-    <rect x="1147" y="168" width="94.8" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="1249.8" y="181">1.8 GB/s · 6 allocs</text>
+    <rect x="1147" y="168" width="95.3" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="1250.3" y="181">1.8 GB/s · 6 allocs</text>
     <text class="series" x="1135" y="206" text-anchor="end">gws-events</text>
-    <rect x="1147" y="193" width="98.6" height="17" rx="4" fill=""/>
-    <text class="value" x="1253.6" y="206">1.8 GB/s · 1 alloc</text>
+    <rect x="1147" y="193" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="1253.4" y="206">1.9 GB/s · 1 alloc</text>
     <text class="series" x="1135" y="231" text-anchor="end">coder</text>
-    <rect x="1147" y="218" width="57.2" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="1212.2" y="231">1.1 GB/s · 24 allocs</text>
+    <rect x="1147" y="218" width="56.9" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="1211.9" y="231">1.1 GB/s · 24 allocs</text>
     <text class="series" x="1135" y="256" text-anchor="end">coder-stream</text>
-    <rect x="1147" y="243" width="69.4" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="1224.4" y="256">1.3 GB/s · 16 allocs</text>
+    <rect x="1147" y="243" width="68.6" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="1223.6" y="256">1.3 GB/s · 16 allocs</text>
     <text class="series" x="1135" y="281" text-anchor="end">gorilla</text>
-    <rect x="1147" y="268" width="78.3" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1233.3" y="281">1.5 GB/s · 5 allocs</text>
+    <rect x="1147" y="268" width="78.8" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1233.8" y="281">1.5 GB/s · 5 allocs</text>
     <text class="series" x="1135" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="1147" y="293" width="96.9" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="1251.9" y="306">1.8 GB/s · 2 allocs</text>
+    <rect x="1147" y="293" width="96.8" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="1251.8" y="306">1.8 GB/s · 2 allocs</text>
   </g>
   <g transform="translate(0,863)">
     <rect class="panel" x="25" y="0" width="1450" height="333" rx="10"/>
@@ -216,193 +216,193 @@
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
     <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">3.0 GB/s · 0 allocs</text>
+    <text class="value" x="315.0" y="81">3.1 GB/s · 0 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="99.5" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="314.5" y="106">3.0 GB/s · 0 allocs</text>
+    <rect x="207" y="93" width="99.7" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="314.7" y="106">3.1 GB/s · 0 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
-    <rect x="207" y="118" width="99.6" height="17" rx="4" fill=""/>
-    <text class="value" x="314.6" y="131">3.0 GB/s · 0 allocs</text>
+    <rect x="207" y="118" width="99.9" height="17" rx="4" fill=""/>
+    <text class="value" x="314.9" y="131">3.1 GB/s · 0 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="98.1" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="313.1" y="156">3.0 GB/s · 1 alloc</text>
+    <rect x="207" y="143" width="98.4" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="313.4" y="156">3.0 GB/s · 1 alloc</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="97.1" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="312.1" y="181">2.9 GB/s · 6 allocs</text>
+    <rect x="207" y="168" width="97.7" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="312.7" y="181">3.0 GB/s · 6 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="97.4" height="17" rx="4" fill=""/>
-    <text class="value" x="312.4" y="206">3.0 GB/s · 1 alloc</text>
+    <rect x="207" y="193" width="97.9" height="17" rx="4" fill=""/>
+    <text class="value" x="312.9" y="206">3.0 GB/s · 1 alloc</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="33.2" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="248.2" y="231">1.0 GB/s · 61 allocs</text>
+    <rect x="207" y="218" width="33.0" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="248.0" y="231">1.0 GB/s · 61 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="52.9" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="267.9" y="256">1.6 GB/s · 16 allocs</text>
+    <rect x="207" y="243" width="53.8" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="268.8" y="256">1.7 GB/s · 16 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="49.3" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="264.3" y="281">1.5 GB/s · 16 allocs</text>
+    <rect x="207" y="268" width="49.1" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="264.1" y="281">1.5 GB/s · 16 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="44.0" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="259.0" y="306">1.3 GB/s · 2 allocs</text>
+    <rect x="207" y="293" width="45.3" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="260.3" y="306">1.4 GB/s · 2 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
     <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="785.0" y="81">19.7 GB/s · 0 allocs</text>
+    <text class="value" x="785.0" y="81">19.9 GB/s · 0 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
-    <rect x="677" y="93" width="99.6" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="784.6" y="106">19.6 GB/s · 0 allocs</text>
+    <rect x="677" y="93" width="99.4" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="784.4" y="106">19.8 GB/s · 0 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="98.9" height="17" rx="4" fill=""/>
-    <text class="value" x="783.9" y="131">19.4 GB/s · 0 allocs</text>
+    <rect x="677" y="118" width="100.0" height="17" rx="4" fill=""/>
+    <text class="value" x="785.0" y="131">19.9 GB/s · 0 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="98.6" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="783.6" y="156">19.4 GB/s · 1 alloc</text>
+    <rect x="677" y="143" width="98.5" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="783.5" y="156">19.6 GB/s · 1 alloc</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="97.2" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="782.2" y="181">19.1 GB/s · 6 allocs</text>
+    <rect x="677" y="168" width="97.8" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="782.8" y="181">19.5 GB/s · 6 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="98.5" height="17" rx="4" fill=""/>
-    <text class="value" x="783.5" y="206">19.4 GB/s · 1 alloc</text>
+    <rect x="677" y="193" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="783.4" y="206">19.6 GB/s · 1 alloc</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
-    <rect x="677" y="218" width="24.5" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="709.5" y="231">4.8 GB/s · 61 allocs</text>
+    <rect x="677" y="218" width="25.0" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="710.0" y="231">5.0 GB/s · 61 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
-    <rect x="677" y="243" width="55.3" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="740.3" y="256">10.9 GB/s · 16 allocs</text>
+    <rect x="677" y="243" width="56.0" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="741.0" y="256">11.2 GB/s · 16 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="31.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="716.4" y="281">6.2 GB/s · 16 allocs</text>
+    <rect x="677" y="268" width="32.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="717.0" y="281">6.4 GB/s · 16 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="677" y="293" width="46.0" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="731.0" y="306">9.0 GB/s · 2 allocs</text>
+    <rect x="677" y="293" width="46.8" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="731.8" y="306">9.3 GB/s · 2 allocs</text>
     <text class="contract" x="985" y="53">2048 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="99.4" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1254.4" y="81">13.9 GB/s · 0 allocs</text>
+    <rect x="1147" y="68" width="99.6" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1254.6" y="81">13.6 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-stream</text>
-    <rect x="1147" y="93" width="97.3" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="1252.3" y="106">13.6 GB/s · 0 allocs</text>
+    <rect x="1147" y="93" width="97.5" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1252.5" y="106">13.3 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">ews-events</text>
-    <rect x="1147" y="118" width="96.9" height="17" rx="4" fill=""/>
-    <text class="value" x="1251.9" y="131">13.6 GB/s · 0 allocs</text>
+    <rect x="1147" y="118" width="96.8" height="17" rx="4" fill=""/>
+    <text class="value" x="1251.8" y="131">13.2 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gws</text>
     <rect x="1147" y="143" width="100.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1255.0" y="156">14.0 GB/s · 1 alloc</text>
+    <text class="value" x="1255.0" y="156">13.7 GB/s · 1 alloc</text>
     <text class="series" x="1135" y="181" text-anchor="end">gws-stream</text>
-    <rect x="1147" y="168" width="96.1" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="1251.1" y="181">13.5 GB/s · 6 allocs</text>
+    <rect x="1147" y="168" width="97.5" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="1252.5" y="181">13.4 GB/s · 6 allocs</text>
     <text class="series" x="1135" y="206" text-anchor="end">gws-events</text>
-    <rect x="1147" y="193" width="98.2" height="17" rx="4" fill=""/>
-    <text class="value" x="1253.2" y="206">13.8 GB/s · 1 alloc</text>
+    <rect x="1147" y="193" width="98.4" height="17" rx="4" fill=""/>
+    <text class="value" x="1253.4" y="206">13.5 GB/s · 1 alloc</text>
     <text class="series" x="1135" y="231" text-anchor="end">coder</text>
-    <rect x="1147" y="218" width="26.7" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="1181.7" y="231">3.7 GB/s · 61 allocs</text>
+    <rect x="1147" y="218" width="27.5" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="1182.5" y="231">3.8 GB/s · 61 allocs</text>
     <text class="series" x="1135" y="256" text-anchor="end">coder-stream</text>
-    <rect x="1147" y="243" width="49.5" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="1204.5" y="256">6.9 GB/s · 16 allocs</text>
+    <rect x="1147" y="243" width="50.5" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="1205.5" y="256">6.9 GB/s · 16 allocs</text>
     <text class="series" x="1135" y="281" text-anchor="end">gorilla</text>
-    <rect x="1147" y="268" width="32.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1187.4" y="281">4.5 GB/s · 16 allocs</text>
+    <rect x="1147" y="268" width="34.2" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1189.2" y="281">4.7 GB/s · 16 allocs</text>
     <text class="series" x="1135" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="1147" y="293" width="52.3" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="1207.3" y="306">7.3 GB/s · 2 allocs</text>
+    <rect x="1147" y="293" width="54.3" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="1209.3" y="306">7.4 GB/s · 2 allocs</text>
   </g>
   <g transform="translate(0,1212)">
     <rect class="panel" x="25" y="0" width="1450" height="333" rx="10"/>
     <text class="group" x="45" y="27">256 KiB messages</text>
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="99.7" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="314.7" y="81">6.7 GB/s · 0 allocs</text>
+    <rect x="207" y="68" width="99.5" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="314.5" y="81">7.3 GB/s · 0 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="89.3" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="304.3" y="106">6.0 GB/s · 0 allocs</text>
+    <rect x="207" y="93" width="83.7" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="298.7" y="106">6.1 GB/s · 0 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
     <rect x="207" y="118" width="100.0" height="17" rx="4" fill=""/>
-    <text class="value" x="315.0" y="131">6.7 GB/s · 0 allocs</text>
+    <text class="value" x="315.0" y="131">7.3 GB/s · 0 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="53.5" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="268.5" y="156">3.6 GB/s · 5 allocs</text>
+    <rect x="207" y="143" width="49.8" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="264.8" y="156">3.6 GB/s · 5 allocs</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="93.9" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="308.9" y="181">6.3 GB/s · 12 allocs</text>
+    <rect x="207" y="168" width="87.7" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="302.7" y="181">6.4 GB/s · 12 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="53.7" height="17" rx="4" fill=""/>
-    <text class="value" x="268.7" y="206">3.6 GB/s · 5 allocs</text>
+    <rect x="207" y="193" width="49.3" height="17" rx="4" fill=""/>
+    <text class="value" x="264.3" y="206">3.6 GB/s · 5 allocs</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="41.2" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="256.2" y="231">2.8 GB/s · 97 allocs</text>
+    <rect x="207" y="218" width="36.0" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="251.0" y="231">2.6 GB/s · 97 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="55.8" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="270.8" y="256">3.7 GB/s · 72 allocs</text>
+    <rect x="207" y="243" width="56.2" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="271.2" y="256">4.1 GB/s · 72 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="41.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="256.4" y="281">2.8 GB/s · 24 allocs</text>
+    <rect x="207" y="268" width="38.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="253.0" y="281">2.8 GB/s · 24 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="27.2" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="242.2" y="306">1.8 GB/s · 2 allocs</text>
+    <rect x="207" y="293" width="25.8" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="240.8" y="306">1.9 GB/s · 2 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="99.8" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="784.8" y="81">41.5 GB/s · 0 allocs</text>
+    <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="785.0" y="81">38.9 GB/s · 0 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
-    <rect x="677" y="93" width="82.7" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="767.7" y="106">34.4 GB/s · 0 allocs</text>
+    <rect x="677" y="93" width="88.9" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="773.9" y="106">34.6 GB/s · 0 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="100.0" height="17" rx="4" fill=""/>
-    <text class="value" x="785.0" y="131">41.6 GB/s · 0 allocs</text>
+    <rect x="677" y="118" width="99.7" height="17" rx="4" fill=""/>
+    <text class="value" x="784.7" y="131">38.8 GB/s · 0 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="24.2" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="709.2" y="156">10.1 GB/s · 5 allocs</text>
+    <rect x="677" y="143" width="26.7" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="711.7" y="156">10.4 GB/s · 5 allocs</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="88.4" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="773.4" y="181">36.7 GB/s · 12 allocs</text>
+    <rect x="677" y="168" width="94.1" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="779.1" y="181">36.6 GB/s · 12 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="24.5" height="17" rx="4" fill=""/>
-    <text class="value" x="709.5" y="206">10.2 GB/s · 5 allocs</text>
+    <rect x="677" y="193" width="26.8" height="17" rx="4" fill=""/>
+    <text class="value" x="711.8" y="206">10.4 GB/s · 5 allocs</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
-    <rect x="677" y="218" width="23.9" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="708.9" y="231">9.9 GB/s · 96 allocs</text>
+    <rect x="677" y="218" width="25.6" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="710.6" y="231">10.0 GB/s · 96 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
-    <rect x="677" y="243" width="59.8" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="744.8" y="256">24.8 GB/s · 72 allocs</text>
+    <rect x="677" y="243" width="64.5" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="749.5" y="256">25.1 GB/s · 72 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="23.4" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="708.4" y="281">9.7 GB/s · 23 allocs</text>
+    <rect x="677" y="268" width="25.2" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="710.2" y="281">9.8 GB/s · 23 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="677" y="293" width="30.1" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="715.1" y="306">12.5 GB/s · 2 allocs</text>
+    <rect x="677" y="293" width="33.4" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="718.4" y="306">13.0 GB/s · 2 allocs</text>
     <text class="contract" x="985" y="53">2048 connections</text>
     <text class="series" x="1135" y="81" text-anchor="end">ews</text>
-    <rect x="1147" y="68" width="99.4" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="1254.4" y="81">8.2 GB/s · 0 allocs</text>
+    <rect x="1147" y="68" width="99.8" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1254.8" y="81">8.3 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="106" text-anchor="end">ews-stream</text>
-    <rect x="1147" y="93" width="99.6" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="1254.6" y="106">8.2 GB/s · 0 allocs</text>
+    <rect x="1147" y="93" width="99.8" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1254.8" y="106">8.3 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="131" text-anchor="end">ews-events</text>
-    <rect x="1147" y="118" width="99.3" height="17" rx="4" fill=""/>
-    <text class="value" x="1254.3" y="131">8.2 GB/s · 0 allocs</text>
+    <rect x="1147" y="118" width="99.8" height="17" rx="4" fill=""/>
+    <text class="value" x="1254.8" y="131">8.3 GB/s · 0 allocs</text>
     <text class="series" x="1135" y="156" text-anchor="end">gws</text>
-    <rect x="1147" y="143" width="60.5" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="1215.5" y="156">5.0 GB/s · 5 allocs</text>
+    <rect x="1147" y="143" width="60.6" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1215.6" y="156">5.0 GB/s · 5 allocs</text>
     <text class="series" x="1135" y="181" text-anchor="end">gws-stream</text>
     <rect x="1147" y="168" width="100.0" height="17" rx="4" fill="#f2c14e"/>
     <text class="value" x="1255.0" y="181">8.3 GB/s · 12 allocs</text>
     <text class="series" x="1135" y="206" text-anchor="end">gws-events</text>
-    <rect x="1147" y="193" width="60.4" height="17" rx="4" fill=""/>
-    <text class="value" x="1215.4" y="206">5.0 GB/s · 5 allocs</text>
+    <rect x="1147" y="193" width="60.5" height="17" rx="4" fill=""/>
+    <text class="value" x="1215.5" y="206">5.0 GB/s · 5 allocs</text>
     <text class="series" x="1135" y="231" text-anchor="end">coder</text>
-    <rect x="1147" y="218" width="57.9" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="1212.9" y="231">4.8 GB/s · 96 allocs</text>
+    <rect x="1147" y="218" width="58.0" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="1213.0" y="231">4.8 GB/s · 96 allocs</text>
     <text class="series" x="1135" y="256" text-anchor="end">coder-stream</text>
-    <rect x="1147" y="243" width="92.7" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="1247.7" y="256">7.7 GB/s · 72 allocs</text>
+    <rect x="1147" y="243" width="92.6" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="1247.6" y="256">7.7 GB/s · 72 allocs</text>
     <text class="series" x="1135" y="281" text-anchor="end">gorilla</text>
-    <rect x="1147" y="268" width="58.3" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="1213.3" y="281">4.8 GB/s · 23 allocs</text>
+    <rect x="1147" y="268" width="58.5" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="1213.5" y="281">4.8 GB/s · 23 allocs</text>
     <text class="series" x="1135" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="1147" y="293" width="78.0" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="1233.0" y="306">6.5 GB/s · 2 allocs</text>
+    <rect x="1147" y="293" width="78.5" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="1233.5" y="306">6.5 GB/s · 2 allocs</text>
   </g>
   <g transform="translate(0,1561)">
     <rect class="panel" x="25" y="0" width="1450" height="333" rx="10"/>
@@ -410,65 +410,65 @@
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
     <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">9.3 GB/s · 3 allocs</text>
+    <text class="value" x="315.0" y="81">9.6 GB/s · 3 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="63.2" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="278.2" y="106">5.9 GB/s · 3 allocs</text>
+    <rect x="207" y="93" width="64.5" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="279.5" y="106">6.2 GB/s · 3 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
-    <rect x="207" y="118" width="99.4" height="17" rx="4" fill=""/>
-    <text class="value" x="314.4" y="131">9.3 GB/s · 3 allocs</text>
+    <rect x="207" y="118" width="98.6" height="17" rx="4" fill=""/>
+    <text class="value" x="313.6" y="131">9.4 GB/s · 3 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="48.7" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="263.7" y="156">4.5 GB/s · 10 allocs</text>
+    <rect x="207" y="143" width="46.3" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="261.3" y="156">4.4 GB/s · 12 allocs</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="80.5" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="295.5" y="181">7.5 GB/s · 57 allocs</text>
+    <rect x="207" y="168" width="72.7" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="287.7" y="181">7.0 GB/s · 57 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="47.2" height="17" rx="4" fill=""/>
-    <text class="value" x="262.2" y="206">4.4 GB/s · 10 allocs</text>
+    <rect x="207" y="193" width="45.4" height="17" rx="4" fill=""/>
+    <text class="value" x="260.4" y="206">4.3 GB/s · 12 allocs</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="45.0" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="260.0" y="231">4.2 GB/s · 128 allocs</text>
+    <rect x="207" y="218" width="43.4" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="258.4" y="231">4.2 GB/s · 128 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="47.9" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="262.9" y="256">4.5 GB/s · 523 allocs</text>
+    <rect x="207" y="243" width="44.6" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="259.6" y="256">4.3 GB/s · 523 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="43.5" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="258.5" y="281">4.0 GB/s · 35 allocs</text>
+    <rect x="207" y="268" width="41.6" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="256.6" y="281">4.0 GB/s · 35 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="19.1" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="234.1" y="306">1.8 GB/s · 5 allocs</text>
+    <rect x="207" y="293" width="19.0" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="234.0" y="306">1.8 GB/s · 5 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="785.0" y="81">9.3 GB/s · 3 allocs</text>
+    <rect x="677" y="68" width="99.1" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="784.1" y="81">9.2 GB/s · 3 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
-    <rect x="677" y="93" width="79.1" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="764.1" y="106">7.3 GB/s · 3 allocs</text>
+    <rect x="677" y="93" width="78.6" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="763.6" y="106">7.3 GB/s · 3 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="99.0" height="17" rx="4" fill=""/>
-    <text class="value" x="784.0" y="131">9.2 GB/s · 3 allocs</text>
+    <rect x="677" y="118" width="100.0" height="17" rx="4" fill=""/>
+    <text class="value" x="785.0" y="131">9.3 GB/s · 3 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="48.4" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="733.4" y="156">4.5 GB/s · 8 allocs</text>
+    <rect x="677" y="143" width="45.5" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="730.5" y="156">4.2 GB/s · 8 allocs</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="82.7" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="767.7" y="181">7.7 GB/s · 57 allocs</text>
+    <rect x="677" y="168" width="85.9" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="770.9" y="181">8.0 GB/s · 57 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="46.8" height="17" rx="4" fill=""/>
-    <text class="value" x="731.8" y="206">4.3 GB/s · 8 allocs</text>
+    <rect x="677" y="193" width="51.2" height="17" rx="4" fill=""/>
+    <text class="value" x="736.2" y="206">4.8 GB/s · 8 allocs</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
-    <rect x="677" y="218" width="48.8" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="733.8" y="231">4.5 GB/s · 125 allocs</text>
+    <rect x="677" y="218" width="51.9" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="736.9" y="231">4.8 GB/s · 125 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
-    <rect x="677" y="243" width="79.3" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="764.3" y="256">7.3 GB/s · 523 allocs</text>
+    <rect x="677" y="243" width="77.7" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="762.7" y="256">7.2 GB/s · 523 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="49.1" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="734.1" y="281">4.5 GB/s · 32 allocs</text>
+    <rect x="677" y="268" width="48.2" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="733.2" y="281">4.5 GB/s · 32 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="677" y="293" width="72.9" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="757.9" y="306">6.7 GB/s · 5 allocs</text>
+    <rect x="677" y="293" width="74.0" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="759.0" y="306">6.9 GB/s · 5 allocs</text>
     <text class="contract" x="985" y="53">2048 connections</text>
   </g>
   <g transform="translate(0,1910)">
@@ -476,63 +476,63 @@
     <text class="group" x="45" y="27">6144 KiB messages</text>
     <text class="contract" x="45" y="53">1 connection</text>
     <text class="series" x="195" y="81" text-anchor="end">ews</text>
-    <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="315.0" y="81">9.9 GB/s · 3 allocs</text>
+    <rect x="207" y="68" width="99.7" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="314.7" y="81">9.7 GB/s · 3 allocs</text>
     <text class="series" x="195" y="106" text-anchor="end">ews-stream</text>
-    <rect x="207" y="93" width="63.0" height="17" rx="4" fill="#a3e4b0"/>
-    <text class="value" x="278.0" y="106">6.2 GB/s · 3 allocs</text>
+    <rect x="207" y="93" width="66.5" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="281.5" y="106">6.5 GB/s · 3 allocs</text>
     <text class="series" x="195" y="131" text-anchor="end">ews-events</text>
-    <rect x="207" y="118" width="99.7" height="17" rx="4" fill=""/>
-    <text class="value" x="314.7" y="131">9.9 GB/s · 3 allocs</text>
+    <rect x="207" y="118" width="100.0" height="17" rx="4" fill=""/>
+    <text class="value" x="315.0" y="131">9.7 GB/s · 3 allocs</text>
     <text class="series" x="195" y="156" text-anchor="end">gws</text>
-    <rect x="207" y="143" width="48.0" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="263.0" y="156">4.8 GB/s · 11 allocs</text>
+    <rect x="207" y="143" width="45.7" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="260.7" y="156">4.5 GB/s · 15 allocs</text>
     <text class="series" x="195" y="181" text-anchor="end">gws-stream</text>
-    <rect x="207" y="168" width="73.3" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="288.3" y="181">7.3 GB/s · 153 allocs</text>
+    <rect x="207" y="168" width="78.1" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="293.1" y="181">7.6 GB/s · 153 allocs</text>
     <text class="series" x="195" y="206" text-anchor="end">gws-events</text>
-    <rect x="207" y="193" width="48.5" height="17" rx="4" fill=""/>
-    <text class="value" x="263.5" y="206">4.8 GB/s · 11 allocs</text>
+    <rect x="207" y="193" width="45.5" height="17" rx="4" fill=""/>
+    <text class="value" x="260.5" y="206">4.4 GB/s · 15 allocs</text>
     <text class="series" x="195" y="231" text-anchor="end">coder</text>
-    <rect x="207" y="218" width="41.4" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="256.4" y="231">4.1 GB/s · 144 allocs</text>
+    <rect x="207" y="218" width="42.3" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="257.3" y="231">4.1 GB/s · 144 allocs</text>
     <text class="series" x="195" y="256" text-anchor="end">coder-stream</text>
-    <rect x="207" y="243" width="43.3" height="17" rx="4" fill="#e76f9a"/>
-    <text class="value" x="258.3" y="256">4.3 GB/s · 1547 allocs</text>
+    <rect x="207" y="243" width="45.5" height="17" rx="4" fill="#e76f9a"/>
+    <text class="value" x="260.5" y="256">4.4 GB/s · 1547 allocs</text>
     <text class="series" x="195" y="281" text-anchor="end">gorilla</text>
-    <rect x="207" y="268" width="40.3" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="255.3" y="281">4.0 GB/s · 39 allocs</text>
+    <rect x="207" y="268" width="41.0" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="256.0" y="281">4.0 GB/s · 39 allocs</text>
     <text class="series" x="195" y="306" text-anchor="end">gorilla-stream</text>
-    <rect x="207" y="293" width="17.8" height="17" rx="4" fill="#e8d5a3"/>
-    <text class="value" x="232.8" y="306">1.8 GB/s · 5 allocs</text>
+    <rect x="207" y="293" width="19.1" height="17" rx="4" fill="#e8d5a3"/>
+    <text class="value" x="234.1" y="306">1.9 GB/s · 5 allocs</text>
     <text class="contract" x="515" y="53">128 connections</text>
     <text class="series" x="665" y="81" text-anchor="end">ews</text>
-    <rect x="677" y="68" width="76.9" height="17" rx="4" fill="#50c878"/>
-    <text class="value" x="761.9" y="81">4.9 GB/s · 3 allocs</text>
+    <rect x="677" y="68" width="75.8" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="760.8" y="81">4.8 GB/s · 3 allocs</text>
     <text class="series" x="665" y="106" text-anchor="end">ews-stream</text>
     <rect x="677" y="93" width="100.0" height="17" rx="4" fill="#a3e4b0"/>
     <text class="value" x="785.0" y="106">6.4 GB/s · 3 allocs</text>
     <text class="series" x="665" y="131" text-anchor="end">ews-events</text>
-    <rect x="677" y="118" width="77.4" height="17" rx="4" fill=""/>
-    <text class="value" x="762.4" y="131">4.9 GB/s · 3 allocs</text>
+    <rect x="677" y="118" width="75.7" height="17" rx="4" fill=""/>
+    <text class="value" x="760.7" y="131">4.8 GB/s · 3 allocs</text>
     <text class="series" x="665" y="156" text-anchor="end">gws</text>
-    <rect x="677" y="143" width="53.4" height="17" rx="4" fill="#ef8354"/>
-    <text class="value" x="738.4" y="156">3.4 GB/s · 9 allocs</text>
+    <rect x="677" y="143" width="52.6" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="737.6" y="156">3.4 GB/s · 10 allocs</text>
     <text class="series" x="665" y="181" text-anchor="end">gws-stream</text>
-    <rect x="677" y="168" width="98.2" height="17" rx="4" fill="#f2c14e"/>
-    <text class="value" x="783.2" y="181">6.3 GB/s · 153 allocs</text>
+    <rect x="677" y="168" width="98.8" height="17" rx="4" fill="#f2c14e"/>
+    <text class="value" x="783.8" y="181">6.3 GB/s · 153 allocs</text>
     <text class="series" x="665" y="206" text-anchor="end">gws-events</text>
-    <rect x="677" y="193" width="53.3" height="17" rx="4" fill=""/>
-    <text class="value" x="738.3" y="206">3.4 GB/s · 9 allocs</text>
+    <rect x="677" y="193" width="52.5" height="17" rx="4" fill=""/>
+    <text class="value" x="737.5" y="206">3.4 GB/s · 10 allocs</text>
     <text class="series" x="665" y="231" text-anchor="end">coder</text>
-    <rect x="677" y="218" width="56.9" height="17" rx="4" fill="#b388eb"/>
-    <text class="value" x="741.9" y="231">3.6 GB/s · 141 allocs</text>
+    <rect x="677" y="218" width="56.6" height="17" rx="4" fill="#b388eb"/>
+    <text class="value" x="741.6" y="231">3.6 GB/s · 141 allocs</text>
     <text class="series" x="665" y="256" text-anchor="end">coder-stream</text>
     <rect x="677" y="243" width="98.9" height="17" rx="4" fill="#e76f9a"/>
     <text class="value" x="783.9" y="256">6.3 GB/s · 1547 allocs</text>
     <text class="series" x="665" y="281" text-anchor="end">gorilla</text>
-    <rect x="677" y="268" width="57.1" height="17" rx="4" fill="#c9a86a"/>
-    <text class="value" x="742.1" y="281">3.6 GB/s · 35 allocs</text>
+    <rect x="677" y="268" width="56.5" height="17" rx="4" fill="#c9a86a"/>
+    <text class="value" x="741.5" y="281">3.6 GB/s · 36 allocs</text>
     <text class="series" x="665" y="306" text-anchor="end">gorilla-stream</text>
     <rect x="677" y="293" width="92.7" height="17" rx="4" fill="#e8d5a3"/>
     <text class="value" x="777.7" y="306">5.9 GB/s · 5 allocs</text>

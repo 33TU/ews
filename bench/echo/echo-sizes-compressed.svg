@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="620" viewBox="0 0 1500 620" role="img" aria-labelledby="title desc">
   <title id="title">Echo by payload size, compressed with context takeover, 128 connections</title>
-  <desc id="desc">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
+  <desc id="desc">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
   <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d8dee9}.title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:700}.subtitle{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;fill:#aab4c3}.group{font-family:ui-sans-serif,system-ui,sans-serif;font-size:18px;font-weight:650}.contract{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:650;fill:#9eabbc}.series{font-size:13px;fill:#c4ccd8}.value{font-size:13px;font-weight:650}.panel{fill:#151c27}</style>
   <rect width="1500" height="620" rx="14" fill="#10151d"/>
   <text class="title" x="40" y="48">Echo by payload size, compressed with context takeover, 128 connections</text>
-  <text class="subtitle" x="40" y="76">go1.27.1-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
+  <text class="subtitle" x="40" y="76">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
   <rect x="40" y="94" width="14" height="14" rx="3" fill="#50c878"/><text class="series" x="62" y="106">ews</text>
   <rect x="129" y="94" width="14" height="14" rx="3" fill="#ef8354"/><text class="series" x="151" y="106">gws</text>
   <rect x="218" y="94" width="14" height="14" rx="3" fill="#b388eb"/><text class="series" x="240" y="106">coder</text>
@@ -14,43 +14,43 @@
     <line x1="45" y1="370" x2="1455" y2="370" stroke="#2a3442" stroke-width="1"/>
     <text class="group" x="221" y="400" text-anchor="middle">64 B messages</text>
     <rect x="89" y="70.0" width="72" height="300.0" rx="4" fill="#50c878"/>
-    <text class="value" x="125" y="46.0" text-anchor="middle">66 MB/s</text>
+    <text class="value" x="125" y="46.0" text-anchor="middle">69 MB/s</text>
     <text class="series" x="125" y="62.0" text-anchor="middle">0 allocs</text>
-    <rect x="185" y="139.5" width="72" height="230.5" rx="4" fill="#ef8354"/>
-    <text class="value" x="221" y="115.5" text-anchor="middle">51 MB/s</text>
-    <text class="series" x="221" y="131.5" text-anchor="middle">1 alloc</text>
-    <rect x="281" y="126.4" width="72" height="243.6" rx="4" fill="#b388eb"/>
-    <text class="value" x="317" y="102.4" text-anchor="middle">54 MB/s</text>
-    <text class="series" x="317" y="118.4" text-anchor="middle">13 allocs</text>
+    <rect x="185" y="143.0" width="72" height="227.0" rx="4" fill="#ef8354"/>
+    <text class="value" x="221" y="119.0" text-anchor="middle">52 MB/s</text>
+    <text class="series" x="221" y="135.0" text-anchor="middle">1 alloc</text>
+    <rect x="281" y="126.9" width="72" height="243.1" rx="4" fill="#b388eb"/>
+    <text class="value" x="317" y="102.9" text-anchor="middle">56 MB/s</text>
+    <text class="series" x="317" y="118.9" text-anchor="middle">13 allocs</text>
     <text class="group" x="573" y="400" text-anchor="middle">1 KiB messages</text>
     <rect x="441" y="70.0" width="72" height="300.0" rx="4" fill="#50c878"/>
     <text class="value" x="477" y="46.0" text-anchor="middle">1.0 GB/s</text>
     <text class="series" x="477" y="62.0" text-anchor="middle">0 allocs</text>
-    <rect x="537" y="135.5" width="72" height="234.5" rx="4" fill="#ef8354"/>
-    <text class="value" x="573" y="111.5" text-anchor="middle">795 MB/s</text>
-    <text class="series" x="573" y="127.5" text-anchor="middle">1 alloc</text>
-    <rect x="633" y="144.8" width="72" height="225.2" rx="4" fill="#b388eb"/>
-    <text class="value" x="669" y="120.8" text-anchor="middle">763 MB/s</text>
-    <text class="series" x="669" y="136.8" text-anchor="middle">16 allocs</text>
+    <rect x="537" y="142.1" width="72" height="227.9" rx="4" fill="#ef8354"/>
+    <text class="value" x="573" y="118.1" text-anchor="middle">791 MB/s</text>
+    <text class="series" x="573" y="134.1" text-anchor="middle">1 alloc</text>
+    <rect x="633" y="144.1" width="72" height="225.9" rx="4" fill="#b388eb"/>
+    <text class="value" x="669" y="120.1" text-anchor="middle">784 MB/s</text>
+    <text class="series" x="669" y="136.1" text-anchor="middle">16 allocs</text>
     <text class="group" x="925" y="400" text-anchor="middle">16 KiB messages</text>
     <rect x="793" y="70.0" width="72" height="300.0" rx="4" fill="#50c878"/>
-    <text class="value" x="829" y="46.0" text-anchor="middle">8.2 GB/s</text>
+    <text class="value" x="829" y="46.0" text-anchor="middle">8.3 GB/s</text>
     <text class="series" x="829" y="62.0" text-anchor="middle">0 allocs</text>
     <rect x="889" y="90.0" width="72" height="280.0" rx="4" fill="#ef8354"/>
-    <text class="value" x="925" y="66.0" text-anchor="middle">7.7 GB/s</text>
+    <text class="value" x="925" y="66.0" text-anchor="middle">7.8 GB/s</text>
     <text class="series" x="925" y="82.0" text-anchor="middle">1 alloc</text>
-    <rect x="985" y="203.6" width="72" height="166.4" rx="4" fill="#b388eb"/>
-    <text class="value" x="1021" y="179.6" text-anchor="middle">4.6 GB/s</text>
-    <text class="series" x="1021" y="195.6" text-anchor="middle">25 allocs</text>
+    <rect x="985" y="200.7" width="72" height="169.3" rx="4" fill="#b388eb"/>
+    <text class="value" x="1021" y="176.7" text-anchor="middle">4.7 GB/s</text>
+    <text class="series" x="1021" y="192.7" text-anchor="middle">25 allocs</text>
     <text class="group" x="1277" y="400" text-anchor="middle">256 KiB messages</text>
     <rect x="1145" y="70.0" width="72" height="300.0" rx="4" fill="#50c878"/>
     <text class="value" x="1181" y="46.0" text-anchor="middle">20.4 GB/s</text>
     <text class="series" x="1181" y="62.0" text-anchor="middle">0 allocs</text>
-    <rect x="1241" y="293.7" width="72" height="76.3" rx="4" fill="#ef8354"/>
-    <text class="value" x="1277" y="269.7" text-anchor="middle">5.2 GB/s</text>
-    <text class="series" x="1277" y="285.7" text-anchor="middle">16 allocs</text>
-    <rect x="1337" y="264.1" width="72" height="105.9" rx="4" fill="#b388eb"/>
-    <text class="value" x="1373" y="240.1" text-anchor="middle">7.2 GB/s</text>
-    <text class="series" x="1373" y="256.1" text-anchor="middle">32 allocs</text>
+    <rect x="1241" y="291.4" width="72" height="78.6" rx="4" fill="#ef8354"/>
+    <text class="value" x="1277" y="267.4" text-anchor="middle">5.3 GB/s</text>
+    <text class="series" x="1277" y="283.4" text-anchor="middle">16 allocs</text>
+    <rect x="1337" y="263.0" width="72" height="107.0" rx="4" fill="#b388eb"/>
+    <text class="value" x="1373" y="239.0" text-anchor="middle">7.3 GB/s</text>
+    <text class="series" x="1373" y="255.0" text-anchor="middle">32 allocs</text>
   </g>
 </svg>
