@@ -373,9 +373,29 @@ func (q *Queue) closeTransport() {
 	conn.Close()
 }
 
+// arenaSpan returns the queued bytes in wire order when they already lie
+// together in the arena. Prepared frames live elsewhere, and replacing a
+// waiting pong can leave a gap or move its bytes past a later frame.
+func (q *Queue) arenaSpan() []byte {
+	segments := q.flushSegments
+	if q.flushing == nil || segments[len(segments)-1].ext != nil {
+		return nil
+	}
+	start := segments[0].start
+	end := start
+	for _, s := range segments {
+		if s.ext != nil || s.start != end {
+			return nil
+		}
+		end = s.end
+	}
+	return q.flushing.b[start:end]
+}
+
 // flush writes the writer-side frames under the transport lock only, so
-// enqueue keeps going while a slow peer is being written to: one writev on a
-// socket, one coalesced write elsewhere.
+// enqueue keeps going while a slow peer is being written to. A contiguous
+// burst needs one write. Other bursts use writev on sockets and a coalescing
+// buffer elsewhere.
 func (q *Queue) flush() error {
 	c := q.c
 	c.iomu.Lock()
@@ -391,6 +411,11 @@ func (q *Queue) flush() error {
 		if frame == nil {
 			frame = q.flushing.b[s.start:s.end]
 		}
+		_, err := c.conn.Write(frame)
+		return err
+	}
+
+	if frame := q.arenaSpan(); frame != nil {
 		_, err := c.conn.Write(frame)
 		return err
 	}
