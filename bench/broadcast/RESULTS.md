@@ -1,6 +1,6 @@
 # Broadcast benchmark results
 
-Run at ews commit `5387555` with `go test -run '^$' -bench Broadcast -benchtime 1s`; tables and charts generated from the saved output by `go run ../cmd/results` on 2026-09-26.
+Run at ews commit `fdfc9a5` with `go test -run '^$' -bench Broadcast -benchtime 1s`; tables and charts generated from the saved output by `go run ../cmd/results` on 2026-12-16.
 
 ![broadcast-plain](broadcast-plain.svg)
 
@@ -11,11 +11,11 @@ Run at ews commit `5387555` with `go test -run '^$' -bench Broadcast -benchtime 
 ## Setup
 
 - CPU: AMD Ryzen 9 9950X3D 16-Core Processor
-- Kernel: 7.2.2-1-cachyos
-- Go: go1.27.1-X:nodwarf5, default build: SWAR masking and the shift-based UTF-8 validator
+- Kernel: 7.3.8-1-cachyos
+- Go: go1.27.5-X:nodwarf5, default build: SWAR masking and the shift-based UTF-8 validator
 - GOMAXPROCS: 8
-- gws: v1.10.2
-- coder/websocket: v1.8.15
+- gws: v1.10.3
+- coder/websocket: v1.8.16
 - gorilla/websocket: v1.5.3
 
 One message of 256 bytes, 4 KiB, 64 KiB or 256 KiB delivered to every connected client, timed until all clients have received it. Servers run behind `httptest` on loopback TCP and every client is the same ews reader, so the read side costs the same for all servers and differences come from the broadcast path. Throughput is in messages delivered per second. CPU per message is the process's user and system time over the timed rounds divided by messages delivered; it includes the clients' reads, which are the same for every server, so differences between columns are the servers'. Allocations are process-wide per round, so ews's few are the `Prepared` made once per round, not per recipient.
@@ -31,70 +31,70 @@ Compression is permessage-deflate at flate level 1 with 15-bit windows, with and
 
 | Size | Conns | ews | ews-sync | gws | gorilla | CPU/msg ews / ews-sync / gws / gorilla | allocs/op ews / ews-sync / gws / gorilla |
 |---|---|---|---|---|---|---|---|
-| 256 B | 128 | 1.64M msgs/s | 709k msgs/s | 1.62M msgs/s | 667k msgs/s | 2.5 µs / 3.1 µs / 2.5 µs / 3.2 µs | 2 / 2 / 259 (9 KB) / 15 (11 KB) |
-| 256 B | 512 | 2.04M msgs/s | 738k msgs/s | 2.01M msgs/s | 697k msgs/s | 2.3 µs / 3.1 µs / 2.4 µs / 3.2 µs | 2 / 2 / 1027 (36 KB) / 15 (11 KB) |
-| 256 B | 2048 | 2.12M msgs/s | 763k msgs/s | 2.14M msgs/s | 720k msgs/s | 2.3 µs / 3.1 µs / 2.3 µs / 3.2 µs | 2 / 2 / 4099 (144 KB) / 15 (11 KB) |
-| 256 B | 8192 | 1.66M msgs/s | 673k msgs/s | 1.66M msgs/s | 627k msgs/s | 3.2 µs / 3.4 µs / 3.1 µs / 3.5 µs | 2 / 2 / 16391 (579 KB) / 15 (11 KB) |
-| 4 KiB | 128 | 1.47M msgs/s | 650k msgs/s | 1.47M msgs/s | 608k msgs/s | 2.9 µs / 3.5 µs / 2.9 µs / 3.7 µs | 2 (4 KB) / 2 (4 KB) / 259 (9 KB) / 15 (20 KB) |
-| 4 KiB | 512 | 1.79M msgs/s | 688k msgs/s | 1.80M msgs/s | 641k msgs/s | 2.7 µs / 3.4 µs / 2.8 µs / 3.6 µs | 2 (4 KB) / 2 (4 KB) / 1027 (36 KB) / 15 (20 KB) |
-| 4 KiB | 2048 | 1.87M msgs/s | 693k msgs/s | 1.89M msgs/s | 650k msgs/s | 2.7 µs / 3.4 µs / 2.8 µs / 3.6 µs | 2 (4 KB) / 2 (4 KB) / 4099 (144 KB) / 15 (20 KB) |
-| 4 KiB | 8192 | 1.09M msgs/s | 549k msgs/s | 1.13M msgs/s | 507k msgs/s | 5.1 µs / 4.2 µs / 4.9 µs / 4.4 µs | 2 (4 KB) / 2 (4 KB) / 16387 (576 KB) / 15 (20 KB) |
-| 64 KiB | 128 | 767k msgs/s | 174k msgs/s | 778k msgs/s | 171k msgs/s | 6.0 µs / 7.6 µs / 5.9 µs / 8.0 µs | 2 (72 KB) / 2 (72 KB) / 259 (9 KB) / 21 (164 KB) |
-| 64 KiB | 512 | 1.02M msgs/s | 181k msgs/s | 1.01M msgs/s | 176k msgs/s | 5.1 µs / 7.3 µs / 5.1 µs / 7.5 µs | 2 (72 KB) / 2 (72 KB) / 1027 (36 KB) / 21 (164 KB) |
-| 64 KiB | 2048 | 417k msgs/s | 191k msgs/s | 419k msgs/s | 187k msgs/s | 14.6 µs / 7.1 µs / 14.8 µs / 7.3 µs | 2 (72 KB) / 2 (72 KB) / 4099 (149 KB) / 21 (164 KB) |
-| 64 KiB | 8192 | 265k msgs/s | 178k msgs/s | 270k msgs/s | 175k msgs/s | 25.2 µs / 7.7 µs / 25.2 µs / 7.8 µs | 2 (73 KB) / 2 (72 KB) / 16387 (576 KB) / 21 (164 KB) |
-| 256 KiB | 128 | 323k msgs/s | 74k msgs/s | 321k msgs/s | 74k msgs/s | 16.9 µs / 21.3 µs / 17.1 µs / 21.9 µs | 2 (268 KB) / 2 (275 KB) / 261 (277 KB) / 21 (603 KB) |
-| 256 KiB | 512 | 198k msgs/s | 74k msgs/s | 196k msgs/s | 73k msgs/s | 33.0 µs / 21.0 µs / 33.2 µs / 21.3 µs | 2 (266 KB) / 2 (267 KB) / 1029 (304 KB) / 21 (572 KB) |
-| 256 KiB | 2048 | 77k msgs/s | 73k msgs/s | 77k msgs/s | 67k msgs/s | 93.1 µs / 21.0 µs / 93.1 µs / 23.2 µs | 2 (264 KB) / 2 (275 KB) / 4101 (460 KB) / 21 (548 KB) |
-| 256 KiB | 8192 | 71k msgs/s | 66k msgs/s | 71k msgs/s | 65k msgs/s | 99.1 µs / 22.6 µs / 98.9 µs / 22.9 µs | 2 (292 KB) / 2 (264 KB) / 16398 (845 KB) / 21 (548 KB) |
-| 2 MiB | 128 | 32k msgs/s | 10k msgs/s | 35k msgs/s | 9k msgs/s | 207.6 µs / 160.7 µs / 186.5 µs / 172.4 µs | 3 (2262 KB) / 3 (2492 KB) / 262 (2234 KB) / 24 (4960 KB) |
-| 6 MiB | 128 | 3k msgs/s | 3k msgs/s | 3k msgs/s | 3k msgs/s | 2541.5 µs / 469.1 µs / 2832.1 µs / 457.3 µs | 2 (6152 KB) / 4 (8002 KB) / 262 (6162 KB) / 21 (12324 KB) |
+| 256 B | 128 | 1.72M msgs/s | 744k msgs/s | 1.69M msgs/s | 697k msgs/s | 2.4 µs / 2.9 µs / 2.5 µs / 3.1 µs | 2 / 2 / 259 (9 KB) / 15 (11 KB) |
+| 256 B | 512 | 2.09M msgs/s | 775k msgs/s | 2.08M msgs/s | 732k msgs/s | 2.3 µs / 2.9 µs / 2.3 µs / 3.0 µs | 2 / 2 / 1027 (36 KB) / 15 (11 KB) |
+| 256 B | 2048 | 2.22M msgs/s | 784k msgs/s | 2.23M msgs/s | 744k msgs/s | 2.3 µs / 2.9 µs / 2.3 µs / 3.0 µs | 2 / 2 / 4099 (144 KB) / 15 (11 KB) |
+| 256 B | 8192 | 1.69M msgs/s | 660k msgs/s | 1.72M msgs/s | 621k msgs/s | 3.2 µs / 3.3 µs / 3.1 µs / 3.4 µs | 3 / 2 / 16387 (576 KB) / 15 (11 KB) |
+| 4 KiB | 128 | 1.54M msgs/s | 684k msgs/s | 1.53M msgs/s | 645k msgs/s | 2.8 µs / 3.3 µs / 2.9 µs / 3.5 µs | 2 (4 KB) / 2 (4 KB) / 259 (9 KB) / 15 (20 KB) |
+| 4 KiB | 512 | 1.86M msgs/s | 715k msgs/s | 1.86M msgs/s | 670k msgs/s | 2.7 µs / 3.3 µs / 2.7 µs / 3.4 µs | 2 (4 KB) / 2 (4 KB) / 1027 (36 KB) / 15 (20 KB) |
+| 4 KiB | 2048 | 1.95M msgs/s | 715k msgs/s | 1.97M msgs/s | 672k msgs/s | 2.8 µs / 3.3 µs / 2.8 µs / 3.4 µs | 2 (4 KB) / 2 (4 KB) / 4099 (144 KB) / 15 (20 KB) |
+| 4 KiB | 8192 | 1.16M msgs/s | 547k msgs/s | 1.15M msgs/s | 519k msgs/s | 5.0 µs / 4.1 µs / 5.0 µs / 4.2 µs | 2 (4 KB) / 2 (4 KB) / 16387 (576 KB) / 15 (20 KB) |
+| 64 KiB | 128 | 734k msgs/s | 197k msgs/s | 742k msgs/s | 191k msgs/s | 6.7 µs / 6.7 µs / 6.5 µs / 7.2 µs | 2 (72 KB) / 2 (72 KB) / 259 (9 KB) / 21 (165 KB) |
+| 64 KiB | 512 | 1.02M msgs/s | 200k msgs/s | 1.01M msgs/s | 197k msgs/s | 5.3 µs / 6.5 µs / 5.3 µs / 6.6 µs | 2 (72 KB) / 2 (72 KB) / 1027 (36 KB) / 21 (165 KB) |
+| 64 KiB | 2048 | 401k msgs/s | 201k msgs/s | 400k msgs/s | 197k msgs/s | 15.6 µs / 6.5 µs / 15.6 µs / 6.6 µs | 2 (72 KB) / 2 (73 KB) / 4099 (148 KB) / 21 (165 KB) |
+| 64 KiB | 8192 | 261k msgs/s | 181k msgs/s | 262k msgs/s | 183k msgs/s | 25.8 µs / 7.1 µs / 26.0 µs / 7.2 µs | 2 (72 KB) / 2 (72 KB) / 16389 (577 KB) / 21 (164 KB) |
+| 256 KiB | 128 | 293k msgs/s | 73k msgs/s | 292k msgs/s | 72k msgs/s | 19.6 µs / 20.9 µs / 19.8 µs / 21.9 µs | 2 (268 KB) / 2 (271 KB) / 261 (277 KB) / 21 (571 KB) |
+| 256 KiB | 512 | 182k msgs/s | 76k msgs/s | 187k msgs/s | 73k msgs/s | 36.5 µs / 19.3 µs / 35.1 µs / 20.4 µs | 2 (265 KB) / 2 (264 KB) / 1029 (301 KB) / 21 (562 KB) |
+| 256 KiB | 2048 | 77k msgs/s | 73k msgs/s | 77k msgs/s | 73k msgs/s | 93.9 µs / 19.8 µs / 94.5 µs / 20.1 µs | 2 (269 KB) / 2 (264 KB) / 4101 (420 KB) / 21 (586 KB) |
+| 256 KiB | 8192 | 70k msgs/s | 72k msgs/s | 70k msgs/s | 71k msgs/s | 99.5 µs / 20.4 µs / 100.9 µs / 20.7 µs | 2 (264 KB) / 2 (264 KB) / 16389 (840 KB) / 21 (548 KB) |
+| 2 MiB | 128 | 33k msgs/s | 9k msgs/s | 33k msgs/s | 9k msgs/s | 203.5 µs / 171.0 µs / 202.7 µs / 174.8 µs | 3 (2162 KB) / 3 (2160 KB) / 262 (2249 KB) / 24 (5088 KB) |
+| 6 MiB | 128 | 3k msgs/s | 3k msgs/s | 3k msgs/s | 2k msgs/s | 2620.2 µs / 498.3 µs / 2573.8 µs / 611.6 µs | 2 (6152 KB) / 4 (7669 KB) / 265 (6162 KB) / 21 (12324 KB) |
 
 ## Compressed with context takeover
 
 | Size | Conns | ews | ews-sync | gws | CPU/msg ews / ews-sync / gws | allocs/op ews / ews-sync / gws |
 |---|---|---|---|---|---|---|
-| 256 B | 128 | 1.30M msgs/s | 713k msgs/s | 1.20M msgs/s | 3.4 µs / 3.6 µs / 3.8 µs | 4 / 4 / 259 (9 KB) |
-| 256 B | 512 | 1.58M msgs/s | 758k msgs/s | 1.48M msgs/s | 3.2 µs / 3.6 µs / 3.6 µs | 4 / 4 (3 KB) / 1027 (36 KB) |
-| 256 B | 2048 | 1.44M msgs/s | 700k msgs/s | 848k msgs/s | 4.0 µs / 3.9 µs / 7.4 µs | 4 (2 KB) / 4 (11 KB) / 4099 (144 KB) |
-| 256 B | 8192 | 1.02M msgs/s | 468k msgs/s | 789k msgs/s | 5.9 µs / 4.9 µs / 7.9 µs | 4 (10 KB) / 4 (51 KB) / 16387 (576 KB) |
-| 4 KiB | 128 | 1.07M msgs/s | 705k msgs/s | 1.02M msgs/s | 4.6 µs / 4.7 µs / 5.0 µs | 4 (5 KB) / 4 (5 KB) / 259 (9 KB) |
-| 4 KiB | 512 | 1.28M msgs/s | 771k msgs/s | 1.20M msgs/s | 4.4 µs / 4.5 µs / 4.8 µs | 4 (5 KB) / 4 (7 KB) / 1027 (36 KB) |
-| 4 KiB | 2048 | 1.09M msgs/s | 703k msgs/s | 702k msgs/s | 5.8 µs / 5.4 µs / 9.2 µs | 4 (6 KB) / 4 (12 KB) / 4099 (144 KB) |
-| 4 KiB | 8192 | 747k msgs/s | 407k msgs/s | 437k msgs/s | 8.4 µs / 7.1 µs / 15.0 µs | 4 (4 KB) / 4 (4 KB) / 16387 (576 KB) |
-| 64 KiB | 128 | 640k msgs/s | 653k msgs/s | 633k msgs/s | 9.1 µs / 8.6 µs / 9.4 µs | 4 (75 KB) / 4 (72 KB) / 259 (9 KB) |
-| 64 KiB | 512 | 739k msgs/s | 705k msgs/s | 712k msgs/s | 8.8 µs / 8.4 µs / 9.2 µs | 4 (73 KB) / 4 (75 KB) / 1027 (37 KB) |
-| 64 KiB | 2048 | 711k msgs/s | 676k msgs/s | 476k msgs/s | 9.6 µs / 8.8 µs / 14.3 µs | 4 (72 KB) / 4 (76 KB) / 4099 (154 KB) |
-| 64 KiB | 8192 | 514k msgs/s | 380k msgs/s | 348k msgs/s | 12.8 µs / 11.6 µs / 19.6 µs | 4 (72 KB) / 4 (72 KB) / 16387 (576 KB) |
-| 256 KiB | 128 | 285k msgs/s | 271k msgs/s | 277k msgs/s | 23.1 µs / 23.4 µs / 23.9 µs | 4 (265 KB) / 4 (302 KB) / 261 (292 KB) |
-| 256 KiB | 512 | 310k msgs/s | 303k msgs/s | 305k msgs/s | 23.0 µs / 22.7 µs / 23.5 µs | 4 (285 KB) / 4 (268 KB) / 1029 (320 KB) |
-| 256 KiB | 2048 | 303k msgs/s | 309k msgs/s | 254k msgs/s | 23.7 µs / 23.2 µs / 28.3 µs | 4 (265 KB) / 4 (265 KB) / 4102 (504 KB) |
-| 256 KiB | 8192 | 276k msgs/s | 290k msgs/s | 222k msgs/s | 26.1 µs / 25.2 µs / 32.8 µs | 4 (265 KB) / 4 (283 KB) / 16389 (840 KB) |
-| 2 MiB | 128 | 12k msgs/s | 12k msgs/s | 12k msgs/s | 623.8 µs / 610.0 µs / 623.9 µs | 8 (2665 KB) / 8 (2935 KB) / 265 (2913 KB) |
-| 6 MiB | 128 | 15k msgs/s | 14k msgs/s | 15k msgs/s | 467.7 µs / 467.0 µs / 464.0 µs | 15 (8346 KB) / 13 (9373 KB) / 263 (6640 KB) |
+| 256 B | 128 | 1.35M msgs/s | 747k msgs/s | 1.24M msgs/s | 3.3 µs / 3.7 µs / 3.8 µs | 4 (1 KB) / 4 (4 KB) / 259 (9 KB) |
+| 256 B | 512 | 1.62M msgs/s | 777k msgs/s | 1.51M msgs/s | 3.2 µs / 3.6 µs / 3.6 µs | 4 (24 KB) / 5 (47 KB) / 1027 (44 KB) |
+| 256 B | 2048 | 1.49M msgs/s | 700k msgs/s | 875k msgs/s | 4.0 µs / 3.9 µs / 7.4 µs | 14 (359 KB) / 20 (732 KB) / 4101 (281 KB) |
+| 256 B | 8192 | 1.01M msgs/s | 476k msgs/s | 792k msgs/s | 6.2 µs / 5.2 µs / 7.9 µs | 168 (7867 KB) / 325 (15206 KB) / 16441 (4048 KB) |
+| 4 KiB | 128 | 1.10M msgs/s | 742k msgs/s | 1.04M msgs/s | 4.5 µs / 4.8 µs / 5.0 µs | 4 (5 KB) / 4 (5 KB) / 259 (9 KB) |
+| 4 KiB | 512 | 1.31M msgs/s | 781k msgs/s | 1.22M msgs/s | 4.4 µs / 4.8 µs / 4.8 µs | 4 (5 KB) / 4 (7 KB) / 1027 (36 KB) |
+| 4 KiB | 2048 | 1.14M msgs/s | 720k msgs/s | 719k msgs/s | 5.7 µs / 5.5 µs / 9.1 µs | 4 (4 KB) / 4 (14 KB) / 4099 (144 KB) |
+| 4 KiB | 8192 | 792k msgs/s | 440k msgs/s | 439k msgs/s | 8.4 µs / 7.0 µs / 15.3 µs | 4 (12 KB) / 4 (16 KB) / 16387 (576 KB) |
+| 64 KiB | 128 | 651k msgs/s | 673k msgs/s | 640k msgs/s | 9.1 µs / 8.6 µs / 9.5 µs | 4 (74 KB) / 4 (72 KB) / 259 (9 KB) |
+| 64 KiB | 512 | 755k msgs/s | 719k msgs/s | 724k msgs/s | 8.8 µs / 8.4 µs / 9.3 µs | 4 (72 KB) / 4 (75 KB) / 1027 (37 KB) |
+| 64 KiB | 2048 | 731k msgs/s | 684k msgs/s | 485k msgs/s | 9.6 µs / 8.8 µs / 14.3 µs | 4 (72 KB) / 4 (76 KB) / 4099 (144 KB) |
+| 64 KiB | 8192 | 534k msgs/s | 366k msgs/s | 347k msgs/s | 12.8 µs / 11.9 µs / 19.8 µs | 4 (82 KB) / 4 (102 KB) / 16387 (581 KB) |
+| 256 KiB | 128 | 288k msgs/s | 285k msgs/s | 284k msgs/s | 23.5 µs / 23.4 µs / 24.1 µs | 4 (281 KB) / 4 (291 KB) / 261 (288 KB) |
+| 256 KiB | 512 | 318k msgs/s | 321k msgs/s | 313k msgs/s | 23.1 µs / 22.8 µs / 23.7 µs | 4 (268 KB) / 5 (315 KB) / 1029 (314 KB) |
+| 256 KiB | 2048 | 315k msgs/s | 322k msgs/s | 260k msgs/s | 23.8 µs / 23.3 µs / 28.4 µs | 4 (269 KB) / 4 (269 KB) / 4102 (455 KB) |
+| 256 KiB | 8192 | 287k msgs/s | 294k msgs/s | 223k msgs/s | 26.0 µs / 25.4 µs / 33.2 µs | 4 (283 KB) / 4 (302 KB) / 16389 (840 KB) |
+| 2 MiB | 128 | 12k msgs/s | 12k msgs/s | 12k msgs/s | 633.6 µs / 650.1 µs / 636.9 µs | 10 (3023 KB) / 18 (5509 KB) / 267 (2986 KB) |
+| 6 MiB | 128 | 15k msgs/s | 15k msgs/s | 15k msgs/s | 459.7 µs / 464.2 µs / 462.8 µs | 10 (6735 KB) / 17 (8714 KB) / 269 (8715 KB) |
 
 ## Compressed without context takeover
 
 | Size | Conns | ews | ews-sync | gws | gorilla | CPU/msg ews / ews-sync / gws / gorilla | allocs/op ews / ews-sync / gws / gorilla |
 |---|---|---|---|---|---|---|---|
-| 256 B | 128 | 1.46M msgs/s | 689k msgs/s | 1.45M msgs/s | 647k msgs/s | 2.8 µs / 3.3 µs / 2.8 µs / 3.5 µs | 4 / 4 (1 KB) / 258 (9 KB) / 18 (12 KB) |
-| 256 B | 512 | 1.81M msgs/s | 738k msgs/s | 1.81M msgs/s | 696k msgs/s | 2.7 µs / 3.2 µs / 2.7 µs / 3.4 µs | 4 / 4 (3 KB) / 1027 (36 KB) / 18 (14 KB) |
-| 256 B | 2048 | 1.97M msgs/s | 763k msgs/s | 1.97M msgs/s | 724k msgs/s | 2.6 µs / 3.1 µs / 2.7 µs / 3.3 µs | 4 (1 KB) / 4 (7 KB) / 4099 (144 KB) / 18 (20 KB) |
-| 256 B | 8192 | 1.59M msgs/s | 674k msgs/s | 1.60M msgs/s | 634k msgs/s | 3.4 µs / 3.5 µs / 3.4 µs / 3.7 µs | 4 / 4 (8 KB) / 16387 (576 KB) / 18 (20 KB) |
-| 4 KiB | 128 | 1.18M msgs/s | 676k msgs/s | 1.20M msgs/s | 640k msgs/s | 4.0 µs / 4.5 µs / 3.9 µs / 4.6 µs | 4 (5 KB) / 4 (5 KB) / 259 (9 KB) / 18 (16 KB) |
-| 4 KiB | 512 | 1.42M msgs/s | 737k msgs/s | 1.43M msgs/s | 698k msgs/s | 3.8 µs / 4.3 µs / 3.8 µs / 4.5 µs | 4 (5 KB) / 4 (7 KB) / 1027 (36 KB) / 18 (20 KB) |
-| 4 KiB | 2048 | 1.53M msgs/s | 765k msgs/s | 1.52M msgs/s | 723k msgs/s | 3.8 µs / 4.2 µs / 3.8 µs / 4.4 µs | 4 (4 KB) / 4 (12 KB) / 4099 (145 KB) / 18 (25 KB) |
-| 4 KiB | 8192 | 1.27M msgs/s | 670k msgs/s | 1.26M msgs/s | 627k msgs/s | 4.5 µs / 4.6 µs / 4.5 µs / 4.8 µs | 4 (4 KB) / 4 (21 KB) / 16387 (576 KB) / 18 (33 KB) |
-| 64 KiB | 128 | 683k msgs/s | 636k msgs/s | 701k msgs/s | 585k msgs/s | 8.3 µs / 8.3 µs / 8.2 µs / 8.6 µs | 4 (76 KB) / 4 (78 KB) / 259 (9 KB) / 21 (93 KB) |
-| 64 KiB | 512 | 798k msgs/s | 719k msgs/s | 799k msgs/s | 652k msgs/s | 8.1 µs / 7.8 µs / 8.0 µs / 8.0 µs | 4 (75 KB) / 4 (76 KB) / 1027 (37 KB) / 21 (92 KB) |
-| 64 KiB | 2048 | 834k msgs/s | 751k msgs/s | 834k msgs/s | 695k msgs/s | 8.0 µs / 7.6 µs / 8.0 µs / 7.7 µs | 4 (84 KB) / 4 (79 KB) / 4099 (145 KB) / 21 (91 KB) |
-| 64 KiB | 8192 | 727k msgs/s | 592k msgs/s | 731k msgs/s | 544k msgs/s | 8.9 µs / 8.4 µs / 8.8 µs / 8.8 µs | 4 (72 KB) / 4 (81 KB) / 16387 (578 KB) / 21 (88 KB) |
-| 256 KiB | 128 | 284k msgs/s | 276k msgs/s | 289k msgs/s | 267k msgs/s | 23.0 µs / 22.6 µs / 22.8 µs / 22.9 µs | 5 (322 KB) / 5 (319 KB) / 261 (301 KB) / 22 (336 KB) |
-| 256 KiB | 512 | 321k msgs/s | 316k msgs/s | 321k msgs/s | 312k msgs/s | 22.4 µs / 21.9 µs / 22.3 µs / 22.0 µs | 5 (330 KB) / 4 (290 KB) / 1029 (322 KB) / 21 (299 KB) |
-| 256 KiB | 2048 | 326k msgs/s | 330k msgs/s | 334k msgs/s | 329k msgs/s | 22.3 µs / 21.6 µs / 22.1 µs / 21.8 µs | 4 (269 KB) / 5 (326 KB) / 4102 (487 KB) / 21 (319 KB) |
-| 256 KiB | 8192 | 312k msgs/s | 331k msgs/s | 314k msgs/s | 332k msgs/s | 23.4 µs / 22.4 µs / 23.1 µs / 22.4 µs | 14 (738 KB) / 4 (281 KB) / 16389 (840 KB) / 21 (297 KB) |
-| 2 MiB | 128 | 13k msgs/s | 13k msgs/s | 13k msgs/s | 13k msgs/s | 564.5 µs / 564.2 µs / 566.5 µs / 557.4 µs | 10 (3000 KB) / 13 (3097 KB) / 266 (3491 KB) / 32 (3209 KB) |
-| 6 MiB | 128 | 15k msgs/s | 14k msgs/s | 15k msgs/s | 14k msgs/s | 465.3 µs / 464.4 µs / 458.5 µs / 468.2 µs | 25 (9264 KB) / 14 (8285 KB) / 265 (7095 KB) / 34 (8623 KB) |
+| 256 B | 128 | 1.51M msgs/s | 724k msgs/s | 1.48M msgs/s | 683k msgs/s | 2.8 µs / 3.1 µs / 2.8 µs / 3.2 µs | 4 / 4 / 259 (9 KB) / 18 (12 KB) |
+| 256 B | 512 | 1.86M msgs/s | 769k msgs/s | 1.85M msgs/s | 724k msgs/s | 2.6 µs / 3.0 µs / 2.7 µs / 3.1 µs | 4 / 4 (2 KB) / 1027 (36 KB) / 18 (13 KB) |
+| 256 B | 2048 | 2.01M msgs/s | 792k msgs/s | 2.03M msgs/s | 742k msgs/s | 2.7 µs / 2.9 µs / 2.7 µs / 3.1 µs | 4 / 4 (9 KB) / 4099 (144 KB) / 18 (20 KB) |
+| 256 B | 8192 | 1.66M msgs/s | 660k msgs/s | 1.62M msgs/s | 635k msgs/s | 3.4 µs / 3.5 µs / 3.4 µs / 3.6 µs | 4 / 4 (8 KB) / 16387 (576 KB) / 18 (20 KB) |
+| 4 KiB | 128 | 1.21M msgs/s | 706k msgs/s | 1.21M msgs/s | 669k msgs/s | 4.0 µs / 4.4 µs / 3.9 µs / 4.5 µs | 4 (5 KB) / 4 (5 KB) / 259 (9 KB) / 18 (16 KB) |
+| 4 KiB | 512 | 1.45M msgs/s | 766k msgs/s | 1.44M msgs/s | 719k msgs/s | 3.8 µs / 4.2 µs / 3.8 µs / 4.3 µs | 4 (5 KB) / 4 (7 KB) / 1027 (36 KB) / 18 (20 KB) |
+| 4 KiB | 2048 | 1.56M msgs/s | 789k msgs/s | 1.55M msgs/s | 734k msgs/s | 3.8 µs / 4.1 µs / 3.9 µs / 4.3 µs | 4 (4 KB) / 4 (13 KB) / 4099 (145 KB) / 18 (25 KB) |
+| 4 KiB | 8192 | 1.30M msgs/s | 657k msgs/s | 1.30M msgs/s | 628k msgs/s | 4.7 µs / 4.7 µs / 4.6 µs / 4.8 µs | 4 (4 KB) / 4 (22 KB) / 16387 (576 KB) / 18 (24 KB) |
+| 64 KiB | 128 | 696k msgs/s | 664k msgs/s | 715k msgs/s | 621k msgs/s | 8.3 µs / 8.2 µs / 8.2 µs / 8.5 µs | 4 (74 KB) / 4 (74 KB) / 259 (9 KB) / 21 (91 KB) |
+| 64 KiB | 512 | 812k msgs/s | 738k msgs/s | 814k msgs/s | 684k msgs/s | 8.1 µs / 7.8 µs / 8.1 µs / 8.0 µs | 4 (73 KB) / 4 (76 KB) / 1027 (37 KB) / 21 (93 KB) |
+| 64 KiB | 2048 | 853k msgs/s | 778k msgs/s | 852k msgs/s | 704k msgs/s | 8.0 µs / 7.6 µs / 8.0 µs / 7.8 µs | 4 (76 KB) / 4 (75 KB) / 4099 (155 KB) / 21 (91 KB) |
+| 64 KiB | 8192 | 772k msgs/s | 587k msgs/s | 733k msgs/s | 553k msgs/s | 8.9 µs / 8.5 µs / 8.9 µs / 8.8 µs | 4 (72 KB) / 4 (72 KB) / 16387 (578 KB) / 21 (107 KB) |
+| 256 KiB | 128 | 293k msgs/s | 291k msgs/s | 296k msgs/s | 284k msgs/s | 23.0 µs / 22.7 µs / 22.8 µs / 22.9 µs | 4 (293 KB) / 4 (297 KB) / 261 (295 KB) / 21 (314 KB) |
+| 256 KiB | 512 | 322k msgs/s | 330k msgs/s | 328k msgs/s | 330k msgs/s | 22.6 µs / 22.1 µs / 22.4 µs / 22.1 µs | 10 (582 KB) / 6 (378 KB) / 1031 (437 KB) / 21 (303 KB) |
+| 256 KiB | 2048 | 336k msgs/s | 347k msgs/s | 337k msgs/s | 344k msgs/s | 22.2 µs / 21.8 µs / 22.3 µs / 21.9 µs | 5 (337 KB) / 5 (335 KB) / 4103 (520 KB) / 24 (430 KB) |
+| 256 KiB | 8192 | 320k msgs/s | 337k msgs/s | 317k msgs/s | 334k msgs/s | 23.3 µs / 22.5 µs / 23.4 µs / 22.7 µs | 4 (264 KB) / 4 (281 KB) / 16389 (840 KB) / 28 (628 KB) |
+| 2 MiB | 128 | 13k msgs/s | 13k msgs/s | 13k msgs/s | 13k msgs/s | 581.6 µs / 589.2 µs / 581.5 µs / 592.5 µs | 15 (3314 KB) / 11 (3051 KB) / 267 (2947 KB) / 31 (3091 KB) |
+| 6 MiB | 128 | 15k msgs/s | 15k msgs/s | 16k msgs/s | 15k msgs/s | 460.0 µs / 466.1 µs / 463.5 µs / 466.1 µs | 15 (7203 KB) / 14 (8513 KB) / 268 (8341 KB) / 35 (9023 KB) |
 
 ## Reading the numbers
 
@@ -102,5 +102,5 @@ Compression is permessage-deflate at flate level 1 with 15-bit windows, with and
 - A synchronous loop serializes every write on one goroutine, so it trails the queued paths by several times as connections grow.
 - Compressed with takeover, the message is compressed once in both libraries and only the per-connection history update and the clients' decompression remain. gws copies the payload into each connection's window in its worker; ews defers that copy until the connection next compresses a message of its own, which a broadcast-only recipient never does, so the sender's loop stays short at every payload size.
 - Without takeover there is no history to update, and ews and gws tie at the write floor again; gorilla's synchronous prepared write sits with ews-sync, a little behind it on allocations.
-- The CPU column separates what the throughput tie hides. Below the bandwidth ceiling the asynchronous paths cost a fifth less CPU per delivery than the synchronous ones. At the ceiling, 64 KiB and 256 KiB to 2048 clients and up, they cost two to four times more for the same throughput: thousands of writers copying at once turn memory stalls into CPU time, where one goroutine writing in turn does not. With takeover, gws's per-recipient window copy shows from 2048 clients on: at 8192 gws delivers 60 to 80 percent of ews's messages per second on 1.2 to 1.7 times the CPU per message, widest at 4 KiB.
+- The CPU column separates what the throughput tie hides. Below the bandwidth ceiling, up to 2048 clients, the asynchronous paths cost 15 to 20 percent less CPU per delivery than the synchronous ones; at 8192 that edge is gone. At the ceiling, 64 KiB to 2048 clients and up and 256 KiB from 512, they cost two to five times more for the same throughput: thousands of writers copying at once turn memory stalls into CPU time, where one goroutine writing in turn does not. With takeover, gws's per-recipient window copy shows from 2048 clients on: at 8192 gws delivers 55 to 80 percent of ews's messages per second on 1.3 to 1.8 times the CPU per message, widest at 4 KiB.
 

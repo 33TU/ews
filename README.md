@@ -291,12 +291,12 @@ it takes:
 
 | server   | echoes per second per CPU percent | CPU  |
 | -------- | --------------------------------- | ---- |
-| ews      | 10,222                            | 195% |
-| ews_sync | 6,008                             | 331% |
+| ews      | 10,394                            | 191% |
+| ews_sync | 5,986                             | 332% |
+| gws_std  | 5,913                             | 337% |
 | quickws  | 5,897                             | 337% |
 | nbio_std | 5,851                             | 341% |
-| gws_std  | 5,809                             | 343% |
-| gws      | 5,719                             | 348% |
+| gws      | 5,807                             | 343% |
 
 That table is plaintext. The same test over TLS narrows it, since encryption
 is a cost none of them avoid: ews answers the whole offered load on 341
@@ -309,18 +309,20 @@ loopback ceiling, memory follows what each holds per message:
 
 | server   | echoes/s | median round trip | CPU  | memory  |
 | -------- | -------- | ----------------- | ---- | ------- |
-| ews      | 16,506   | 9.5 ms            | 158% | 147 MB  |
-| ews_sync | 16,681   | 7.1 ms            | 163% | 162 MB  |
+| ews      | 16,227   | 9.1 ms            | 151% | 149 MB  |
+| ews_sync | 16,524   | 8.5 ms            | 147% | 160 MB  |
 | nbio_std | 16,706   | 9.9 ms            | 177% | 331 MB  |
-| gws      | 13,362   | 17.5 ms           | 423% | 326 MB  |
+| gws      | 13,327   | 16.3 ms           | 404% | 296 MB  |
 | gorilla  | 14,874   | 8.3 ms            | 111% | 4.99 GB |
 | quickws  | 14,202   | 14.5 ms           | 231% | 5.35 GB |
 | nettyws  | 12,995   | 14.5 ms           | 208% | 9.99 GB |
 
-The ews, ews_sync and gws rows are from a 2026-09-27 rerun at the PR #11 merge,
-with gws before and after as drift check; the other rows are from the 2026-09-17
-suite on the same machine, pinned the same way. Every run is in the fork's
-results directory.
+The ews, ews_sync, gws_std and gws rows are from a 2026-12-16 rerun at the
+PR #26 merge against gws v1.10.3, with gws before and after as drift check;
+the 256 KiB rows are the third of four passes. ews_sync read within a percent
+in all four and ews in three, with one slow pass at 14.5k, while gws ranged
+from 11.4k to 13.3k. The other rows are from the 2026-09-17 suite on the same
+machine, pinned the same way. Every run is in the fork's results directory.
 
 ![Broadcast, compressed](bench/broadcast/broadcast-compressed.svg)
 
