@@ -19,6 +19,7 @@ type Compressor struct {
 	window   int     // Largest dictionary worth priming with: the encoder's window.
 	attached *Window // Window whose stream the encoder currently continues.
 	gen      uint64  // The window's generation when we last touched it.
+	used     bool    // The writer has taken input since construction or Reset.
 	mid      bool    // A chunked message is in progress; the next chunk continues it.
 }
 
@@ -78,9 +79,13 @@ func (c *Compressor) CompressChunk(payload []byte, w *Window, final bool) ([]byt
 		if len(dict) > c.window {
 			dict = dict[len(dict)-c.window:]
 		}
-		c.writer.ResetDict(&c.output, dict)
+		// A fresh or explicitly reset writer already has empty history.
+		if c.used || len(dict) != 0 {
+			c.writer.ResetDict(&c.output, dict)
+		}
 	}
 
+	c.used = true
 	if _, err := c.writer.Write(payload); err != nil {
 		c.attached, c.mid = nil, false
 		return nil, err
@@ -107,5 +112,6 @@ func (c *Compressor) CompressChunk(payload []byte, w *Window, final bool) ([]byt
 func (c *Compressor) Reset() {
 	c.output.Reset()
 	c.writer.ResetDict(&c.output, nil)
+	c.used = false
 	c.attached, c.mid = nil, false
 }

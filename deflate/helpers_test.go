@@ -44,6 +44,37 @@ func TestCompressorResetAndWindowAdd(t *testing.T) {
 	}
 }
 
+func TestResetAbandonsFragment(t *testing.T) {
+	c, err := deflate.NewCompressor(flate.BestCompression)
+	if err != nil {
+		t.Fatal(err)
+	}
+	msg := make([]byte, 4096)
+	rand.NewChaCha8([32]byte{7}).Read(msg)
+	standalone := bytes.Clone(compress(t, c, msg))
+
+	// A reset between fragments abandons the old stream. Its next use may
+	// start without history or with a dictionary supplied by another peer.
+	var w deflate.Window
+	w.Add(msg)
+	if _, err := c.CompressChunk(msg, &w, false); err != nil {
+		t.Fatal(err)
+	}
+	c.Reset()
+	if got := compress(t, c, msg); !bytes.Equal(got, standalone) {
+		t.Fatal("first independent message after Reset kept the abandoned history")
+	}
+
+	c.Reset()
+	got := compressWith(t, c, msg, &w)
+	var peer deflate.Window
+	peer.Add(msg)
+	var d deflate.Decompressor
+	if plain, err := d.Decompress(got, len(msg), &peer); err != nil || !bytes.Equal(plain, msg) || len(got) >= len(standalone) {
+		t.Fatalf("first message with supplied history after Reset: %d bytes, %v", len(got), err)
+	}
+}
+
 func TestCompressorWindow(t *testing.T) {
 	for _, bits := range []int{7, 16} {
 		if _, err := deflate.NewCompressorWindow(bits); err != deflate.ErrInvalidWindow {
