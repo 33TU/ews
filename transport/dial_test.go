@@ -38,7 +38,9 @@ func exchange(t *testing.T, conn net.Conn, res handshake.Result) {
 
 func TestDial(t *testing.T) {
 	srv := echoServer(t, handshake.Options{Protocols: []string{"echo"}, Compression: &handshake.Compress{Level: flate.BestSpeed, ContextTakeover: true}})
-	conn, res, err := transport.Dial(context.Background(), wsURL(srv), transport.DialOptions{
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	conn, res, err := transport.Dial(ctx, wsURL(srv), transport.DialOptions{
 		Handshake: handshake.Options{Protocols: []string{"echo"}, Compression: &handshake.Compress{Level: flate.BestSpeed}},
 		Header:    http.Header{"Origin": {"http://example.com"}},
 	})
@@ -49,6 +51,7 @@ func TestDial(t *testing.T) {
 	if res.Protocol != "echo" || res.Compression == nil || res.Compression.SendContextTakeover || res.Compression.ReceiveContextTakeover {
 		t.Fatalf("result %+v", res)
 	}
+	cancel() // The established connection outlives the handshake context.
 	exchange(t, conn, res)
 }
 
@@ -67,11 +70,14 @@ func TestDialTLS(t *testing.T) {
 	}))
 	defer srv.Close()
 	cfg := srv.Client().Transport.(*http.Transport).TLSClientConfig
-	conn, res, err := transport.Dial(context.Background(), "wss"+strings.TrimPrefix(srv.URL, "https"), transport.DialOptions{TLSConfig: cfg})
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	conn, res, err := transport.Dial(ctx, "wss"+strings.TrimPrefix(srv.URL, "https"), transport.DialOptions{TLSConfig: cfg})
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer conn.Close()
+	cancel() // The established connection outlives the handshake context.
 	exchange(t, conn, res)
 }
 
