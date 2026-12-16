@@ -4,6 +4,8 @@ import (
 	"math"
 	"slices"
 	"sync"
+
+	"github.com/33TU/ews/deflate"
 )
 
 // PreparedBatch holds an ordered group of prepared messages for broadcast.
@@ -81,8 +83,14 @@ func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
 
 	v := batchVariant{pool: pool, minThreshold: 1, maxThreshold: b.largest}
 	frames := make([][]byte, len(b.messages))
+	// Even a recipient using context takeover only needs the final window
+	// of compressed payloads. Collect them from the end, preserving the
+	// whole first message that contributes to that window.
+	window := deflate.Window{Bits: c.comp.config.SendWindowBits}
+	remaining := window.Size()
 	var total int
-	for i, p := range b.messages {
+	for i := len(b.messages) - 1; i >= 0; i-- {
+		p := b.messages[i]
 		size := len(p.Payload())
 		if size < c.comp.minSize {
 			v.minThreshold = max(v.minThreshold, size+1)
@@ -95,10 +103,12 @@ func (b *PreparedBatch) encoding(c *Conn) (batchVariant, error) {
 		}
 		frames[i] = frame
 		total += len(frame)
-		if compressed {
+		if compressed && remaining > 0 {
 			v.history = append(v.history, p)
+			remaining -= size
 		}
 	}
+	slices.Reverse(v.history)
 	if len(frames) == 1 {
 		v.wire = frames[0]
 	} else {

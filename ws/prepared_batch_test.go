@@ -22,7 +22,10 @@ func TestPreparedBatchWire(t *testing.T) {
 	small, _ := Prepare(codec.Text, []byte("first"))
 	body := bytes.Repeat([]byte("binary message "), 90)
 	large, _ := Prepare(codec.Binary, body)
-	messages := []*Prepared{small, large, large, small}
+	// The last two compressed messages straddle the 1 KiB window.
+	middle, _ := Prepare(codec.Binary, bytes.Repeat([]byte("middle"), 100))
+	last, _ := Prepare(codec.Binary, bytes.Repeat([]byte("last"), 153))
+	messages := []*Prepared{small, large, large, small, middle, last}
 	input := slices.Clone(messages)
 	batch, err := PrepareBatch(input)
 	if err != nil {
@@ -59,7 +62,7 @@ func TestPreparedBatchWire(t *testing.T) {
 				} else if err := q.SendPreparedBatch(batch); err != nil {
 					t.Fatal(err)
 				}
-				if err := q.Send(codec.Binary, body); err != nil {
+				if err := q.Send(codec.Binary, slices.Concat(middle.Payload(), last.Payload())); err != nil {
 					t.Fatal(err)
 				}
 				if err := q.Wait(); err != nil {
@@ -70,6 +73,45 @@ func TestPreparedBatchWire(t *testing.T) {
 				t.Fatal("wire stream differs from individually queued messages")
 			}
 		})
+	}
+}
+
+// A compressed encoding is shared even if its first recipient negotiated
+// no takeover. A later takeover recipient needs the trailing compressed
+// messages in order, including the one that straddles the window boundary.
+func TestPreparedBatchHistoryWindow(t *testing.T) {
+	var messages []*Prepared
+	for i, size := range []int{1024, 600, 20, 600, 20} {
+		p, err := Prepare(codec.Binary, bytes.Repeat([]byte{byte(i)}, size))
+		if err != nil {
+			t.Fatal(err)
+		}
+		messages = append(messages, p)
+	}
+	b, err := PrepareBatch(messages)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, takeover := range []bool{false, true} {
+		c, err := NewConn(sink{}, Config{Role: Server, Compression: &handshake.Compression{
+			Level: 1, MinSize: 100, SendWindowBits: 10, SendContextTakeover: takeover,
+		}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		q := c.NewQueue(0)
+		if err := q.SendPreparedBatch(b); err != nil {
+			t.Fatal(err)
+		}
+		if err := q.Wait(); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if len(b.variants) != 1 {
+		t.Fatalf("got %d encodings, want one", len(b.variants))
+	}
+	if !slices.Equal(b.variants[0].history, []*Prepared{messages[1], messages[3]}) {
+		t.Fatal("wrong message order or extent for the 1 KiB history window")
 	}
 }
 
