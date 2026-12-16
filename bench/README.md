@@ -107,10 +107,11 @@ the default build; `GOEXPERIMENT=simd` enables the vector one:
 
 Echo ties there as it does here. In the rate test, where each connection is
 offered 200 messages per second in 16 KiB batches, ews takes the whole
-offered load with no drops at 1.8 times gws's echoes per CPU point, because
-the Queue coalesces each connection's backlog into one writev; the
-synchronous `ews_sync` server, which writes each echo before the next
-read, ties with gws, so the lead is the write side.
+offered load with no drops at 1.7 times gws's echoes per CPU point (1.8
+with the harness client before its nbio update), because the Queue
+coalesces each connection's backlog into one writev; the synchronous
+`ews_sync` server, which writes each echo before the next read, lands 7
+percent above gws, so the lead is the write side.
 
 At 256 KiB payloads the loopback link is the ceiling, about 4.2 GB/s each
 way, and the libraries separate on what it costs them to reach it. ews
@@ -126,10 +127,10 @@ Over TLS the record buffers level the memory column and encryption takes a
 quarter off everyone's echo rate; ews and gws then tie within three percent
 at 1 KiB, and ews still moves 256 KiB messages on the least CPU. In the rate
 test over TLS, ews is the only one of the three that answers the whole
-offered load with nothing dropped, on 341 percent CPU against gws's 445,
-1.36 times the echoes per CPU point rather than the 1.8 of the plain run:
+offered load with nothing dropped, on 335 percent CPU against gws's 456,
+1.36 times the echoes per CPU point rather than the 1.7 of the plain run:
 encryption is a cost none of them avoid, and it narrows the gap while
-pushing the other two past what the client will keep sending them. The
+leaving the other two a fraction of a percent behind the offered load. The
 fork's results directory has the TLS tables.
 
 Above about 30,000 connections the harness's client, built on nbio, becomes
