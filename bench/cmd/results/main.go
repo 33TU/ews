@@ -67,6 +67,25 @@ Single-connection small-message cells are dominated by loopback round-trip laten
 - coder's documented ` + "`Read`" + ` assembles messages through ` + "`io.ReadAll`" + `, which dominates its large-message cells; piping ` + "`Reader`" + ` into ` + "`Writer`" + ` is several times faster there and is the fairer comparison for large messages, though slightly slower on small ones.
 `,
 	},
+	"Burst": {
+		title: "Burst broadcast benchmark results",
+		setup: `A burst of 1, 4, 20 or 128 fresh messages delivered to every connected client, timed until all clients have received the whole burst. Every message is prepared inside the timed round, so compression is part of the cost. Servers run behind ` + "`httptest`" + ` on loopback TCP and every client is the same ews reader, as in the broadcast benchmark. Throughput is in messages delivered per second; CPU per message is process-wide, clients included, so differences between columns are the servers'. Allocations are process-wide per burst.
+
+- ` + "`ews`" + `: each message ` + "`Prepare`" + `d and sent with ` + "`SendPrepared`" + ` on every connection's ` + "`Queue`" + ` before the next, as a hub that broadcasts messages as they arrive does.
+- ` + "`ews-batch`" + `: the burst prepared, grouped with ` + "`PrepareBatch`" + ` and sent with one ` + "`SendPreparedBatch`" + ` per queue. Each client still receives each message as its own WebSocket message.
+- ` + "`ews-drain`" + `: four publisher goroutines prepare single messages into a buffered channel; one goroutine takes a message, drains whatever else is already waiting, up to 128, and sends that group as a batch, or a lone message with ` + "`SendPrepared`" + `. This is the shape for publishers whose bursts are not known in advance.
+- ` + "`gws`" + `: ` + "`NewBroadcaster`" + ` and ` + "`Broadcast`" + ` on each connection, per message.
+- ` + "`gorilla`" + `: ` + "`NewPreparedMessage`" + ` and ` + "`WritePreparedMessage`" + ` on each connection in a loop, per message, waiting for each write. Uncompressed and no-takeover tables only.
+
+Neither gws nor gorilla has a batch send, so their columns show what a library without one does with the same burst. Compression is permessage-deflate at flate level 1 with 15-bit windows; ews servers use ` + "`CompressionShared`" + `. Servers run in a seeded shuffled order within each cell and get twenty warm-up rounds before timing.
+`,
+		reading: `- A burst of one is a plain broadcast, and the asynchronous servers tie there uncompressed and without takeover; the batch costs nothing over ` + "`SendPrepared`" + `, and the drain loop's channel hop costs a few percent.
+- Sent per message, a queue's writer has usually sent one message before the next reaches it, so most messages are a write of their own and a read on the client; the more connections the publisher walks between messages, the less of a burst each writer finds waiting, which is why per-message sends get slower from 128 to 1000 connections. A batch is one queue operation and one write per client for the whole burst, so its lead grows with both the burst and the connection count: uncompressed it is 1.2 to 6.4 times at 128 connections and 2 to 19 times at 1000. 1 KiB bursts to 1000 clients level off near 28M messages per second, about 28 GB/s, from a burst of 20 on, with six to seven of the eight threads busy.
+- Compressed, each message is still compressed once and inflated by every client, and that work does not shrink with batching, so the lead narrows: 1.2 to 3.7 times with takeover and up to 9 times without. With takeover a batch of 20 or more costs 2 to 4 times less CPU per message than gws.
+- ` + "`ews-drain`" + ` builds its batches from what has already arrived, so with four publishers racing one sender its batches come out smaller than the burst, about two messages for a burst of four and ten for a burst of twenty, and it trails a batch of the whole burst by up to 30 percent there. It still beats sending per message at every burst above one, by up to 15 times, and it is the shape for a hub whose bursts are not known in advance; ` + "`examples/broadcast`" + ` uses it.
+- gws has no batch send; a longer burst only shares the wait for the clients, and it levels off near 5M messages per second uncompressed. gorilla's synchronous loop is flat at about 0.75M throughout.
+`,
+	},
 	"UTF8": {
 		title: "Text validation benchmark results",
 		setup: `Text echo across payload kinds, timed like the echo benchmark: one ping-pong at a time per connection, throughput in payload bytes one way. Servers validate UTF-8 where the library offers it, so the difference between columns is the validation pass.
@@ -421,7 +440,7 @@ func dimLess(a, b string) bool {
 // libRank orders server columns: ews first, then each library with its
 // variants beside it; unknown names go last in input order.
 func libRank(name string) int {
-	for i, known := range []string{"ews", "ews-shared", "ews-stream", "ews-events", "ews-sync", "gws", "gws-stream", "gws-events", "coder", "coder-stream", "gorilla", "gorilla-stream"} {
+	for i, known := range []string{"ews", "ews-batch", "ews-drain", "ews-shared", "ews-stream", "ews-events", "ews-sync", "gws", "gws-stream", "gws-events", "coder", "coder-stream", "gorilla", "gorilla-stream"} {
 		if name == known {
 			return i
 		}

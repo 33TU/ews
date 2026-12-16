@@ -185,7 +185,8 @@ exception is a queue whose write fails: it closes the transport, so a blocked
 read returns the write error. `Config.WriteTimeout` sets the write deadline
 before each write, so a peer that stops reading fails the write instead of
 holding it until the kernel gives up.
-`examples/broadcast` shows a hub with a read deadline and one ping ticker.
+`examples/broadcast` shows a hub that sends bursts as prepared batches, with a
+read deadline and one ping ticker.
 
 ## Examples
 
@@ -199,7 +200,7 @@ Runnable programs under `examples/`, each started with
 | `echo-stream`   | relaying each message frame by frame with `NextMessage` and `WriteFrom`, memory bounded by `FragmentSize`      |
 | `echo-queue`    | replies through a `Queue`, so a slow peer is dropped at its limit instead of stalling the reader               |
 | `echo-events`   | the same server as an `events.Handler`, one method per event, the shape a gws handler takes                    |
-| `broadcast`     | a hub with a queue per connection, one ping ticker, and a read deadline                                        |
+| `broadcast`     | a hub with a queue per connection, bursts sent as prepared batches, one ping ticker, and a read deadline       |
 | `client`        | `transport.Dial`; types lines to any of the servers, or streams a file through one and checks the echo         |
 | `client-events` | the chat client as an `events.Handler` through `events.Dial`, with dial-time state in `UserData`               |
 | `tunnel`        | TCP over WebSocket both ways with `NetConn`, so `io.Copy` carries any protocol; `ssh` through a WebSocket port |

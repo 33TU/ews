@@ -1,21 +1,23 @@
 # Benchmarks
 
-Two sets. The `echo`, `broadcast` and `utf8` packages here compare ews with
-gws, coder/websocket and gorilla/websocket under `go test -bench`, with the
-raw output, generated tables and charts committed:
+Two sets. The `echo`, `broadcast`, `burst` and `utf8` packages here compare
+ews with gws, coder/websocket and gorilla/websocket under `go test -bench`,
+with the raw output, generated tables and charts committed:
 [echo](echo/RESULTS.md), [broadcast](broadcast/RESULTS.md),
 [text validation](utf8/RESULTS.md), each with a `-simd` twin built with
-`GOEXPERIMENT=simd`. The second set is a fork of lxzan's
+`GOEXPERIMENT=simd`, and [bursts](burst/RESULTS.md). The second set is a
+fork of lxzan's
 [go-websocket-benchmark](https://github.com/33TU/go-websocket-benchmark),
 the harness behind gws's published chart, with current library versions and
 an `ews` server added; its
 [results](https://github.com/33TU/go-websocket-benchmark/tree/main/results)
 cover the whole field at 10k and 30k connections, with and without TLS.
 
-Run the local set with `just bench-echo`, `just bench-broadcast` or
-`just bench-utf8` from the repository root. The recipes pin `GOMAXPROCS=8`
-so results from different machines measure the same shape, and each results
-file records the thread count and library versions. The committed tables
+Run the local set with `just bench-echo`, `just bench-broadcast`,
+`just bench-burst` or `just bench-utf8` from the repository root. The
+recipes pin `GOMAXPROCS=8` so results from different machines measure the
+same shape, and each results file records the thread count and library
+versions. The committed tables
 were run pinned to the eight cores of one die (`taskset -c 0-7`), so the
 threads share one L3. Nothing else should run during a benchmark; a
 concurrent build or test run skews the numbers. The recipes write the Go
@@ -78,6 +80,19 @@ around 128 to 256 KiB doubled throughput on this machine. The optimum moves
 with the message size, so it belongs in a deployment rather than in a
 library default, and no library measured here sets it. The top-level README
 has the numbers and where to put it.
+
+## Bursts
+
+Several fresh messages to the same connections at once, sent per message or
+grouped with `PrepareBatch`. Sent per message, each message is its own write
+on every connection; a batch is one queue operation and one write per
+connection for the whole burst, so its lead grows with the burst and the
+client count, from 1.2 times for four messages to 128 clients to 19 times
+for 128 small messages to 1000. Compression narrows it, since every message
+is still compressed once and inflated by every client. A hub whose bursts
+are not known in advance can drain a channel into batches, as
+`examples/broadcast` does; its batches come out smaller than a known burst,
+but it keeps most of the gain.
 
 ## Text validation
 

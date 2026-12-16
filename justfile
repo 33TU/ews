@@ -51,6 +51,7 @@ results:
       (cd bench/$d && go run ../cmd/results -benchtime "$benchtime" -svg . < raw.txt > RESULTS.md && \
        GOEXPERIMENT=simd go run ../cmd/results -benchtime "$benchtime" -svg . < raw-simd.txt > RESULTS-simd.md); \
     done
+    cd bench/burst && go run ../cmd/results -benchtime 1s < raw.txt > RESULTS.md
 
 # End-to-end echo comparison against other libraries; regenerates bench/echo/RESULTS.md and its charts.
 bench-echo benchtime="1s":
@@ -63,6 +64,11 @@ bench-echo-simd benchtime="1s":
 # Broadcast comparison, one message to many connections; regenerates bench/broadcast/RESULTS.md.
 bench-broadcast benchtime="1s":
     export GOMAXPROCS={{ procs }} && cd bench/broadcast && {{ provenance }} && { provenance; go test -run '^$' -bench Broadcast -benchtime {{ benchtime }} -timeout 3600s; } | sed 's/[[:space:]]*$//' | tee raw.txt | go run ../cmd/results -benchtime {{ benchtime }} -svg . > RESULTS.md
+
+# No SIMD twin: server frames are unmasked, so the experiment changes nothing measured here.
+# Bursts of fresh messages to many connections, sent per message or as one prepared batch; regenerates bench/burst/RESULTS.md.
+bench-burst benchtime="1s":
+    export GOMAXPROCS={{ procs }} && cd bench/burst && {{ provenance }} && { provenance; go test -run '^$' -bench Burst -benchtime {{ benchtime }} -timeout 3600s; } | sed 's/[[:space:]]*$//' | tee raw.txt | go run ../cmd/results -benchtime {{ benchtime }} > RESULTS.md
 
 # The broadcast comparison built with GOEXPERIMENT=simd, written to bench/broadcast/RESULTS-simd.md.
 bench-broadcast-simd benchtime="1s":
@@ -80,7 +86,7 @@ bench-fanout:
     export GOMAXPROCS={{ procs }} && cd bench/broadcast && go test -run '^$' -bench Fanout -benchmem
 
 # Run all comparison benchmarks, including SIMD variants and fan-out.
-bench-comparisons: bench-echo bench-echo-simd bench-broadcast bench-broadcast-simd bench-utf8 bench-utf8-simd bench-fanout
+bench-comparisons: bench-echo bench-echo-simd bench-broadcast bench-broadcast-simd bench-burst bench-utf8 bench-utf8-simd bench-fanout
 
 # Run the Autobahn test suite against examples/echo (needs docker or podman).
 autobahn:
