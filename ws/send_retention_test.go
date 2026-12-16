@@ -1,6 +1,8 @@
 package ws
 
 import (
+	"bytes"
+	"math/rand"
 	"net"
 	"testing"
 
@@ -92,6 +94,58 @@ func TestClosedWriteSkipsCompression(t *testing.T) {
 			}
 			if c.comp.attached != nil || c.comp.npending != pending {
 				t.Fatal("rejected write started compression or applied pending history")
+			}
+		})
+	}
+}
+
+// A queue copies the compressed frame before returning, and a client encoder
+// already owns its masked bytes. Neither path needs a second scratch buffer.
+func TestSharedCompressionScratch(t *testing.T) {
+	for name, role := range map[string]Role{"server": Server, "client": Client} {
+		t.Run(name, func(t *testing.T) {
+			var wire batchRecorder
+			cfg := &handshake.Compression{Level: 1, MinSize: 1, SendContextTakeover: true, ReceiveContextTakeover: true}
+			c, err := NewConn(&wire, Config{Role: role, Compression: cfg, CompressionShared: true})
+			if err != nil {
+				t.Fatal(err)
+			}
+			payload := make([]byte, 64<<10)
+			rand.New(rand.NewSource(42)).Read(payload)
+			if err := c.Write(codec.Binary, payload); err != nil {
+				t.Fatal(err)
+			}
+			if role == Client && c.comp.scratch != nil {
+				t.Fatal("direct client write kept a second copy of the masked frame")
+			}
+			q := c.NewQueue(0)
+			if c.comp.scratch != nil {
+				t.Fatal("attaching a queue retained scratch from the direct write")
+			}
+			tail := payload[len(payload)-1024:]
+			if err := q.Send(codec.Binary, tail); err != nil {
+				t.Fatal(err)
+			}
+			if err := c.Write(codec.Binary, payload[:4096]); err != nil {
+				t.Fatal(err)
+			}
+			if c.comp.scratch != nil {
+				t.Fatal("queued write retained a copy of the compressed frame")
+			}
+
+			otherRole := Client
+			if role == Client {
+				otherRole = Server
+			}
+			peer, err := NewConn(&wire, Config{Role: otherRole, Compression: cfg})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for i, want := range [][]byte{payload, tail, payload[:4096]} {
+				op, got, err := peer.ReadMessage()
+				if err != nil || op != codec.Binary || !bytes.Equal(got, want) {
+					t.Fatalf("message %d: opcode %d, %d bytes, error %v", i, op, len(got), err)
+				}
 			}
 		})
 	}

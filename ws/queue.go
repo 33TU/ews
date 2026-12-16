@@ -105,6 +105,7 @@ func (c *Conn) NewQueue(limit int) *Queue {
 	q.cond.L = &q.mu
 	q.start = q.run
 	c.queue = q
+	c.comp.scratch = nil // Queued writes copy directly into the arena.
 	return q
 }
 
@@ -125,13 +126,7 @@ func (q *Queue) Send(op codec.Opcode, payload []byte) error {
 	if err := q.reserve(len(payload)); err != nil {
 		return err
 	}
-	header, body, err := c.encodeData(op, payload)
-	if err != nil {
-		return err
-	}
-
-	_, err = q.enqueue(header, body, nil)
-	c.tx.enc.Reset() // enqueue copied the frame or refused it.
+	_, _, err := c.sendData(op, payload)
 	return err
 }
 

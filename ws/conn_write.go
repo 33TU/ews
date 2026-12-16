@@ -21,13 +21,7 @@ func (c *Conn) Write(op codec.Opcode, payload []byte) error {
 		c.wmu.Unlock()
 		return ErrMessageOpen
 	}
-	header, body, err := c.encodeData(op, payload)
-	if err != nil {
-		c.wmu.Unlock()
-		return err
-	}
-
-	q, seq, err := c.sendFrame(header, body)
+	q, seq, err := c.sendData(op, payload)
 	c.wmu.Unlock()
 	return await(q, seq, err)
 }
@@ -46,31 +40,49 @@ func (c *Conn) sendFrame(header, body []byte) (*Queue, uint64, error) {
 	return nil, 0, c.write(header, body)
 }
 
-// encodeData encodes one data message, compressing per the connection's
-// settings. The output is borrowed until the next encode. Callers hold wmu.
-func (c *Conn) encodeData(op codec.Opcode, payload []byte) (header, body []byte, err error) {
-	if c.comp.config == nil || len(payload) < c.comp.minSize {
-		return c.tx.Encode(op, payload)
+// sendData encodes a message and sends or enqueues it. Callers hold wmu.
+func (c *Conn) sendData(op codec.Opcode, payload []byte) (*Queue, uint64, error) {
+	if c.comp.config != nil && len(payload) >= c.comp.minSize {
+		return c.sendCompressed(op, payload)
 	}
+	header, body, err := c.tx.Encode(op, payload)
+	if err != nil {
+		return nil, 0, err
+	}
+	return c.sendFrame(header, body)
+}
+
+func (c *Conn) sendCompressed(op codec.Opcode, payload []byte) (*Queue, uint64, error) {
 	// Check before applying pending history or acquiring a compressor.
 	if c.tx.CloseSent() {
-		return nil, nil, ErrClosing
+		return nil, 0, ErrClosing
 	}
 	c.applyPending()
 	comp, shared := c.compressorFor()
 	compressed, err := comp.Compress(payload, c.comp.window)
+	var header, body []byte
 	if err == nil {
 		header, body, err = c.tx.EncodeCompressed(op, compressed)
 	}
 
 	if shared {
-		// The body borrows the compressor's output; copy it so the compressor
-		// can go back to the pool now rather than after the write.
-		body = append(c.comp.scratch[:0], body...)
-		c.comp.scratch = body
-		c.putCompressor(comp)
+		if c.queue != nil {
+			// enqueue copies the frame into the queue's arena before returning.
+			defer c.putCompressor(comp)
+		} else {
+			// Release the compressor before a blocking write. Client frames
+			// already have their own masked copy in the encoder.
+			if c.role == Server && err == nil {
+				body = append(c.comp.scratch[:0], body...)
+				c.comp.scratch = body
+			}
+			c.putCompressor(comp)
+		}
 	}
-	return header, body, err
+	if err != nil {
+		return nil, 0, err
+	}
+	return c.sendFrame(header, body)
 }
 
 // fromPool holds WriteFrom chunk buffers; a buffer smaller than the
