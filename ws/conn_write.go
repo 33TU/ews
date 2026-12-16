@@ -52,6 +52,10 @@ func (c *Conn) encodeData(op codec.Opcode, payload []byte) (header, body []byte,
 	if c.comp.config == nil || len(payload) < c.comp.minSize {
 		return c.tx.Encode(op, payload)
 	}
+	// Check before applying pending history or acquiring a compressor.
+	if c.tx.CloseSent() {
+		return nil, nil, ErrClosing
+	}
 	c.applyPending()
 	comp, shared := c.compressorFor()
 	compressed, err := comp.Compress(payload, c.comp.window)
