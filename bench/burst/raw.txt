@@ -1,0 +1,233 @@
+# go: go1.27.5-X:nodwarf5
+# kernel: 7.3.8-1-cachyos
+# commit: 2461624
+goos: linux
+goarch: amd64
+pkg: github.com/33TU/ews/bench/burst
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor
+BenchmarkBurst/compress=false/size=64/conns=128/burst=1/ews-batch-8         	   15820	     75894 ns/op	 107.94 MB/s	      2425 cpu-ns/msg	   1686573 msgs/s	     267 B/op	       4 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=1/gws-8               	   15688	     76618 ns/op	 106.92 MB/s	      2453 cpu-ns/msg	   1670634 msgs/s	    9382 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=1/ews-8               	   15848	     75543 ns/op	 108.44 MB/s	      2413 cpu-ns/msg	   1694397 msgs/s	     144 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=1/ews-drain-8         	   15247	     78710 ns/op	 104.08 MB/s	      2439 cpu-ns/msg	         1.000 msgs/batch	   1626232 msgs/s	     144 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=1/gorilla-8           	    6516	    179998 ns/op	  45.51 MB/s	      3018 cpu-ns/msg	    711119 msgs/s	   11344 B/op	      15 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=4/ews-batch-8         	   15338	     78295 ns/op	 418.52 MB/s	       627.9 cpu-ns/msg	   6539408 msgs/s	    1008 B/op	      11 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=4/ews-drain-8         	   13233	     90677 ns/op	 361.37 MB/s	       722.5 cpu-ns/msg	         1.634 msgs/batch	   5646385 msgs/s	     893 B/op	      11 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=4/gws-8               	    7225	    167001 ns/op	 196.21 MB/s	      1403 cpu-ns/msg	   3065846 msgs/s	   28783 B/op	     671 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=4/gorilla-8           	    1720	    694389 ns/op	  47.19 MB/s	      2985 cpu-ns/msg	    737339 msgs/s	   45376 B/op	      60 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=4/ews-8               	   12392	     96806 ns/op	 338.49 MB/s	       808.7 cpu-ns/msg	   5288929 msgs/s	     576 B/op	       8 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=20/ews-batch-8        	   14083	     85164 ns/op	1923.82 MB/s	       141.6 cpu-ns/msg	  30059618 msgs/s	    4560 B/op	      43 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=20/ews-8              	    6402	    185425 ns/op	 883.59 MB/s	       356.9 cpu-ns/msg	  13806134 msgs/s	    2900 B/op	      40 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=20/ews-drain-8        	   12232	     97974 ns/op	1672.28 MB/s	       159.1 cpu-ns/msg	         8.357 msgs/batch	  26129451 msgs/s	    4721 B/op	      47 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=20/gorilla-8          	     348	   3435998 ns/op	  47.68 MB/s	      2968 cpu-ns/msg	    745053 msgs/s	  226880 B/op	     300 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=20/gws-8              	    2097	    582109 ns/op	 281.46 MB/s	      1102 cpu-ns/msg	   4397800 msgs/s	  130173 B/op	    2780 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=128/gorilla-8         	      54	  21786379 ns/op	  48.13 MB/s	      2955 cpu-ns/msg	    752030 msgs/s	 1452048 B/op	    1920 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=128/ews-batch-8       	    9296	    131462 ns/op	7976.24 MB/s	        42.51 cpu-ns/msg	 124628742 msgs/s	   29179 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=128/ews-drain-8       	    8288	    148305 ns/op	7070.41 MB/s	        45.39 cpu-ns/msg	        47.53 msgs/batch	 110475132 msgs/s	   29020 B/op	     264 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=128/ews-8             	    1431	    845209 ns/op	1240.61 MB/s	       290.5 cpu-ns/msg	  19384553 msgs/s	   19181 B/op	     256 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=128/burst=128/gws-8             	     382	   3106680 ns/op	 337.52 MB/s	       980.7 cpu-ns/msg	   5273797 msgs/s	  815984 B/op	   17010 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=1/gorilla-8          	     889	   1340688 ns/op	  47.74 MB/s	      2992 cpu-ns/msg	    745886 msgs/s	   11344 B/op	      15 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=1/ews-8              	    2750	    453214 ns/op	 141.21 MB/s	      2316 cpu-ns/msg	   2206464 msgs/s	     171 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=1/gws-8              	    2556	    459628 ns/op	 139.24 MB/s	      2360 cpu-ns/msg	   2175675 msgs/s	   72167 B/op	    2003 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=1/ews-drain-8        	    2582	    462287 ns/op	 138.44 MB/s	      2344 cpu-ns/msg	         1.000 msgs/batch	   2163156 msgs/s	     144 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=1/ews-batch-8        	    2623	    458847 ns/op	 139.48 MB/s	      2340 cpu-ns/msg	   2179376 msgs/s	     264 B/op	       4 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=4/gws-8              	    1020	   1160779 ns/op	 220.54 MB/s	      1523 cpu-ns/msg	   3445963 msgs/s	  284010 B/op	    7818 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=4/ews-8              	    1160	   1053293 ns/op	 243.05 MB/s	      1385 cpu-ns/msg	   3797613 msgs/s	     680 B/op	       8 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=4/ews-batch-8        	    2514	    468852 ns/op	 546.01 MB/s	       602.5 cpu-ns/msg	   8531483 msgs/s	    1008 B/op	      11 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=4/ews-drain-8        	    1806	    673968 ns/op	 379.84 MB/s	       875.1 cpu-ns/msg	         2.052 msgs/batch	   5935003 msgs/s	    1249 B/op	      14 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=4/gorilla-8          	     224	   5333660 ns/op	  48.00 MB/s	      2974 cpu-ns/msg	    749954 msgs/s	   45376 B/op	      60 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=20/gorilla-8         	      44	  26488997 ns/op	  48.32 MB/s	      2963 cpu-ns/msg	    755030 msgs/s	  226880 B/op	     300 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=20/gws-8             	     288	   4064438 ns/op	 314.93 MB/s	      1041 cpu-ns/msg	   4920729 msgs/s	 1163660 B/op	   28378 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=20/ews-batch-8       	    2335	    515521 ns/op	2482.93 MB/s	       135.8 cpu-ns/msg	  38795711 msgs/s	    4560 B/op	      43 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=20/ews-drain-8       	    1690	    694865 ns/op	1842.08 MB/s	       183.0 cpu-ns/msg	        10.78 msgs/batch	  28782551 msgs/s	    4897 B/op	      47 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=20/ews-8             	     348	   3422399 ns/op	 374.01 MB/s	       927.3 cpu-ns/msg	   5843853 msgs/s	    8836 B/op	      51 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=128/ews-drain-8      	    1164	   1028637 ns/op	7963.94 MB/s	        48.29 cpu-ns/msg	        68.10 msgs/batch	 124436501 msgs/s	   29127 B/op	     265 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=128/ews-8            	      74	  15665725 ns/op	 522.93 MB/s	       692.6 cpu-ns/msg	   8170704 msgs/s	   46127 B/op	     284 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=128/ews-batch-8      	    1430	    836021 ns/op	9798.80 MB/s	        40.96 cpu-ns/msg	 153106187 msgs/s	   29169 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=128/gorilla-8        	       6	 170205832 ns/op	  48.13 MB/s	      2983 cpu-ns/msg	    752031 msgs/s	 1452032 B/op	    1920 allocs/op
+BenchmarkBurst/compress=false/size=64/conns=1000/burst=128/gws-8            	      45	  24559822 ns/op	 333.55 MB/s	      1034 cpu-ns/msg	   5211764 msgs/s	 6365734 B/op	  136641 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=1/gorilla-8         	    6270	    185568 ns/op	 706.33 MB/s	      3101 cpu-ns/msg	    689772 msgs/s	   13488 B/op	      15 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=1/ews-8             	   15561	     77039 ns/op	1701.38 MB/s	      2471 cpu-ns/msg	   1661506 msgs/s	    1216 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=1/ews-drain-8       	   14943	     80245 ns/op	1633.39 MB/s	      2489 cpu-ns/msg	         1.000 msgs/batch	   1595107 msgs/s	    1216 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=1/gws-8             	   15252	     79092 ns/op	1657.20 MB/s	      2542 cpu-ns/msg	   1618359 msgs/s	    9388 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=1/ews-batch-8       	   15106	     78865 ns/op	1661.98 MB/s	      2518 cpu-ns/msg	   1623031 msgs/s	    1336 B/op	       4 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=4/ews-drain-8       	   12200	     98274 ns/op	5334.98 MB/s	       821.1 cpu-ns/msg	         1.544 msgs/batch	   5209945 msgs/s	    7602 B/op	      10 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=4/gws-8             	    6978	    175199 ns/op	2992.53 MB/s	      1495 cpu-ns/msg	   2922393 msgs/s	   28785 B/op	     670 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=4/ews-batch-8       	   13680	     87512 ns/op	5991.06 MB/s	       733.7 cpu-ns/msg	   5850642 msgs/s	    9878 B/op	      11 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=4/gorilla-8         	    1652	    724190 ns/op	 723.96 MB/s	      3071 cpu-ns/msg	    706997 msgs/s	   53978 B/op	      60 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=4/ews-8             	   10000	    102818 ns/op	5099.18 MB/s	       886.7 cpu-ns/msg	   4979668 msgs/s	    4865 B/op	       8 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=20/ews-batch-8      	    9878	    120815 ns/op	21698.03 MB/s	       232.2 cpu-ns/msg	  21189485 msgs/s	   46381 B/op	      43 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=20/ews-8            	    5814	    202503 ns/op	12945.16 MB/s	       410.0 cpu-ns/msg	  12641759 msgs/s	   24341 B/op	      40 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=20/gorilla-8        	     336	   3538882 ns/op	 740.75 MB/s	      3044 cpu-ns/msg	    723392 msgs/s	  269887 B/op	     300 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=20/ews-drain-8      	    8965	    131544 ns/op	19928.26 MB/s	       247.9 cpu-ns/msg	         7.347 msgs/batch	  19461191 msgs/s	   46650 B/op	      48 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=20/gws-8            	    1981	    608464 ns/op	4308.29 MB/s	      1167 cpu-ns/msg	   4207318 msgs/s	  130321 B/op	    2778 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=128/gws-8           	     370	   3300225 ns/op	5083.66 MB/s	      1063 cpu-ns/msg	   4964510 msgs/s	  816458 B/op	   17002 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=128/ews-8           	    1453	    819171 ns/op	20480.72 MB/s	       306.6 cpu-ns/msg	  20000704 msgs/s	  157227 B/op	     256 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=128/ews-drain-8     	    3148	    380620 ns/op	44078.60 MB/s	       139.5 cpu-ns/msg	        41.50 msgs/batch	  43045511 msgs/s	  310016 B/op	     266 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=128/ews-batch-8     	    3162	    371704 ns/op	45135.98 MB/s	       136.4 cpu-ns/msg	  44078106 msgs/s	  296445 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=128/burst=128/gorilla-8       	      52	  22614611 ns/op	 741.88 MB/s	      3040 cpu-ns/msg	    724487 msgs/s	 1727286 B/op	    1921 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=1/gorilla-8        	     872	   1373450 ns/op	 745.57 MB/s	      3036 cpu-ns/msg	    728093 msgs/s	   13488 B/op	      15 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=1/gws-8            	    2584	    461279 ns/op	2219.92 MB/s	      2396 cpu-ns/msg	   2167887 msgs/s	   72180 B/op	    2003 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=1/ews-batch-8      	    2604	    465554 ns/op	2199.53 MB/s	      2371 cpu-ns/msg	   2147979 msgs/s	    1336 B/op	       4 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=1/ews-drain-8      	    2607	    466564 ns/op	2194.77 MB/s	      2379 cpu-ns/msg	         1.000 msgs/batch	   2143327 msgs/s	    1216 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=1/ews-8            	    2642	    460706 ns/op	2222.67 MB/s	      2372 cpu-ns/msg	   2170580 msgs/s	    1216 B/op	       2 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=4/gorilla-8        	     219	   5443709 ns/op	 752.43 MB/s	      3024 cpu-ns/msg	    734793 msgs/s	   53952 B/op	      60 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=4/gws-8            	     998	   1190437 ns/op	3440.75 MB/s	      1596 cpu-ns/msg	   3360112 msgs/s	  284874 B/op	    7849 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=4/ews-batch-8      	    2292	    522330 ns/op	7841.78 MB/s	       690.0 cpu-ns/msg	   7657990 msgs/s	    9872 B/op	      11 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=4/ews-drain-8      	    1662	    731335 ns/op	5600.72 MB/s	       967.5 cpu-ns/msg	         2.011 msgs/batch	   5469450 msgs/s	    8745 B/op	      14 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=4/ews-8            	    1156	   1023326 ns/op	4002.63 MB/s	      1347 cpu-ns/msg	   3908822 msgs/s	    4880 B/op	       8 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=20/gorilla-8       	      43	  27313284 ns/op	 749.82 MB/s	      3020 cpu-ns/msg	    732244 msgs/s	  269760 B/op	     300 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=20/ews-batch-8     	    1670	    727106 ns/op	28166.45 MB/s	       214.9 cpu-ns/msg	  27506303 msgs/s	   46363 B/op	      43 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=20/ews-drain-8     	    1306	    908164 ns/op	22551.00 MB/s	       259.6 cpu-ns/msg	        10.34 msgs/batch	  22022463 msgs/s	   46987 B/op	      49 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=20/ews-8           	     453	   2681593 ns/op	7637.25 MB/s	       736.0 cpu-ns/msg	   7458253 msgs/s	   28223 B/op	      46 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=20/gws-8           	     295	   4013125 ns/op	5103.26 MB/s	      1029 cpu-ns/msg	   4983648 msgs/s	 1050220 B/op	   23658 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=128/ews-batch-8    	     261	   4578367 ns/op	28628.55 MB/s	       247.3 cpu-ns/msg	  27957568 msgs/s	  296282 B/op	     259 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=128/gorilla-8      	       6	 173948304 ns/op	 753.51 MB/s	      3033 cpu-ns/msg	    735851 msgs/s	 1726464 B/op	    1920 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=128/ews-drain-8    	     240	   5043633 ns/op	25987.61 MB/s	       271.7 cpu-ns/msg	        65.92 msgs/batch	  25378530 msgs/s	  302624 B/op	     272 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=128/gws-8          	      43	  25707659 ns/op	5098.56 MB/s	      1080 cpu-ns/msg	   4979061 msgs/s	 6271956 B/op	  132673 allocs/op
+BenchmarkBurst/compress=false/size=1024/conns=1000/burst=128/ews-8          	      85	  14456927 ns/op	9066.38 MB/s	       663.4 cpu-ns/msg	   8853887 msgs/s	  192205 B/op	     281 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=1/ews-batch-8          	   13095	     91637 ns/op	  89.40 MB/s	      3149 cpu-ns/msg	   1396815 msgs/s	    2394 B/op	       8 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=1/ews-drain-8          	   12663	     94701 ns/op	  86.50 MB/s	      3166 cpu-ns/msg	         1.000 msgs/batch	   1351629 msgs/s	    2305 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=1/ews-8                	   13009	     92509 ns/op	  88.55 MB/s	      3154 cpu-ns/msg	   1383650 msgs/s	    1920 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=1/gws-8                	   12174	     98621 ns/op	  83.07 MB/s	      3520 cpu-ns/msg	   1297895 msgs/s	   10248 B/op	     259 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=4/gws-8                	    6306	    221900 ns/op	 147.67 MB/s	      2106 cpu-ns/msg	   2307342 msgs/s	   30017 B/op	     661 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=4/ews-8                	    8533	    139113 ns/op	 235.55 MB/s	      1265 cpu-ns/msg	   3680469 msgs/s	    4145 B/op	      16 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=4/ews-drain-8          	    9284	    133221 ns/op	 245.97 MB/s	      1212 cpu-ns/msg	         1.492 msgs/batch	   3843227 msgs/s	    3561 B/op	      22 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=4/ews-batch-8          	   10000	    119545 ns/op	 274.11 MB/s	      1124 cpu-ns/msg	   4282908 msgs/s	    3753 B/op	      24 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=20/ews-8               	    3602	    334575 ns/op	 489.70 MB/s	       789.7 cpu-ns/msg	   7651507 msgs/s	    5755 B/op	      80 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=20/ews-batch-8         	    4970	    240027 ns/op	 682.59 MB/s	       558.9 cpu-ns/msg	  10665472 msgs/s	    8523 B/op	      91 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=20/ews-drain-8         	    4626	    255931 ns/op	 640.17 MB/s	       602.1 cpu-ns/msg	         7.400 msgs/batch	  10002707 msgs/s	    9267 B/op	     105 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=20/gws-8               	    1482	    816881 ns/op	 200.57 MB/s	      1751 cpu-ns/msg	   3133873 msgs/s	  130713 B/op	    2781 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=128/ews-batch-8        	    1104	   1084563 ns/op	 966.82 MB/s	       444.6 cpu-ns/msg	  15106550 msgs/s	   50785 B/op	     525 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=128/ews-8              	     864	   1390726 ns/op	 753.98 MB/s	       602.7 cpu-ns/msg	  11780899 msgs/s	   34394 B/op	     512 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=128/ews-drain-8        	    1134	   1065769 ns/op	 983.87 MB/s	       457.4 cpu-ns/msg	        70.56 msgs/batch	  15372940 msgs/s	   55954 B/op	     534 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=128/burst=128/gws-8              	     266	   4511275 ns/op	 232.43 MB/s	      1617 cpu-ns/msg	   3631789 msgs/s	  816708 B/op	   16996 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=1/ews-8               	    2278	    551184 ns/op	 116.11 MB/s	      3014 cpu-ns/msg	   1814278 msgs/s	   73996 B/op	       6 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=1/ews-batch-8         	    2328	    550412 ns/op	 116.28 MB/s	      3007 cpu-ns/msg	   1816820 msgs/s	   79706 B/op	      11 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=1/gws-8               	    2404	    642585 ns/op	  99.60 MB/s	      3706 cpu-ns/msg	   1556215 msgs/s	  113403 B/op	    2005 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=1/ews-drain-8         	    2287	    556948 ns/op	 114.91 MB/s	      3031 cpu-ns/msg	         1.000 msgs/batch	   1795499 msgs/s	   81834 B/op	       7 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=4/gws-8               	     888	   1621748 ns/op	 157.85 MB/s	      2340 cpu-ns/msg	   2466474 msgs/s	  333683 B/op	    6289 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=4/ews-drain-8         	    1268	    995258 ns/op	 257.22 MB/s	      1445 cpu-ns/msg	         2.026 msgs/batch	   4019058 msgs/s	  122800 B/op	      31 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=4/ews-8               	     880	   1396446 ns/op	 183.32 MB/s	      1996 cpu-ns/msg	   2864415 msgs/s	  179387 B/op	      23 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=4/ews-batch-8         	    1724	    736371 ns/op	 347.65 MB/s	      1103 cpu-ns/msg	   5432047 msgs/s	   89890 B/op	      26 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=20/ews-batch-8        	     752	   1608295 ns/op	 795.87 MB/s	       566.1 cpu-ns/msg	  12435532 msgs/s	   12321 B/op	      91 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=20/gws-8              	     212	   5615432 ns/op	 227.94 MB/s	      1664 cpu-ns/msg	   3561614 msgs/s	 1022507 B/op	   22525 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=20/ews-8              	     244	   4880683 ns/op	 262.26 MB/s	      1477 cpu-ns/msg	   4097787 msgs/s	   19964 B/op	      90 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=20/ews-drain-8        	     638	   1869217 ns/op	 684.78 MB/s	       637.0 cpu-ns/msg	        10.32 msgs/batch	  10699670 msgs/s	   12108 B/op	     103 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=128/ews-batch-8       	     159	   7503087 ns/op	1091.82 MB/s	       447.4 cpu-ns/msg	  17059646 msgs/s	   48952 B/op	     525 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=128/ews-drain-8       	     151	   7877696 ns/op	1039.90 MB/s	       469.9 cpu-ns/msg	        70.03 msgs/batch	  16248405 msgs/s	   55596 B/op	     541 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=128/gws-8             	      32	  35548623 ns/op	 230.44 MB/s	      1682 cpu-ns/msg	   3600702 msgs/s	 6234307 B/op	  130889 allocs/op
+BenchmarkBurst/compress=true/size=64/conns=1000/burst=128/ews-8             	      48	  28082068 ns/op	 291.72 MB/s	      1361 cpu-ns/msg	   4558069 msgs/s	   86382 B/op	     555 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=1/ews-drain-8        	   10000	    100671 ns/op	1301.98 MB/s	      3436 cpu-ns/msg	         1.000 msgs/batch	   1271467 msgs/s	    2823 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=1/ews-8              	   12244	     97968 ns/op	1337.91 MB/s	      3401 cpu-ns/msg	   1306553 msgs/s	    2529 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=1/gws-8              	   10000	    103498 ns/op	1266.42 MB/s	      3772 cpu-ns/msg	   1236740 msgs/s	    9379 B/op	     259 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=1/ews-batch-8        	   12224	     98219 ns/op	1334.48 MB/s	      3414 cpu-ns/msg	   1303205 msgs/s	    2399 B/op	       8 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=4/ews-drain-8        	    7407	    161079 ns/op	3254.85 MB/s	      1555 cpu-ns/msg	         1.499 msgs/batch	   3178562 msgs/s	    5752 B/op	      22 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=4/ews-8              	    7066	    166483 ns/op	3149.20 MB/s	      1611 cpu-ns/msg	   3075393 msgs/s	    5709 B/op	      16 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=4/ews-batch-8        	    8403	    140332 ns/op	3736.05 MB/s	      1364 cpu-ns/msg	   3648484 msgs/s	    6112 B/op	      24 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=4/gws-8              	    5169	    231726 ns/op	2262.53 MB/s	      2299 cpu-ns/msg	   2209506 msgs/s	   28698 B/op	     662 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=20/gws-8             	    1434	    845317 ns/op	3101.13 MB/s	      1898 cpu-ns/msg	   3028449 msgs/s	  131944 B/op	    2789 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=20/ews-8             	    2682	    448398 ns/op	5846.24 MB/s	      1106 cpu-ns/msg	   5709217 msgs/s	   29141 B/op	      80 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=20/ews-drain-8       	    3276	    369075 ns/op	7102.74 MB/s	       905.2 cpu-ns/msg	         8.352 msgs/batch	   6936267 msgs/s	   30472 B/op	     102 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=20/ews-batch-8       	    3598	    330416 ns/op	7933.77 MB/s	       802.6 cpu-ns/msg	   7747820 msgs/s	   33106 B/op	      91 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=128/gws-8            	     244	   4901816 ns/op	3422.65 MB/s	      1810 cpu-ns/msg	   3342435 msgs/s	  822145 B/op	   17014 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=128/ews-drain-8      	     745	   1620654 ns/op	10352.13 MB/s	       672.6 cpu-ns/msg	        70.22 msgs/batch	  10109498 msgs/s	  204547 B/op	     532 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=128/ews-8            	     601	   1994927 ns/op	8409.94 MB/s	       881.9 cpu-ns/msg	   8212833 msgs/s	  171735 B/op	     512 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=128/burst=128/ews-batch-8      	     722	   1642895 ns/op	10211.99 MB/s	       653.9 cpu-ns/msg	   9972642 msgs/s	  196975 B/op	     523 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=1/ews-drain-8       	    1750	    651548 ns/op	1571.64 MB/s	      3531 cpu-ns/msg	         1.000 msgs/batch	   1534807 msgs/s	   41086 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=1/ews-batch-8       	    1783	    639011 ns/op	1602.48 MB/s	      3465 cpu-ns/msg	   1564918 msgs/s	   40560 B/op	       8 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=1/gws-8             	    1675	    724175 ns/op	1414.02 MB/s	      4360 cpu-ns/msg	   1380882 msgs/s	   72169 B/op	    2003 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=1/ews-8             	    1772	    647372 ns/op	1581.78 MB/s	      3512 cpu-ns/msg	   1544706 msgs/s	   42891 B/op	       4 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=4/ews-8             	     654	   1824548 ns/op	2244.94 MB/s	      2586 cpu-ns/msg	   2192324 msgs/s	    5441 B/op	      17 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=4/ews-drain-8       	     859	   1384151 ns/op	2959.22 MB/s	      1974 cpu-ns/msg	         2.003 msgs/batch	   2889859 msgs/s	    5943 B/op	      27 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=4/ews-batch-8       	    1192	   1005129 ns/op	4075.10 MB/s	      1486 cpu-ns/msg	   3979590 msgs/s	    6562 B/op	      24 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=4/gws-8             	     676	   1781766 ns/op	2298.84 MB/s	      2663 cpu-ns/msg	   2244964 msgs/s	  240748 B/op	    6015 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=20/ews-8            	     190	   6196382 ns/op	3305.15 MB/s	      1913 cpu-ns/msg	   3227690 msgs/s	   29339 B/op	      86 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=20/ews-batch-8      	     472	   2511770 ns/op	8153.61 MB/s	       910.9 cpu-ns/msg	   7962513 msgs/s	   30580 B/op	      91 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=20/gws-8            	     186	   6410150 ns/op	3194.93 MB/s	      1965 cpu-ns/msg	   3120052 msgs/s	 1016356 B/op	   22270 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=20/ews-drain-8      	     384	   3111205 ns/op	6582.66 MB/s	      1060 cpu-ns/msg	        10.08 msgs/batch	   6428378 msgs/s	   29163 B/op	     102 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=128/ews-batch-8     	     100	  11142023 ns/op	11763.75 MB/s	       664.5 cpu-ns/msg	  11488039 msgs/s	  189315 B/op	     523 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=128/ews-8           	      36	  28934764 ns/op	4529.91 MB/s	      1503 cpu-ns/msg	   4423744 msgs/s	  168367 B/op	     513 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=128/gws-8           	      30	  39208759 ns/op	3342.93 MB/s	      1916 cpu-ns/msg	   3264577 msgs/s	 6250823 B/op	  130898 allocs/op
+BenchmarkBurst/compress=true/size=1024/conns=1000/burst=128/ews-drain-8     	     100	  11815541 ns/op	11093.19 MB/s	       704.5 cpu-ns/msg	        70.33 msgs/batch	  10833190 msgs/s	  183136 B/op	     558 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=1/ews-drain-8     	   14006	     85482 ns/op	  95.83 MB/s	      2630 cpu-ns/msg	         1.000 msgs/batch	   1497399 msgs/s	     256 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=1/gws-8           	   14440	     82955 ns/op	  98.75 MB/s	      2619 cpu-ns/msg	   1543002 msgs/s	    9407 B/op	     259 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=1/ews-batch-8     	   14420	     83192 ns/op	  98.47 MB/s	      2617 cpu-ns/msg	   1538608 msgs/s	     577 B/op	       8 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=1/gorilla-8       	    6296	    185139 ns/op	  44.25 MB/s	      3177 cpu-ns/msg	    691373 msgs/s	   12570 B/op	      18 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=1/ews-8           	   14403	     83315 ns/op	  98.33 MB/s	      2633 cpu-ns/msg	   1536339 msgs/s	     256 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=4/ews-8           	   10000	    111687 ns/op	 293.39 MB/s	       903.8 cpu-ns/msg	   4584221 msgs/s	    1024 B/op	      16 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=4/ews-batch-8     	   13170	     91001 ns/op	 360.08 MB/s	       747.1 cpu-ns/msg	   5626326 msgs/s	    1708 B/op	      24 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=4/gws-8           	    6828	    176039 ns/op	 186.14 MB/s	      1497 cpu-ns/msg	   2908444 msgs/s	   28756 B/op	     667 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=4/ews-drain-8     	   10000	    104483 ns/op	 313.62 MB/s	       831.1 cpu-ns/msg	         1.585 msgs/batch	   4900322 msgs/s	    1707 B/op	      23 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=4/gorilla-8       	    1664	    708132 ns/op	  46.27 MB/s	      3108 cpu-ns/msg	    723029 msgs/s	   46826 B/op	      72 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=20/ews-8          	    4862	    247252 ns/op	 662.64 MB/s	       504.5 cpu-ns/msg	  10353802 msgs/s	    5430 B/op	      80 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=20/ews-batch-8    	    9210	    129817 ns/op	1262.09 MB/s	       233.8 cpu-ns/msg	  19720110 msgs/s	    8696 B/op	      91 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=20/gws-8          	    1975	    613985 ns/op	 266.85 MB/s	      1192 cpu-ns/msg	   4169486 msgs/s	  131124 B/op	    2789 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=20/ews-drain-8    	    8367	    142804 ns/op	1147.31 MB/s	       256.7 cpu-ns/msg	         7.552 msgs/batch	  17926665 msgs/s	    8670 B/op	     104 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=20/gorilla-8      	     340	   3509045 ns/op	  46.69 MB/s	      3101 cpu-ns/msg	    729543 msgs/s	  304598 B/op	     361 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=128/ews-drain-8   	    3063	    395326 ns/op	2652.43 MB/s	       145.1 cpu-ns/msg	        54.28 msgs/batch	  41444269 msgs/s	   51979 B/op	     539 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=128/gorilla-8     	      52	  22419575 ns/op	  46.77 MB/s	      3114 cpu-ns/msg	    730790 msgs/s	 2257362 B/op	    2320 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=128/ews-batch-8   	    2905	    407694 ns/op	2571.97 MB/s	       132.9 cpu-ns/msg	  40186995 msgs/s	   64690 B/op	     525 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=128/gws-8         	     333	   3455028 ns/op	 303.49 MB/s	      1119 cpu-ns/msg	   4742075 msgs/s	  820781 B/op	   17022 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=128/burst=128/ews-8         	    1002	   1192716 ns/op	 879.15 MB/s	       437.2 cpu-ns/msg	  13736716 msgs/s	   43498 B/op	     513 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=1/ews-drain-8    	    2505	    484513 ns/op	 132.09 MB/s	      2508 cpu-ns/msg	         1.000 msgs/batch	   2063929 msgs/s	     256 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=1/gorilla-8      	     884	   1365403 ns/op	  46.87 MB/s	      3129 cpu-ns/msg	    732385 msgs/s	   20655 B/op	      18 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=1/ews-8          	    2444	    489534 ns/op	 130.74 MB/s	      2532 cpu-ns/msg	   2042760 msgs/s	     589 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=1/gws-8          	    2475	    489832 ns/op	 130.66 MB/s	      2532 cpu-ns/msg	   2041516 msgs/s	   72308 B/op	    2003 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=1/ews-batch-8    	    2516	    486748 ns/op	 131.48 MB/s	      2520 cpu-ns/msg	   2054449 msgs/s	     464 B/op	       8 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=4/gorilla-8      	     220	   5400006 ns/op	  47.41 MB/s	      3103 cpu-ns/msg	    740740 msgs/s	   79090 B/op	      72 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=4/ews-drain-8    	    1624	    741754 ns/op	 345.13 MB/s	       996.7 cpu-ns/msg	         2.038 msgs/batch	   5392626 msgs/s	    1958 B/op	      28 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=4/ews-8          	    1010	   1178784 ns/op	 217.17 MB/s	      1590 cpu-ns/msg	   3393328 msgs/s	    1216 B/op	      17 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=4/ews-batch-8    	    2259	    528650 ns/op	 484.25 MB/s	       711.8 cpu-ns/msg	   7566438 msgs/s	    1688 B/op	      24 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=4/gws-8          	     970	   1212969 ns/op	 211.05 MB/s	      1628 cpu-ns/msg	   3297693 msgs/s	  285959 B/op	    7882 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=20/ews-drain-8   	    1300	    939858 ns/op	1361.91 MB/s	       277.1 cpu-ns/msg	        10.48 msgs/batch	  21279801 msgs/s	    9176 B/op	     103 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=20/gorilla-8     	      44	  26878312 ns/op	  47.62 MB/s	      3073 cpu-ns/msg	    744094 msgs/s	  247453 B/op	     360 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=20/gws-8         	     274	   4308867 ns/op	 297.06 MB/s	      1137 cpu-ns/msg	   4641591 msgs/s	 1162701 B/op	   28295 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=20/ews-batch-8   	    1623	    739270 ns/op	1731.44 MB/s	       223.4 cpu-ns/msg	  27053727 msgs/s	    8685 B/op	      91 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=20/ews-8         	     267	   4493483 ns/op	 284.86 MB/s	      1256 cpu-ns/msg	   4450890 msgs/s	   14649 B/op	     105 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=128/gws-8        	      46	  25906996 ns/op	 316.21 MB/s	      1113 cpu-ns/msg	   4940750 msgs/s	 6409224 B/op	  137916 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=128/ews-batch-8  	     534	   2271990 ns/op	3605.65 MB/s	       125.3 cpu-ns/msg	  56338264 msgs/s	   49392 B/op	     525 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=128/ews-8        	      61	  20823214 ns/op	 393.41 MB/s	       956.5 cpu-ns/msg	   6146986 msgs/s	   43551 B/op	     519 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=128/gorilla-8    	       6	 171728298 ns/op	  47.70 MB/s	      3078 cpu-ns/msg	    745363 msgs/s	 1465344 B/op	    2304 allocs/op
+BenchmarkBurst/compress=nocontext/size=64/conns=1000/burst=128/ews-drain-8  	     493	   2429601 ns/op	3371.75 MB/s	       133.2 cpu-ns/msg	        66.57 msgs/batch	  52683539 msgs/s	   52643 B/op	     536 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=1/ews-drain-8   	   13382	     89474 ns/op	1464.92 MB/s	      2841 cpu-ns/msg	         1.000 msgs/batch	   1430590 msgs/s	    1327 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=1/ews-8         	   13778	     87029 ns/op	1506.07 MB/s	      2818 cpu-ns/msg	   1470774 msgs/s	    1748 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=1/ews-batch-8   	   13764	     87081 ns/op	1505.17 MB/s	      2813 cpu-ns/msg	   1469892 msgs/s	    1543 B/op	       8 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=1/gorilla-8     	    6182	    187204 ns/op	 700.16 MB/s	      3283 cpu-ns/msg	    683746 msgs/s	   13399 B/op	      18 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=1/gws-8         	   13874	     86448 ns/op	1516.20 MB/s	      2813 cpu-ns/msg	   1480662 msgs/s	    9424 B/op	     259 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=4/gorilla-8     	    1648	    719003 ns/op	 729.19 MB/s	      3198 cpu-ns/msg	    712097 msgs/s	   51888 B/op	      72 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=4/ews-batch-8   	   10000	    105218 ns/op	4982.87 MB/s	       926.1 cpu-ns/msg	   4866087 msgs/s	    6106 B/op	      24 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=4/ews-drain-8   	    9866	    119437 ns/op	4389.65 MB/s	      1023 cpu-ns/msg	         1.500 msgs/batch	   4286766 msgs/s	    6421 B/op	      22 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=4/gws-8         	    6440	    186859 ns/op	2805.79 MB/s	      1667 cpu-ns/msg	   2740033 msgs/s	   28828 B/op	     669 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=4/ews-8         	    9500	    125889 ns/op	4164.68 MB/s	      1084 cpu-ns/msg	   4067069 msgs/s	    5348 B/op	      16 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=20/ews-batch-8  	    6133	    197698 ns/op	13259.85 MB/s	       416.3 cpu-ns/msg	  12949076 msgs/s	   29355 B/op	      91 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=20/ews-8        	    4076	    298665 ns/op	8777.19 MB/s	       667.3 cpu-ns/msg	   8571475 msgs/s	   29231 B/op	      80 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=20/ews-drain-8  	    5622	    214314 ns/op	12231.75 MB/s	       464.6 cpu-ns/msg	         7.131 msgs/batch	  11945067 msgs/s	   31007 B/op	     106 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=20/gws-8        	    1748	    672663 ns/op	3897.11 MB/s	      1392 cpu-ns/msg	   3805768 msgs/s	  132501 B/op	    2804 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=20/gorilla-8    	     334	   3549733 ns/op	 738.49 MB/s	      3181 cpu-ns/msg	    721181 msgs/s	  261132 B/op	     360 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=128/gws-8       	     312	   3854395 ns/op	4352.75 MB/s	      1311 cpu-ns/msg	   4250732 msgs/s	  831939 B/op	   17039 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=128/ews-8       	     933	   1279954 ns/op	13107.67 MB/s	       523.1 cpu-ns/msg	  12800463 msgs/s	  187931 B/op	     513 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=128/ews-batch-8 	    1327	    887624 ns/op	18901.26 MB/s	       310.4 cpu-ns/msg	  18458261 msgs/s	  218018 B/op	     523 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=128/ews-drain-8 	    1426	    836419 ns/op	20058.38 MB/s	       325.2 cpu-ns/msg	        68.85 msgs/batch	  19588260 msgs/s	  241368 B/op	     534 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=128/burst=128/gorilla-8   	      52	  22539478 ns/op	 744.35 MB/s	      3191 cpu-ns/msg	    726902 msgs/s	 2451270 B/op	    2323 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=1/ews-8        	    2360	    508823 ns/op	2012.49 MB/s	      2714 cpu-ns/msg	   1965320 msgs/s	    1656 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=1/gorilla-8    	     886	   1355333 ns/op	 755.53 MB/s	      3151 cpu-ns/msg	    737826 msgs/s	   22609 B/op	      18 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=1/gws-8        	    2373	    507416 ns/op	2018.07 MB/s	      2709 cpu-ns/msg	   1970769 msgs/s	   72700 B/op	    2003 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=1/ews-batch-8  	    2367	    506263 ns/op	2022.66 MB/s	      2709 cpu-ns/msg	   1975259 msgs/s	    1520 B/op	       8 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=1/ews-drain-8  	    2341	    510362 ns/op	2006.42 MB/s	      2720 cpu-ns/msg	         1.000 msgs/batch	   1959394 msgs/s	    2007 B/op	       4 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=4/ews-drain-8  	    1444	    833689 ns/op	4913.11 MB/s	      1186 cpu-ns/msg	         2.010 msgs/batch	   4797954 msgs/s	    7047 B/op	      26 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=4/ews-batch-8  	    1932	    622834 ns/op	6576.39 MB/s	       900.4 cpu-ns/msg	   6422253 msgs/s	    6301 B/op	      24 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=4/gws-8        	     915	   1288286 ns/op	3179.42 MB/s	      1796 cpu-ns/msg	   3104900 msgs/s	  287019 B/op	    7884 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=4/gorilla-8    	     224	   5360638 ns/op	 764.09 MB/s	      3114 cpu-ns/msg	    746180 msgs/s	   68178 B/op	      72 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=4/ews-8        	     966	   1256823 ns/op	3259.01 MB/s	      1764 cpu-ns/msg	   3182629 msgs/s	    5382 B/op	      17 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=20/ews-batch-8 	    1014	   1188946 ns/op	17225.34 MB/s	       401.0 cpu-ns/msg	  16821616 msgs/s	   29678 B/op	      91 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=20/gws-8       	     258	   4640256 ns/op	4413.55 MB/s	      1282 cpu-ns/msg	   4310107 msgs/s	 1144461 B/op	   26800 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=20/ews-drain-8 	     862	   1396766 ns/op	14662.44 MB/s	       458.5 cpu-ns/msg	        10.14 msgs/batch	  14318792 msgs/s	   30170 B/op	     103 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=20/gorilla-8   	      44	  26738739 ns/op	 765.93 MB/s	      3113 cpu-ns/msg	    747978 msgs/s	  250080 B/op	     360 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=20/ews-8       	     254	   4646013 ns/op	4408.08 MB/s	      1357 cpu-ns/msg	   4304766 msgs/s	   44396 B/op	     109 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=128/ews-batch-8         	     234	   5134808 ns/op	25526.17 MB/s	       295.7 cpu-ns/msg	  24927902 msgs/s	  181190 B/op	     523 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=128/ews-8               	      55	  23257457 ns/op	5635.70 MB/s	      1091 cpu-ns/msg	   5503611 msgs/s	  216503 B/op	     554 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=128/gws-8               	      42	  28537742 ns/op	4592.94 MB/s	      1283 cpu-ns/msg	   4485288 msgs/s	 6403594 B/op	  138203 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=128/gorilla-8           	       6	 170308517 ns/op	 769.62 MB/s	      3090 cpu-ns/msg	    751577 msgs/s	 1600512 B/op	    2304 allocs/op
+BenchmarkBurst/compress=nocontext/size=1024/conns=1000/burst=128/ews-drain-8         	     223	   5411324 ns/op	24221.80 MB/s	       308.2 cpu-ns/msg	        67.16 msgs/batch	  23654102 msgs/s	  208263 B/op	     545 allocs/op
+PASS
+ok  	github.com/33TU/ews/bench/burst	302.132s
