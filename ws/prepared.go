@@ -14,20 +14,18 @@ import (
 // immutable once made, safe for concurrent use, and garbage collected like
 // any value: queues and connections that still refer to it keep it alive.
 type Prepared struct {
-	op      codec.Opcode
-	frame   []byte // Plain header and payload, contiguous.
-	payload []byte // Aliases frame.
+	op         codec.Opcode
+	headerSize uint8
+	frame      []byte // Plain header and payload, contiguous.
 
 	mu       sync.Mutex
 	variants []variant // Compressed frames by configuration.
 }
 
 type variant struct {
-	key   compressKey
+	pool  *sync.Pool
 	frame []byte
 }
-
-type compressKey struct{ level, bits int }
 
 // Prepare encodes a text or binary message for WritePrepared. payload is copied.
 func Prepare(op codec.Opcode, payload []byte) (*Prepared, error) {
@@ -42,7 +40,7 @@ func Prepare(op codec.Opcode, payload []byte) (*Prepared, error) {
 	header := enc.HeaderBytes()
 	p := &Prepared{op: op, frame: make([]byte, 0, len(header)+len(payload))}
 	p.frame = append(append(p.frame, header...), payload...)
-	p.payload = p.frame[len(header):]
+	p.headerSize = uint8(len(header))
 	return p, nil
 }
 
@@ -74,7 +72,7 @@ func PrepareAppend(op codec.Opcode, size int, fill func(dst []byte) ([]byte, err
 	start := codec.MaxHeaderSize - len(header)
 	copy(buf[start:codec.MaxHeaderSize], header)
 	p := &Prepared{op: op, frame: buf[start:]}
-	p.payload = p.frame[len(header):]
+	p.headerSize = uint8(len(header))
 	return p, nil
 }
 
@@ -82,37 +80,37 @@ func PrepareAppend(op codec.Opcode, size int, fill func(dst []byte) ([]byte, err
 func (p *Prepared) Opcode() codec.Opcode { return p.op }
 
 // Payload borrows the message payload.
-func (p *Prepared) Payload() []byte { return p.payload }
+func (p *Prepared) Payload() []byte { return p.frame[p.headerSize:] }
 
 // frameFor picks the bytes to send on a connection: the compressed variant
 // when the connection compresses and the payload clears MinSize, else plain.
 // It reports whether the compressed variant was chosen. Callers hold wmu.
 func (p *Prepared) frameFor(c *Conn) ([]byte, bool) {
-	if c.comp.config == nil || len(p.payload) < c.comp.minSize {
+	if c.comp.config == nil || len(p.Payload()) < c.comp.minSize {
 		return p.frame, false
 	}
-	return p.compressedFor(c.comp.config), true
+	frame := p.compressedFor(c.comp.config)
+	return frame, frame[0]&0x40 != 0 // RSV1 is clear on a plain fallback.
 }
 
 func (p *Prepared) compressedFor(comp *handshake.Compression) []byte {
-	key := compressKey{comp.Level, comp.SendWindowBits}
+	pool := compressorPool(comp)
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	for i := range p.variants {
-		if p.variants[i].key == key {
+		if p.variants[i].pool == pool {
 			return p.variants[i].frame
 		}
 	}
 
 	// Compressed against an empty dictionary, so any peer decodes it, with or
 	// without history; a takeover connection then re-primes its compressor.
-	pool := compressorPool(comp)
 	cp, ok := pool.Get().(*deflate.Compressor)
 	if !ok {
 		cp = newCompressor(comp)
 	}
-	v := variant{key: key}
-	compressed, err := cp.Compress(p.payload, nil)
+	v := variant{pool: pool}
+	compressed, err := cp.Compress(p.Payload(), nil)
 	if err == nil {
 		var enc codec.Encoder
 		if err = enc.EncodeCompressed(true, p.op, compressed, nil); err == nil {
@@ -139,7 +137,7 @@ func (p *Prepared) compressedFor(comp *handshake.Compression) []byte {
 // WritePrepared returns once it has been written.
 func (c *Conn) WritePrepared(p *Prepared) error {
 	if c.role == Client {
-		return c.Write(p.op, p.payload)
+		return c.Write(p.op, p.Payload())
 	}
 	c.wmu.Lock()
 	frame, err := c.preparedFrame(p)

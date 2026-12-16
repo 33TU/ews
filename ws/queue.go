@@ -38,8 +38,8 @@ type Queue struct {
 	size     int       // Bytes queued, counted against limit.
 	running  bool
 	err      error
-	enqueued uint64 // Frames ever enqueued; a frame's sequence number.
-	written  uint64 // Frames written so far.
+	enqueued uint64 // Segments ever enqueued.
+	written  uint64 // Segments written so far.
 	pong     uint64 // Sequence number of the latest pong. Guarded by wmu.
 	// start is q.run as a func value, made once here so that starting the
 	// writer allocates nothing: a go statement with a receiver or arguments
@@ -55,8 +55,8 @@ type Queue struct {
 	nb            net.Buffers
 }
 
-// segment is one queued frame: a range of the arena, or the shared bytes of
-// a Prepared, which stay alive as long as a segment refers to them.
+// A segment holds a frame in the arena or the shared bytes of a prepared
+// message or batch.
 type segment struct {
 	start, end int
 	ext        []byte
@@ -139,11 +139,11 @@ func (q *Queue) Send(op codec.Opcode, payload []byte) error {
 func (q *Queue) SendPrepared(p *Prepared) error {
 	c := q.c
 	if c.role == Client {
-		return q.Send(p.op, p.payload)
+		return q.Send(p.op, p.Payload())
 	}
 	c.wmu.Lock()
 	defer c.wmu.Unlock()
-	if err := q.reserve(len(p.payload)); err != nil {
+	if err := q.reserve(len(p.Payload())); err != nil {
 		return err
 	}
 	frame, err := c.preparedFrame(p)
@@ -244,6 +244,11 @@ func (q *Queue) enqueue(header, body, ext []byte) (uint64, error) {
 	if q.err != nil {
 		return 0, q.err
 	}
+	return q.enqueueLocked(header, body, ext), nil
+}
+
+// enqueueLocked appends a segment. Callers hold wmu and mu.
+func (q *Queue) enqueueLocked(header, body, ext []byte) uint64 {
 	n := len(header) + len(body) + len(ext)
 	if ext != nil {
 		q.segments = append(q.segments, segment{ext: ext})
@@ -265,7 +270,7 @@ func (q *Queue) enqueue(header, body, ext []byte) (uint64, error) {
 		q.running = true
 		go q.start()
 	}
-	return q.enqueued, nil
+	return q.enqueued
 }
 
 // growLarge moves the producer's arena to size-class storage of at least
@@ -336,13 +341,16 @@ func (q *Queue) run() {
 
 		if err != nil {
 			q.err = err
-			q.segments, q.size = q.segments[:0], 0
+			q.c.failed.Store(&q.err) // The first write error is permanent.
+			// A failed queue will never flush its waiting segments. Release any
+			// shared batches and copied frames still held behind this write.
+			q.segments, q.cur, q.size = nil, nil, 0
 			q.running = false
 		}
 		q.cond.Broadcast()
 		q.mu.Unlock()
 		if err != nil {
-			q.closeTransport(err)
+			q.closeTransport()
 			return
 		}
 	}
@@ -350,16 +358,14 @@ func (q *Queue) run() {
 
 // closeTransport ends the connection after a write error. Nothing more can
 // be sent, not even a close frame, so the transport is closed: the reader's
-// next read returns err, and the application's disconnect path runs even if
-// the peer is silent. Storing &err in run itself would move err to the heap
-// on every flush; here only a failure pays for it.
+// next read returns the write error, and the application's disconnect path
+// runs even if the peer is silent.
 //
 // A transport layered over another, as tls.Conn is, has the one underneath
 // closed instead: closing a tls.Conn first sends close_notify under its own
 // five-second deadline, which a peer that stopped reading makes it wait out,
 // and after a failed write there is nothing left to tell the peer.
-func (q *Queue) closeTransport(err error) {
-	q.c.failed.Store(&err)
+func (q *Queue) closeTransport() {
 	conn := q.c.conn
 	if layered, ok := conn.(interface{ NetConn() net.Conn }); ok {
 		conn = layered.NetConn()
