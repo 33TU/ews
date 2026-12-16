@@ -55,13 +55,17 @@ func (w *Window) remember(p []byte) {
 		return
 	}
 
-	if cap(w.buf) < 2*size {
-		w.buf = append(make([]byte, 0, 2*size), w.dict()...)
-	}
-	if len(w.buf)+len(p) > cap(w.buf) {
-		// Compact to the most recent bytes that, with p, still fill the window.
-		keep := size - len(p)
-		w.buf = w.buf[:copy(w.buf, w.buf[len(w.buf)-keep:])]
+	if end := len(w.buf) + len(p); end > cap(w.buf) {
+		if cap(w.buf) < 2*size {
+			// A lightly used window only needs the history it has seen. Grow
+			// geometrically so a busy connection reaches full storage quickly.
+			capacity := min(2*size, max(end, 4*cap(w.buf)))
+			w.buf = append(make([]byte, 0, capacity), w.dict()...)
+		} else {
+			// Keep the bytes that, with p, will fill the window.
+			keep := size - len(p)
+			w.buf = w.buf[:copy(w.buf, w.buf[len(w.buf)-keep:])]
+		}
 	}
 	w.buf = append(w.buf, p...)
 }
