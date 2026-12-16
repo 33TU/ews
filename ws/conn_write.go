@@ -36,6 +36,9 @@ func (c *Conn) Write(op codec.Opcode, payload []byte) error {
 // enqueues it in submission order and returns the sequence number for the
 // caller to await after releasing wmu. Callers hold wmu.
 func (c *Conn) sendFrame(header, body []byte) (*Queue, uint64, error) {
+	// After the write or queue copy, the encoder can release the borrowed
+	// payload even if this connection never sends another frame.
+	defer c.tx.enc.Reset()
 	if q := c.queue; q != nil {
 		seq, err := q.enqueue(header, body, nil)
 		return q, seq, err
@@ -284,6 +287,7 @@ func (c *Conn) send(op codec.Opcode, payload []byte) error {
 // reading would block every sender behind a reply to that peer's ping.
 // Callers hold wmu.
 func (c *Conn) sendControl(op codec.Opcode, header, body []byte) error {
+	defer c.tx.enc.Reset()
 	if q := c.queue; q != nil {
 		return q.control(op, header, body)
 	}
