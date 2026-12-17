@@ -12,11 +12,10 @@ import (
 	"flag"
 	"log"
 	"net"
-	"sync"
 	"time"
 
-	"github.com/33TU/ews/codec"
 	"github.com/33TU/ews/handshake"
+	"github.com/33TU/ews/hub"
 	"github.com/33TU/ews/transport"
 	"github.com/33TU/ews/ws"
 	"github.com/klauspost/compress/flate"
@@ -30,37 +29,6 @@ const (
 	idleTimeout  = 2 * pingInterval
 )
 
-// A batch takes at most this many messages and stops growing past this many
-// payload bytes, well inside each client's 1 MiB queue limit.
-const (
-	batchMessages = 128
-	batchBytes    = 64 << 10
-)
-
-// client is one connection: the connection for pings, the queue broadcasts
-// go to, and the transport for deadlines and closing.
-type client struct {
-	c *ws.Conn
-	q *ws.Queue
-}
-
-var (
-	clients sync.Map                                 // Set of *client.
-	hub     = make(chan *ws.Prepared, batchMessages) // Readers to sendAll.
-)
-
-// each calls f on every client and closes those it fails for, which ends
-// their handlers. No lock is held while f runs, so a ping blocked on one
-// slow peer delays nobody else.
-func each(f func(*client) error) {
-	clients.Range(func(key, _ any) bool {
-		if cl := key.(*client); f(cl) != nil {
-			cl.c.Transport().Close()
-		}
-		return true
-	})
-}
-
 // keepalive refreshes the read deadline when a pong arrives, so a quiet but
 // live client stays connected.
 type keepalive struct{ ws.DefaultControlHandler }
@@ -72,6 +40,12 @@ func (keepalive) OnPong(c *ws.Conn, _ []byte) error {
 func main() {
 	addr := flag.String("addr", ":8080", "listen address")
 	flag.Parse()
+
+	// The hub sends from one goroutine, so every client receives broadcasts
+	// in one order, and groups what arrives together into one batch per
+	// client. A client more than its queue limit (1 MiB) behind is dropped:
+	// the hub closes its transport, which ends its read loop below.
+	h := hub.New(hub.Config{})
 
 	server := &transport.Server{
 		Handshake: handshake.Options{Compression: &handshake.Compress{Level: flate.BestSpeed, ContextTakeover: true}},
@@ -88,9 +62,8 @@ func main() {
 				return
 			}
 
-			cl := &client{c: c, q: c.NewQueue(1 << 20)} // More than 1 MiB behind: dropped.
-			clients.Store(cl, nil)
-			defer clients.Delete(cl)
+			h.Add(c)
+			defer h.Remove(c)
 
 			for {
 				c.SetReadDeadline(time.Now().Add(idleTimeout))
@@ -98,13 +71,17 @@ func main() {
 				if err != nil {
 					return
 				}
-				broadcast(op, payload)
+				// Compress and encode once, on this reader's goroutine.
+				p, err := ws.Prepare(op, payload)
+				if err != nil {
+					return
+				}
+				h.Publish(p)
 			}
 		},
 	}
 
-	go sendAll()
-	go pingAll()
+	go pingAll(h)
 	ln, err := net.Listen("tcp", *addr)
 	if err != nil {
 		log.Fatal(err)
@@ -114,63 +91,15 @@ func main() {
 	log.Fatal(server.Serve(ln))
 }
 
-// broadcast compresses and encodes the message once, on the reader's own
-// goroutine, and hands it to sendAll. A full hub makes readers wait.
-func broadcast(op codec.Opcode, payload []byte) {
-	p, err := ws.Prepare(op, payload)
-	if err != nil {
-		return
-	}
-	hub <- p
-}
-
-// sendAll is the only goroutine that queues broadcasts, so every client
-// receives them in one order. It takes a message, drains whatever else is
-// already waiting, and queues the group to each client as one batch: a burst
-// costs one queue operation per client, and a lone message goes out at once
-// with no timer. Each message still arrives as its own WebSocket message. A
-// client whose queue is full or failed is closed.
-func sendAll() {
-	var buf [batchMessages]*ws.Prepared
-	var next *ws.Prepared // Taken from the hub but over batchBytes; starts the next batch.
-	for {
-		first := next
-		if first == nil {
-			first = <-hub
-		}
-		next = nil
-		msgs, size := append(buf[:0], first), len(first.Payload())
-	drain:
-		for len(msgs) < len(buf) {
-			select {
-			case p := <-hub:
-				if size+len(p.Payload()) > batchBytes {
-					next = p
-					break drain
-				}
-				msgs, size = append(msgs, p), size+len(p.Payload())
-			default:
-				break drain
-			}
-		}
-
-		if len(msgs) == 1 {
-			each(func(cl *client) error { return cl.q.SendPrepared(first) })
-			continue
-		}
-		batch, err := ws.PrepareBatch(msgs)
-		if err != nil {
-			continue
-		}
-		each(func(cl *client) error { return cl.q.SendPreparedBatch(batch) })
-	}
-}
-
-// pingAll pings every client from one ticker. Ping joins the queue without
-// waiting, so a client that stops reading cannot hold up the ticker, and a
-// failed ping (the queue's write error) closes the client.
-func pingAll() {
+// pingAll pings every client from one ticker. Ping joins the client's queue
+// without waiting, so a client that stops reading cannot hold up the
+// ticker; a failed ping closes the client.
+func pingAll(h *hub.Hub) {
 	for range time.Tick(pingInterval) {
-		each(func(cl *client) error { return cl.c.Ping(nil) })
+		h.Each(func(c *ws.Conn) {
+			if c.Ping(nil) != nil {
+				c.Transport().Close()
+			}
+		})
 	}
 }

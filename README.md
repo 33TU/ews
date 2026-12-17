@@ -27,6 +27,7 @@ Go library ties on this test up to 16 KiB and ews pulls ahead at 256 KiB;
 | `ws`        | connections: read and write messages over an upgraded transport                                |
 | `transport` | get a connection: `Upgrade` inside `net/http`, `Server` without it, `Dial` for clients         |
 | `events`    | serve connections through a handler with one method per event, over `transport` and `ws.Serve` |
+| `hub`       | broadcast to many connections in one order, sending bursts as prepared batches                 |
 | `handshake` | the opening handshake rules, including `permessage-deflate` negotiation                        |
 | `codec`     | frame encoding and decoding                                                                    |
 | `deflate`   | per-message compression with context takeover                                                  |
@@ -185,8 +186,9 @@ exception is a queue whose write fails: it closes the transport, so a blocked
 read returns the write error. `Config.WriteTimeout` sets the write deadline
 before each write, so a peer that stops reading fails the write instead of
 holding it until the kernel gives up.
-`examples/broadcast` shows a hub that sends bursts as prepared batches, with a
-read deadline and one ping ticker.
+`hub.Hub` broadcasts to a set of connections in one order, sending bursts as
+prepared batches; `examples/broadcast` uses it with a read deadline and one
+ping ticker.
 
 ## Examples
 
@@ -200,13 +202,13 @@ Runnable programs under `examples/`, each started with
 | `echo-stream`   | relaying each message frame by frame with `NextMessage` and `WriteFrom`, memory bounded by `FragmentSize`      |
 | `echo-queue`    | replies through a `Queue`, so a slow peer is dropped at its limit instead of stalling the reader               |
 | `echo-events`   | the same server as an `events.Handler`, one method per event, the shape a gws handler takes                    |
-| `broadcast`     | a hub with a queue per connection, bursts sent as prepared batches, one ping ticker, and a read deadline       |
+| `broadcast`     | a chat room on `hub.Hub`: one order for every client, bursts as prepared batches, one ping ticker, a deadline  |
 | `client`        | `transport.Dial`; types lines to any of the servers, or streams a file through one and checks the echo         |
 | `client-events` | the chat client as an `events.Handler` through `events.Dial`, with dial-time state in `UserData`               |
 | `tunnel`        | TCP over WebSocket both ways with `NetConn`, so `io.Copy` carries any protocol; `ssh` through a WebSocket port |
 
 The read, write, queue, prepare and tunnel methods have runnable examples on
-[pkg.go.dev](https://pkg.go.dev/github.com/33TU/ews/ws#pkg-examples). Four that
+[pkg.go.dev](https://pkg.go.dev/github.com/33TU/ews/ws#pkg-examples). These
 show what is particular to ews:
 
 Read a message in chunks as its frames arrive, inflating compressed ones on the
@@ -260,6 +262,18 @@ for _, subscriber := range room {
 		subscriber.conn.Transport().Close() // This room disconnects slow peers.
 	}
 }
+```
+
+Or let a `hub.Hub` group the bursts: publishers prepare messages on their own
+goroutines, and one sender batches whatever is waiting, so every member
+receives the same order. A member more than its queue limit behind is
+dropped.
+
+```go
+h := hub.New(hub.Config{})
+h.Add(c) // In each connection's handler, with defer h.Remove(c).
+p, _ := ws.Prepare(codec.Text, payload)
+h.Publish(p)
 ```
 
 Tunnel another protocol over the connection:
