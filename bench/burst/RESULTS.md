@@ -2,6 +2,10 @@
 
 Run at ews commit `2b3657e` with `go test -run '^$' -bench Burst -benchtime 1s`; tables and charts generated from the saved output by `go run ../cmd/results` on 2026-12-17.
 
+![burst-plain](burst-plain.svg)
+
+![burst-compressed](burst-compressed.svg)
+
 ## Setup
 
 - CPU: AMD Ryzen 9 9950X3D 16-Core Processor

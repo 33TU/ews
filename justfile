@@ -51,7 +51,7 @@ results:
       (cd bench/$d && go run ../cmd/results -benchtime "$benchtime" -svg . < raw.txt > RESULTS.md && \
        GOEXPERIMENT=simd go run ../cmd/results -benchtime "$benchtime" -svg . < raw-simd.txt > RESULTS-simd.md); \
     done
-    cd bench/burst && go run ../cmd/results -benchtime 1s < raw.txt > RESULTS.md
+    cd bench/burst && go run ../cmd/results -benchtime 1s -svg . < raw.txt > RESULTS.md
 
 # End-to-end echo comparison against other libraries; regenerates bench/echo/RESULTS.md and its charts.
 bench-echo benchtime="1s":
@@ -68,7 +68,7 @@ bench-broadcast benchtime="1s":
 # No SIMD twin: server frames are unmasked, so the experiment changes nothing measured here.
 # Bursts of fresh messages to many connections, sent per message or as one prepared batch; regenerates bench/burst/RESULTS.md.
 bench-burst benchtime="1s":
-    export GOMAXPROCS={{ procs }} && cd bench/burst && {{ provenance }} && { provenance; go test -run '^$' -bench Burst -benchtime {{ benchtime }} -timeout 3600s; } | sed 's/[[:space:]]*$//' | tee raw.txt | go run ../cmd/results -benchtime {{ benchtime }} > RESULTS.md
+    export GOMAXPROCS={{ procs }} && cd bench/burst && {{ provenance }} && { provenance; go test -run '^$' -bench Burst -benchtime {{ benchtime }} -timeout 3600s; } | sed 's/[[:space:]]*$//' | tee raw.txt | go run ../cmd/results -benchtime {{ benchtime }} -svg . > RESULTS.md
 
 # The broadcast comparison built with GOEXPERIMENT=simd, written to bench/broadcast/RESULTS-simd.md.
 bench-broadcast-simd benchtime="1s":
