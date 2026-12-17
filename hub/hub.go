@@ -98,8 +98,10 @@ func New(cfg Config) *Hub {
 
 // Add makes c a member: it receives every batch the hub sends after Add
 // returns. c must be a server connection. Its queue is created with the
-// default 1 MiB limit unless Conn.NewQueue made one first. Adding a member
-// twice changes nothing.
+// default 1 MiB limit unless Conn.NewQueue made one first; a limit at or
+// below Config.BatchBytes drops the member on its first full batch, since a
+// queue refuses a batch larger than its limit even when empty. Adding a
+// member twice changes nothing.
 func (h *Hub) Add(c *ws.Conn) {
 	q := c.NewQueue(0)
 	h.mu.Lock()
@@ -159,9 +161,12 @@ func (h *Hub) Len() int {
 
 // Publish hands p to the sender, blocking while Config.Buffer messages are
 // already waiting. Every member receives messages in the order the hub
-// accepted them; messages from one goroutine keep their order. p must not
-// be nil.
+// accepted them; messages from one goroutine keep their order. A nil p
+// returns ws.ErrProtocol.
 func (h *Hub) Publish(p *ws.Prepared) error {
+	if p == nil {
+		return ws.ErrProtocol
+	}
 	h.pub.RLock()
 	defer h.pub.RUnlock()
 	if h.closed {

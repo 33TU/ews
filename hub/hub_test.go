@@ -154,12 +154,12 @@ func TestDropSlow(t *testing.T) {
 	defer h.Close()
 
 	slow, _ := pair(t, false) // Its client never reads.
-	slow.NewQueue(64 << 10)
+	slow.NewQueue(256 << 10)  // Room for a full 64 KiB batch, so only the backlog drops it.
 	h.Add(slow)
 	fast, client := pair(t, false)
 	h.Add(fast)
 
-	const n = 400 // 400 * 16 KiB = 6.4 MiB, far past the socket buffers and the limit.
+	const n = 2000 // 2000 * 16 KiB = 32 MiB, far past the socket buffers and the limit.
 	done := make(chan error, 1)
 	go func() {
 		_, err := collect(client, n)
@@ -226,6 +226,9 @@ func TestCloseFlushes(t *testing.T) {
 	h.Close() // A second Close does nothing.
 	if err := h.Publish(prepare(t, 0, n, 32)); !errors.Is(err, hub.ErrClosed) {
 		t.Fatalf("Publish after Close: %v, want ErrClosed", err)
+	}
+	if err := h.Publish(nil); !errors.Is(err, ws.ErrProtocol) {
+		t.Fatalf("Publish(nil): %v, want ErrProtocol", err)
 	}
 	keys, err := collect(client, n)
 	if err != nil {
