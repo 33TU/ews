@@ -44,7 +44,8 @@ type Config struct {
 	// OnDrop is called on the hub's goroutine for a member whose queue
 	// refused a message: ws.ErrQueueFull for one that fell behind, or the
 	// queue's write error. The member is already removed. Nil closes its
-	// transport. OnDrop must not block: every member waits for it. It may
+	// transport. A member whose connection has already sent a close frame
+	// is removed without OnDrop, leaving the close handshake to its owner. OnDrop must not block: every member waits for it. It may
 	// call Add and Remove but not Publish or Hub.Close, which wait for the
 	// hub's goroutine, nor Conn.Close, which waits behind the member's
 	// backlog.
@@ -100,8 +101,10 @@ func New(cfg Config) *Hub {
 // returns. c must be a server connection. Its queue is created with the
 // default 1 MiB limit unless Conn.NewQueue made one first; a limit at or
 // below Config.BatchBytes drops the member on its first full batch, since a
-// queue refuses a batch larger than its limit even when empty. Adding a
-// member twice changes nothing.
+// queue refuses a batch larger than its limit even when empty. A member
+// must not write fragmented messages (BeginMessage) itself: a broadcast that
+// arrives mid-message is refused and drops it. Adding a member twice changes
+// nothing.
 func (h *Hub) Add(c *ws.Conn) {
 	q := c.NewQueue(0)
 	h.mu.Lock()
@@ -256,9 +259,13 @@ func (h *Hub) send(msgs []*ws.Prepared) {
 	h.mu.Unlock()
 
 	for _, d := range drops {
-		if h.cfg.OnDrop != nil {
+		switch {
+		case errors.Is(d.err, ws.ErrClosing):
+			// The application closed it and owns the close handshake;
+			// closing the transport could cut off its close frame.
+		case h.cfg.OnDrop != nil:
 			h.cfg.OnDrop(d.c, d.err)
-		} else {
+		default:
 			d.c.Transport().Close()
 		}
 	}

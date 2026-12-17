@@ -295,3 +295,36 @@ func TestEach(t *testing.T) {
 		t.Fatalf("%d members not visited, Len = %d", len(want), h.Len())
 	}
 }
+
+// TestClosingMember checks that a member which sent its own close frame is
+// removed without OnDrop and without its transport being closed, so its peer
+// still receives the close.
+func TestClosingMember(t *testing.T) {
+	dropped := make(chan error, 1)
+	h := hub.New(hub.Config{OnDrop: func(_ *ws.Conn, err error) { dropped <- err }})
+	defer h.Close()
+	s, client := pair(t, false)
+	h.Add(s)
+	s.NewQueue(0)
+	if err := s.Close(1000, "bye"); err != nil {
+		t.Fatal(err)
+	}
+	h.Publish(prepare(t, 0, 0, 32))
+	deadline := time.Now().Add(10 * time.Second)
+	for h.Len() != 0 {
+		if time.Now().After(deadline) {
+			t.Fatal("closing member was not removed")
+		}
+		time.Sleep(time.Millisecond)
+	}
+	select {
+	case err := <-dropped:
+		t.Fatalf("OnDrop called with %v", err)
+	default:
+	}
+	client.SetReadDeadline(time.Now().Add(10 * time.Second))
+	var ce *ws.CloseError
+	if _, _, err := client.ReadMessage(); !errors.As(err, &ce) || ce.Code != 1000 {
+		t.Fatalf("peer read %v, want the 1000 close", err)
+	}
+}
