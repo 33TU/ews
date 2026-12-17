@@ -21,7 +21,9 @@ func Example() {
 			if err != nil {
 				return
 			}
-			h.Add(c) // Dropped, and its transport closed, once 1 MiB behind.
+			if h.Add(c) != nil { // Dropped, and its transport closed, once 1 MiB behind.
+				return
+			}
 			defer h.Remove(c)
 			for {
 				op, payload, err := c.ReadMessage()

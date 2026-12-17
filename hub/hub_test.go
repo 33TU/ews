@@ -328,3 +328,23 @@ func TestClosingMember(t *testing.T) {
 		t.Fatalf("peer read %v, want the 1000 close", err)
 	}
 }
+
+// TestAddErrors checks that Add refuses a client connection and a closed hub.
+func TestAddErrors(t *testing.T) {
+	h := hub.New(hub.Config{})
+	s, client := pair(t, false)
+	if err := h.Add(client); !errors.Is(err, ws.ErrInvalidConfig) {
+		t.Fatalf("Add(client): %v, want ErrInvalidConfig", err)
+	}
+	if err := h.Add(s); err != nil {
+		t.Fatal(err)
+	}
+	if err := h.Add(s); err != nil || h.Len() != 1 {
+		t.Fatalf("second Add: %v, Len = %d", err, h.Len())
+	}
+	h.Close()
+	other, _ := pair(t, false)
+	if err := h.Add(other); !errors.Is(err, hub.ErrClosed) {
+		t.Fatalf("Add after Close: %v, want ErrClosed", err)
+	}
+}
