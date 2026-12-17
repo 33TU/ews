@@ -11,6 +11,7 @@ import (
 
 	"github.com/33TU/ews/bench/internal/harness"
 	"github.com/33TU/ews/codec"
+	"github.com/33TU/ews/hub"
 	"github.com/33TU/ews/transport"
 	"github.com/33TU/ews/ws"
 	gorilla "github.com/gorilla/websocket"
@@ -31,7 +32,8 @@ const drainPublishers = 4
 // with SendPrepared on every queue; ews-batch prepares the burst, groups it
 // with PrepareBatch and calls SendPreparedBatch once per queue; ews-drain has
 // several publishers prepare single messages into a channel that one
-// goroutine drains into batches, sending a lone message with SendPrepared.
+// goroutine drains into batches, sending a lone message with SendPrepared;
+// ews-hub is the same shape through hub.Hub with its default config.
 // gws and gorilla broadcast each message as BenchmarkBroadcast does, having
 // no batch API. Throughput is in messages delivered.
 func BenchmarkBurst(b *testing.B) {
@@ -40,9 +42,9 @@ func BenchmarkBurst(b *testing.B) {
 		for _, size := range []int{64, 1 << 10} {
 			for _, conns := range []int{128, 1000} {
 				for _, burst := range []int{1, 4, 20, 128} {
-					libs := []string{"ews", "ews-batch", "ews-drain", "gws", "gorilla"}
+					libs := []string{"ews", "ews-batch", "ews-drain", "ews-hub", "gws", "gorilla"}
 					if mode == harness.Takeover {
-						libs = libs[:4] // gorilla supports only no_context_takeover.
+						libs = libs[:5] // gorilla supports only no_context_takeover.
 					}
 					rng.Shuffle(len(libs), func(i, j int) { libs[i], libs[j] = libs[j], libs[i] })
 					for _, lib := range libs {
@@ -236,6 +238,37 @@ func runBurst(b *testing.B, lib string, mode harness.Mode, size, conns, burst in
 				for n := range work {
 					for range n {
 						in <- prepare()
+					}
+				}
+			}()
+		}
+		publish = func() {
+			pubs := min(burst, drainPublishers)
+			for i := range pubs {
+				n := burst / pubs
+				if i < burst%pubs {
+					n++
+				}
+				work <- n
+			}
+		}
+	case "ews-hub":
+		h := hub.New(hub.Config{})
+		for _, c := range ewsConns {
+			h.Add(c)
+		}
+		work := make(chan int, drainPublishers)
+		defer func() {
+			close(work)
+			h.Close()
+		}()
+		for range drainPublishers {
+			go func() {
+				for n := range work {
+					for range n {
+						if err := h.Publish(prepare()); err != nil {
+							panic(err)
+						}
 					}
 				}
 			}()

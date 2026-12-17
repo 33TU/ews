@@ -87,12 +87,12 @@ Several fresh messages to the same connections at once, sent per message or
 grouped with `PrepareBatch`. Sent per message, each message is its own write
 on every connection; a batch is one queue operation and one write per
 connection for the whole burst, so its lead grows with the burst and the
-client count, from 1.2 times for four messages to 128 clients to 19 times
+client count, from 1.2 times for four messages to 128 clients to 15 times
 for 128 small messages to 1000. Compression narrows it, since every message
 is still compressed once and inflated by every client. A hub whose bursts
-are not known in advance can drain a channel into batches, as
-`examples/broadcast` does; its batches come out smaller than a known burst,
-but it keeps most of the gain.
+are not known in advance can drain a channel into batches, as `hub.Hub`
+does; its batches come out smaller than a known burst, but it keeps most of
+the gain, and the package costs nothing over the hand-written loop.
 
 ## Text validation
 
