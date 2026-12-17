@@ -286,43 +286,48 @@ fan-out, memory and allocations, where ews allocates nothing on the hot paths.
 Two results stand out. In lxzan's
 [go-websocket-benchmark](https://github.com/33TU/go-websocket-benchmark), the
 harness behind gws's published chart, every server below answers the full
-offered load of the rate test at 10k connections, and the difference is the CPU
-it takes:
+offered load of the rate test at 10k connections, to within 0.4 percent, and
+the difference is the CPU it takes:
 
 | server   | echoes per second per CPU percent | CPU  |
 | -------- | --------------------------------- | ---- |
-| ews      | 10,394                            | 191% |
-| ews_sync | 5,986                             | 332% |
-| gws_std  | 5,913                             | 337% |
-| quickws  | 5,897                             | 337% |
-| nbio_std | 5,851                             | 341% |
-| gws      | 5,807                             | 343% |
+| ews      | 10,994                            | 181% |
+| ews_sync | 6,942                             | 287% |
+| quickws  | 6,766                             | 295% |
+| gws_std  | 6,709                             | 297% |
+| gws      | 6,480                             | 307% |
+| gorilla  | 6,439                             | 309% |
+| nbio_std | 5,772                             | 346% |
+| nettyws  | 5,665                             | 351% |
 
 That table is plaintext. The same test over TLS narrows it, since encryption
-is a cost none of them avoid: ews answers the whole offered load on 341
-percent CPU while gws and ews_sync sit near 445 and fall far enough behind
-that the client stops writing to them, so the lead becomes 1.36 times the
-echoes per CPU point rather than 1.8.
+is a cost none of them avoid: ews answers the whole offered load on 335
+percent CPU while gws and ews_sync sit near 450 and end the window 0.2 to 0.3
+percent behind it, so the lead becomes 1.36 times the echoes per CPU point
+rather than 1.7.
 
 And at 256 KiB payloads over 10,000 connections, where every library reaches the
 loopback ceiling, memory follows what each holds per message:
 
 | server   | echoes/s | median round trip | CPU  | memory  |
 | -------- | -------- | ----------------- | ---- | ------- |
-| ews      | 16,227   | 9.1 ms            | 151% | 149 MB  |
-| ews_sync | 16,524   | 8.5 ms            | 147% | 160 MB  |
-| nbio_std | 16,706   | 9.9 ms            | 177% | 331 MB  |
-| gws      | 13,327   | 16.3 ms           | 404% | 296 MB  |
-| gorilla  | 14,874   | 8.3 ms            | 111% | 4.99 GB |
-| quickws  | 14,202   | 14.5 ms           | 231% | 5.35 GB |
-| nettyws  | 12,995   | 14.5 ms           | 208% | 9.99 GB |
+| ews      | 16,241   | 8.0 ms            | 154% | 160 MB  |
+| ews_sync | 16,570   | 6.6 ms            | 143% | 176 MB  |
+| nbio_std | 16,633   | 7.5 ms            | 177% | 198 MB  |
+| gws      | 12,772   | 14.0 ms           | 396% | 309 MB  |
+| gws_std  | 13,411   | 27.7 ms           | 427% | 290 MB  |
+| gorilla  | 16,097   | 7.2 ms            | 160% | 4.29 GB |
+| quickws  | 14,249   | 12.6 ms           | 228% | 5.38 GB |
+| nettyws  | 12,147   | 12.6 ms           | 341% | 9.90 GB |
 
-The ews, ews_sync, gws_std and gws rows are from a 2026-12-16 rerun at the
-PR #26 merge against gws v1.10.3, with gws before and after as drift check;
-the 256 KiB rows are the third of four passes. ews_sync read within a percent
-in all four and ews in three, with one slow pass at 14.5k, while gws ranged
-from 11.4k to 13.3k. The other rows are from the 2026-09-17 suite on the same
-machine, pinned the same way. Every run is in the fork's results directory.
+Every row is from one run on 2026-12-17 at ews v0.6.0 with each library at
+its current release, three passes with gws first and last as drift check;
+each row is that server's median pass. ews had one slow 256 KiB pass at
+13.4k, as in earlier runs, and gws ranged from 11.4k to 13.4k. Updating nbio
+also updated the harness's client, which takes less CPU from every server in
+the rate test and more so from gws, so the lead there reads 1.7 where
+earlier runs read 1.8 with neither library changed. Every run is in the
+fork's results directory.
 
 ![Broadcast, compressed](bench/broadcast/broadcast-compressed.svg)
 
