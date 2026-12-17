@@ -149,7 +149,7 @@ func TestDropSlow(t *testing.T) {
 		c   *ws.Conn
 		err error
 	}
-	drops := make(chan dropped, 1)
+	drops := make(chan dropped, 2) // OnDrop must not block: room for every member.
 	h := hub.New(hub.Config{OnDrop: func(c *ws.Conn, err error) { drops <- dropped{c, err} }})
 	defer h.Close()
 
@@ -157,6 +157,7 @@ func TestDropSlow(t *testing.T) {
 	slow.NewQueue(256 << 10)  // Room for a full 64 KiB batch, so only the backlog drops it.
 	h.Add(slow)
 	fast, client := pair(t, false)
+	fast.NewQueue(64 << 20) // Above all n messages, so it is never dropped however it is scheduled.
 	h.Add(fast)
 
 	const n = 2000 // 2000 * 16 KiB = 32 MiB, far past the socket buffers and the limit.
@@ -183,6 +184,11 @@ func TestDropSlow(t *testing.T) {
 	}
 	if got := h.Len(); got != 1 {
 		t.Fatalf("Len = %d after the drop, want 1", got)
+	}
+	select {
+	case d := <-drops:
+		t.Fatalf("second drop: %p with %v", d.c, d.err)
+	default:
 	}
 }
 
