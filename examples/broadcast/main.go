@@ -62,7 +62,9 @@ func main() {
 				return
 			}
 
-			h.Add(c)
+			if h.Add(c) != nil {
+				return
+			}
 			defer h.Remove(c)
 
 			for {

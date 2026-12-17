@@ -196,6 +196,9 @@ func validBits(b int) bool { return b == 0 || b >= 8 && b <= 15 }
 // anything else the Conn does not forward.
 func (c *Conn) Transport() net.Conn { return c.conn }
 
+// Role returns the endpoint the connection was created as.
+func (c *Conn) Role() Role { return c.role }
+
 // LocalAddr returns the transport's local address.
 func (c *Conn) LocalAddr() net.Addr { return c.conn.LocalAddr() }
 

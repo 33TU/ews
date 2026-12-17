@@ -23,7 +23,7 @@ import (
 	"github.com/33TU/ews/ws"
 )
 
-// ErrClosed is returned by Publish after Close.
+// ErrClosed is returned by Publish and Add after Close.
 var ErrClosed = errors.New("ews/hub: closed")
 
 // Config tunes a Hub. The zero value is ready to use.
@@ -68,6 +68,7 @@ type Hub struct {
 	// members, so Add and Remove wait at most one pass.
 	mu      sync.Mutex
 	members []member
+	stopped bool // Close was called; Add refuses. Under mu, not pub, so OnDrop may call Add while a Publish is blocked.
 	index   map[*ws.Conn]int
 }
 
@@ -104,16 +105,27 @@ func New(cfg Config) *Hub {
 // queue refuses a batch larger than its limit even when empty. A member
 // must not write fragmented messages (BeginMessage) itself: a broadcast that
 // arrives mid-message is refused and drops it. Adding a member twice changes
-// nothing.
-func (h *Hub) Add(c *ws.Conn) {
+// nothing. Add returns ws.ErrInvalidConfig for a client connection, which
+// cannot take batches, and ErrClosed after Close.
+//
+// To send a new member its initial state, queue it on the connection before
+// Add: the queue keeps it ahead of every broadcast.
+func (h *Hub) Add(c *ws.Conn) error {
+	if c.Role() != ws.Server {
+		return ws.ErrInvalidConfig
+	}
 	q := c.NewQueue(0)
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if h.stopped {
+		return ErrClosed
+	}
 	if _, ok := h.index[c]; ok {
-		return
+		return nil
 	}
 	h.index[c] = len(h.members)
 	h.members = append(h.members, member{c, q})
+	return nil
 }
 
 // Remove takes c out of the hub; nothing is queued to it after Remove
@@ -183,6 +195,9 @@ func (h *Hub) Publish(p *ws.Prepared) error {
 // has been queued to the members, and stops the sender. Members and their
 // connections are left as they are. Calling Close again does nothing.
 func (h *Hub) Close() {
+	h.mu.Lock()
+	h.stopped = true
+	h.mu.Unlock()
 	h.pub.Lock()
 	if !h.closed {
 		h.closed = true

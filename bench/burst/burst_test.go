@@ -255,7 +255,9 @@ func runBurst(b *testing.B, lib string, mode harness.Mode, size, conns, burst in
 	case "ews-hub":
 		h := hub.New(hub.Config{})
 		for _, c := range ewsConns {
-			h.Add(c)
+			if err := h.Add(c); err != nil {
+				b.Fatal(err)
+			}
 		}
 		work := make(chan int, drainPublishers)
 		defer func() {
