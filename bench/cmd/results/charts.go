@@ -34,6 +34,7 @@ type chartSpec struct {
 	columns []string
 	fixed   map[string]string
 	libs    []string
+	note    string // Replaces the line under the legend when set.
 }
 
 var charts = map[string][]chartSpec{
@@ -50,14 +51,23 @@ var charts = map[string][]chartSpec{
 		{file: "broadcast-compressed", title: "Broadcast, one message to every connection, compressed", panel: "size", column: "conns", columns: []string{"128", "2048", "8192"}, fixed: map[string]string{"compress": "true"}},
 		{file: "broadcast-nocontext", title: "Broadcast, one message to every connection, compressed without context takeover", panel: "size", column: "conns", columns: []string{"128", "2048", "8192"}, fixed: map[string]string{"compress": "nocontext"}},
 	},
+	"Burst": {
+		{file: "burst-plain", title: "Bursts of fresh messages to 1000 connections, uncompressed", panel: "size", column: "burst", columns: []string{"1", "20", "128"}, fixed: map[string]string{"compress": "false", "conns": "1000"}, libs: []string{"ews", "ews-batch", "ews-hub", "gws", "gorilla"}, note: burstNote},
+		{file: "burst-compressed", title: "Bursts of fresh messages to 1000 connections, compressed with context takeover", panel: "size", column: "burst", columns: []string{"1", "20", "128"}, fixed: map[string]string{"compress": "true", "conns": "1000"}, libs: []string{"ews", "ews-batch", "ews-hub", "gws"}, note: burstNote},
+	},
 	"UTF8": {
 		{file: "utf8-1conn", title: "Text echo with UTF-8 validation, one connection", panel: "kind", column: "size", columns: []string{"1024", "16384"}, fixed: map[string]string{"conns": "1"}},
 		{file: "utf8-128conn", title: "Text echo with UTF-8 validation, 128 connections", panel: "kind", column: "size", columns: []string{"1024", "16384"}, fixed: map[string]string{"conns": "128"}},
 	},
 }
 
+const burstNote = "Each column uses its own linear scale; labels show messages delivered per second and allocations per burst. Only ews-batch and ews-hub send a burst as a batch."
+
 var colors = map[string]string{
 	"ews":            "#50c878",
+	"ews-batch":      "#5aa9e6",
+	"ews-drain":      "#7fd1c7",
+	"ews-hub":        "#a3e4b0",
 	"ews-shared":     "#5aa9e6",
 	"ews-stream":     "#a3e4b0",
 	"ews-sync":       "#5aa9e6",
@@ -160,7 +170,11 @@ func renderChart(spec chartSpec, subtitle string, records []record) string {
 	fmt.Fprintf(&b, "  <text class=\"title\" x=\"40\" y=\"48\">%s</text>\n", html.EscapeString(spec.title))
 	fmt.Fprintf(&b, "  <text class=\"subtitle\" x=\"40\" y=\"76\">%s · higher is better</text>\n", html.EscapeString(subtitle))
 	legend(&b, libs)
-	fmt.Fprintf(&b, "  <text class=\"subtitle\" x=\"40\" y=\"134\">Each column uses its own linear scale; labels show throughput and allocations per message.</text>\n")
+	note := "Each column uses its own linear scale; labels show throughput and allocations per message."
+	if spec.note != "" {
+		note = spec.note
+	}
+	fmt.Fprintf(&b, "  <text class=\"subtitle\" x=\"40\" y=\"134\">%s</text>\n", html.EscapeString(note))
 
 	for pi, panel := range panels {
 		fmt.Fprintf(&b, "  <g transform=\"translate(0,%d)\">\n", top+pi*(panelH+16))
@@ -222,6 +236,11 @@ func dimLabel(dim, value string) string {
 			return "1 connection"
 		}
 		return value + " connections"
+	case "burst":
+		if value == "1" {
+			return "1 message at a time"
+		}
+		return "Bursts of " + value
 	case "compress":
 		if value == "true" {
 			return "Compressed"

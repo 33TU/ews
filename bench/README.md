@@ -94,6 +94,10 @@ are not known in advance can drain a channel into batches, as `hub.Hub`
 does; its batches come out smaller than a known burst, but it keeps most of
 the gain, and the package costs nothing over the hand-written loop.
 
+![Bursts to 1000 connections, uncompressed](burst/burst-plain.svg)
+
+![Bursts to 1000 connections, compressed with context takeover](burst/burst-compressed.svg)
+
 ## Text validation
 
 `ValidateUTF8` costs one pass over each text message. The SWAR validator is

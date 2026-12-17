@@ -345,6 +345,13 @@ fork's results directory.
 
 ![Broadcast, compressed](bench/broadcast/broadcast-compressed.svg)
 
+Bursts are where batching shows. Sent one at a time every asynchronous
+server ties; when messages arrive together, a `PreparedBatch` or a `hub.Hub`
+is one queue operation and one write per client for the whole burst, while a
+library without a batch send still pays per message:
+
+![Bursts to 1000 connections, uncompressed](bench/burst/burst-plain.svg)
+
 ![Text validation, 128 connections](bench/utf8/utf8-128conn.svg)
 
 [bench/](bench/README.md) has the method, the compressed echo charts, the SIMD

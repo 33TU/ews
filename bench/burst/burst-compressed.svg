@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="598" viewBox="0 0 1500 598" role="img" aria-labelledby="title desc">
+  <title id="title">Bursts of fresh messages to 1000 connections, compressed with context takeover</title>
+  <desc id="desc">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime Higher is better.</desc>
+  <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#d8dee9}.title{font-family:ui-sans-serif,system-ui,sans-serif;font-size:28px;font-weight:700}.subtitle{font-family:ui-sans-serif,system-ui,sans-serif;font-size:15px;fill:#aab4c3}.group{font-family:ui-sans-serif,system-ui,sans-serif;font-size:18px;font-weight:650}.contract{font-family:ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:650;fill:#9eabbc}.series{font-size:13px;fill:#c4ccd8}.value{font-size:13px;font-weight:650}.panel{fill:#151c27}</style>
+  <rect width="1500" height="598" rx="14" fill="#10151d"/>
+  <text class="title" x="40" y="48">Bursts of fresh messages to 1000 connections, compressed with context takeover</text>
+  <text class="subtitle" x="40" y="76">go1.27.5-X:nodwarf5 · default build · AMD Ryzen 9 9950X3D · GOMAXPROCS=8 · 1s benchtime · higher is better</text>
+  <rect x="40" y="94" width="14" height="14" rx="3" fill="#50c878"/><text class="series" x="62" y="106">ews</text>
+  <rect x="129" y="94" width="14" height="14" rx="3" fill="#5aa9e6"/><text class="series" x="151" y="106">ews-batch</text>
+  <rect x="272" y="94" width="14" height="14" rx="3" fill="#a3e4b0"/><text class="series" x="294" y="106">ews-hub</text>
+  <rect x="397" y="94" width="14" height="14" rx="3" fill="#ef8354"/><text class="series" x="419" y="106">gws</text>
+  <text class="subtitle" x="40" y="134">Each column uses its own linear scale; labels show messages delivered per second and allocations per burst. Only ews-batch and ews-hub send a burst as a batch.</text>
+  <g transform="translate(0,165)">
+    <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
+    <text class="group" x="45" y="27">64 B messages</text>
+    <text class="contract" x="45" y="53">1 message at a time</text>
+    <text class="series" x="195" y="81" text-anchor="end">ews</text>
+    <rect x="207" y="68" width="100.0" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="315.0" y="81">1.81M msgs/s · 6 allocs</text>
+    <text class="series" x="195" y="106" text-anchor="end">ews-batch</text>
+    <rect x="207" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="315.0" y="106">1.82M msgs/s · 12 allocs</text>
+    <text class="series" x="195" y="131" text-anchor="end">ews-hub</text>
+    <rect x="207" y="118" width="99.3" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="314.3" y="131">1.80M msgs/s · 6 allocs</text>
+    <text class="series" x="195" y="156" text-anchor="end">gws</text>
+    <rect x="207" y="143" width="85.4" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="300.4" y="156">1.55M msgs/s · 2004 allocs</text>
+    <text class="contract" x="515" y="53">Bursts of 20</text>
+    <text class="series" x="665" y="81" text-anchor="end">ews</text>
+    <rect x="677" y="68" width="32.5" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="717.5" y="81">4.08M msgs/s · 103 allocs</text>
+    <text class="series" x="665" y="106" text-anchor="end">ews-batch</text>
+    <rect x="677" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="785.0" y="106">12.57M msgs/s · 91 allocs</text>
+    <text class="series" x="665" y="131" text-anchor="end">ews-hub</text>
+    <rect x="677" y="118" width="84.9" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="769.9" y="131">10.67M msgs/s · 101 allocs</text>
+    <text class="series" x="665" y="156" text-anchor="end">gws</text>
+    <rect x="677" y="143" width="28.4" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="713.4" y="156">3.58M msgs/s · 22193 allocs</text>
+    <text class="contract" x="985" y="53">Bursts of 128</text>
+    <text class="series" x="1135" y="81" text-anchor="end">ews</text>
+    <rect x="1147" y="68" width="29.5" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1184.5" y="81">5.06M msgs/s · 541 allocs</text>
+    <text class="series" x="1135" y="106" text-anchor="end">ews-batch</text>
+    <rect x="1147" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1255.0" y="106">17.17M msgs/s · 525 allocs</text>
+    <text class="series" x="1135" y="131" text-anchor="end">ews-hub</text>
+    <rect x="1147" y="118" width="97.1" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1252.1" y="131">16.67M msgs/s · 558 allocs</text>
+    <text class="series" x="1135" y="156" text-anchor="end">gws</text>
+    <rect x="1147" y="143" width="21.2" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1176.2" y="156">3.64M msgs/s · 130833 allocs</text>
+  </g>
+  <g transform="translate(0,364)">
+    <rect class="panel" x="25" y="0" width="1450" height="183" rx="10"/>
+    <text class="group" x="45" y="27">1 KiB messages</text>
+    <text class="contract" x="45" y="53">1 message at a time</text>
+    <text class="series" x="195" y="81" text-anchor="end">ews</text>
+    <rect x="207" y="68" width="99.6" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="314.6" y="81">1.55M msgs/s · 4 allocs</text>
+    <text class="series" x="195" y="106" text-anchor="end">ews-batch</text>
+    <rect x="207" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="315.0" y="106">1.56M msgs/s · 8 allocs</text>
+    <text class="series" x="195" y="131" text-anchor="end">ews-hub</text>
+    <rect x="207" y="118" width="98.1" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="313.1" y="131">1.53M msgs/s · 4 allocs</text>
+    <text class="series" x="195" y="156" text-anchor="end">gws</text>
+    <rect x="207" y="143" width="87.9" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="302.9" y="156">1.37M msgs/s · 2003 allocs</text>
+    <text class="contract" x="515" y="53">Bursts of 20</text>
+    <text class="series" x="665" y="81" text-anchor="end">ews</text>
+    <rect x="677" y="68" width="43.9" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="728.9" y="81">3.53M msgs/s · 91 allocs</text>
+    <text class="series" x="665" y="106" text-anchor="end">ews-batch</text>
+    <rect x="677" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="785.0" y="106">8.04M msgs/s · 91 allocs</text>
+    <text class="series" x="665" y="131" text-anchor="end">ews-hub</text>
+    <rect x="677" y="118" width="80.4" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="765.4" y="131">6.46M msgs/s · 100 allocs</text>
+    <text class="series" x="665" y="156" text-anchor="end">gws</text>
+    <rect x="677" y="143" width="39.3" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="724.3" y="156">3.16M msgs/s · 22053 allocs</text>
+    <text class="contract" x="985" y="53">Bursts of 128</text>
+    <text class="series" x="1135" y="81" text-anchor="end">ews</text>
+    <rect x="1147" y="68" width="41.3" height="17" rx="4" fill="#50c878"/>
+    <text class="value" x="1196.3" y="81">4.75M msgs/s · 534 allocs</text>
+    <text class="series" x="1135" y="106" text-anchor="end">ews-batch</text>
+    <rect x="1147" y="93" width="100.0" height="17" rx="4" fill="#5aa9e6"/>
+    <text class="value" x="1255.0" y="106">11.49M msgs/s · 523 allocs</text>
+    <text class="series" x="1135" y="131" text-anchor="end">ews-hub</text>
+    <rect x="1147" y="118" width="90.4" height="17" rx="4" fill="#a3e4b0"/>
+    <text class="value" x="1245.4" y="131">10.39M msgs/s · 572 allocs</text>
+    <text class="series" x="1135" y="156" text-anchor="end">gws</text>
+    <rect x="1147" y="143" width="28.6" height="17" rx="4" fill="#ef8354"/>
+    <text class="value" x="1183.6" y="156">3.29M msgs/s · 130840 allocs</text>
+  </g>
+</svg>
